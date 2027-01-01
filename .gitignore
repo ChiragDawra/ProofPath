@@ -1,0 +1,19 @@
+# Secrets and personal data: this repository is public
+.env
+.env.*
+!.env.example
+resumes/
+*.resume.pdf
+
+# Python
+__pycache__/
+.venv/
+.pytest_cache/
+.ruff_cache/
+
+# Node
+node_modules/
+.next/
+
+.vercel/
+.DS_Store
