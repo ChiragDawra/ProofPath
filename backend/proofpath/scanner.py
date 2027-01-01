@@ -9,6 +9,7 @@ import re
 from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
+from datetime import datetime
 from pathlib import PurePosixPath
 from urllib.parse import quote
 
@@ -44,8 +45,9 @@ SOURCES_PER_REPO = 30
 EXTRA_SOURCES = 40
 CANDIDATES_PER_SKILL = 4
 SEARCHED_FILES = 150
+SEARCHED_CONFIG = 50
 CONFIG_EXTS = {".yml", ".yaml", ".json", ".toml", ".tf", ".sh", ".sql", ".conf", ".ini", ""}
-WORKERS = 8
+WORKERS = 16
 
 
 @dataclass(frozen=True)
@@ -64,7 +66,14 @@ class RepoScan:
     files: list[TreeFile] = field(default_factory=list)
     evidence: list[EvidenceRow] = field(default_factory=list)
     packages: set[str] = field(default_factory=set)  # every dependency its manifests list
+    texts: dict[str, str] = field(default_factory=dict)  # every file read so far, by path
+    commits: dict[str, datetime | None] = field(default_factory=dict)  # user's last, by path
     failed: bool = False
+
+
+def could_be_proof(path: str, line: str) -> bool:
+    """Documents, dependency lists and comments mention skills without using them."""
+    return not (PROSE.search(path) or MANIFEST.search(path) or COMMENT.match(line))
 
 
 def is_project_code(path: str) -> bool:
@@ -201,7 +210,7 @@ class Scanner:
         first = {f.path: f for f in self._infrastructure(files)}
         first |= {f.path: f for f in sources[:SOURCES_PER_REPO]}
         first |= {r.path: by_path[r.path] for r in recheck if r.path in by_path}
-        texts = self.github.contents(repo, list(first.values()))
+        texts = scan.texts = self.github.contents(repo, list(first.values()))
         hits = [h for path, text in texts.items() for h in detect(path, text, self.catalog)]
         for path, text in texts.items():
             if MANIFEST.search(path):
@@ -220,16 +229,30 @@ class Scanner:
         scan.evidence = self._judge(scan, hits, declared, texts, recheck, login, user_id)
         return scan
 
-    def searchable_text(self, scan: RepoScan) -> dict[str, str]:
-        """Source and config files to search through, most telling first."""
-        sources = self._rank_sources(scan.files)
+    def read_more(self, scan: RepoScan, *, sources: bool) -> None:
+        """Read config files the rules did not need, and more of the source if asked."""
         config = [
             f for f in scan.files if _extension(f.path) in CONFIG_EXTS and 0 < f.size <= MAX_BYTES
         ]
-        chosen = {f.path: f for f in config[: SEARCHED_FILES // 3]}
-        for f in sources[: SEARCHED_FILES - len(chosen)]:
-            chosen.setdefault(f.path, f)
-        return self.github.contents(scan.repo, list(chosen.values()))
+        wanted = config[:SEARCHED_CONFIG]
+        if sources:
+            wanted += self._rank_sources(scan.files)[:SEARCHED_FILES]
+        missing = {f.path: f for f in wanted if f.path not in scan.texts}
+        scan.texts |= self.github.contents(scan.repo, list(missing.values()))
+
+    def read(self, scan: RepoScan, path: str) -> str | None:
+        """One file's text. None if it is not in the repo, is binary or is too large."""
+        if path not in scan.texts:
+            target = [f for f in scan.files if f.path == path]
+            scan.texts |= self.github.contents(scan.repo, target)
+        return scan.texts.get(path)
+
+    def authored(self, scan: RepoScan, paths: set[str], user_id: str) -> dict[str, datetime]:
+        """When the user last committed to each path. Paths they never touched are left out."""
+        if missing := sorted(paths - scan.commits.keys()):
+            dates = self.github.last_commit_by(scan.repo, scan.commit or "", missing, user_id)
+            scan.commits |= {p: dates.get(p) for p in missing}
+        return {p: when for p in paths if (when := scan.commits[p])}
 
     def _infrastructure(self, files: list[TreeFile]) -> list[TreeFile]:
         def rank(f: TreeFile) -> tuple:
@@ -315,11 +338,7 @@ class Scanner:
         ]
         paths = {h.path for found in candidates.values() for h in found}
         paths |= {r.path for r in still_there if r.path}
-        authored = (
-            self.github.last_commit_by(scan.repo, scan.commit or "", sorted(paths), user_id)
-            if paths
-            else {}
-        )
+        authored = self.authored(scan, paths, user_id)
 
         ci_ok: bool | None = None
         rows = []
@@ -414,6 +433,12 @@ class Scanner:
             **extra,
         )
 
+    def could_prove(self, skill_id: str, path: str, text: str) -> bool:
+        """A skill in the catalog needs its rule to match. Others are judged line by line."""
+        return skill_id not in self.catalog.skills or any(
+            h.skill_id == skill_id for h in detect(path, text, self.catalog)
+        )
+
     def check_proposal(
         self,
         scan: RepoScan,
@@ -425,10 +450,9 @@ class Scanner:
         user_id: str,
     ) -> EvidenceRow | str:
         """Judge evidence the model proposed. Returns the evidence, or why it was refused."""
-        target = next((f for f in scan.files if f.path == path), None)
-        if not target:
+        if not any(f.path == path for f in scan.files):
             return "That file does not exist, or it is not project code."
-        content = self.github.contents(scan.repo, [target]).get(path)
+        content = self.read(scan, path)
         if content is None:
             return "That file is binary or too large to check."
         known = self.catalog.skills.get(skill_id)
@@ -449,7 +473,7 @@ class Scanner:
             line, text = _find_line(content, text)
             if COMMENT.match(text):
                 return "That line is a comment. Find code that uses it."
-        authored = self.github.last_commit_by(scan.repo, scan.commit or "", [path], user_id)
+        authored = self.authored(scan, {path}, user_id)
         if path not in authored:
             return f"No commit to this file is linked to the GitHub account {login}."
         return self._row(

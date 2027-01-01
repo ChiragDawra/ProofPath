@@ -5,6 +5,7 @@ import json
 import httpx
 import pytest
 
+from proofpath.agents.profiler import _mentions
 from proofpath.llm import LLM, Gemini
 
 QUOTE = "await client.workflow.start(processOrder, { taskQueue: 'orders' })"
@@ -19,7 +20,7 @@ def model_prompts():
 
 @pytest.fixture
 def deep(api, github, service, start, model, model_prompts):
-    """Run a profile where the model makes the given tool calls, and return what code answered."""
+    """Run a profile where the model makes these tool calls at once. Returns code's answers."""
 
     def run(*calls: tuple[str, dict]):
         answers, queue = [], list(calls)
@@ -31,8 +32,9 @@ def deep(api, github, service, start, model, model_prompts):
                     answers.append(part["functionResponse"]["response"])
             if not queue:
                 return reply({"text": "done"})
-            name, args = queue.pop(0)
-            return reply({"functionCall": {"name": name, "args": args}})
+            parts = [{"functionCall": {"name": name, "args": args}} for name, args in queue]
+            queue.clear()
+            return reply(*parts)
 
         model.replies = [
             {
@@ -55,8 +57,8 @@ def deep(api, github, service, start, model, model_prompts):
     return run
 
 
-def reply(part: dict) -> httpx.Response:
-    content = {"role": "model", "parts": [part]}
+def reply(*parts: dict) -> httpx.Response:
+    content = {"role": "model", "parts": list(parts)}
     return httpx.Response(200, json={"candidates": [{"content": content, "finishReason": "STOP"}]})
 
 
@@ -68,11 +70,11 @@ def propose(**changes):
 def test_checked_proposal_proves_a_skill_outside_the_catalog(github, deep):
     github.put("shop", "src/orders.ts", CODE)
     answers, skills = deep(
-        ("list_files", {"repo": "shop", "contains": "orders"}),
+        ("list_files", {"contains": "orders"}),
         ("read_file", {"repo": "shop", "path": "src/orders.ts"}),
         propose(path="src/orders.ts", quote="import { Client } from '@temporalio/client'"),
     )
-    assert answers[0]["files"] == ["src/orders.ts"]
+    assert answers[0]["files"] == {"shop": ["src/orders.ts"]}
     assert "processOrder" in answers[1]["content"]
     assert answers[2] == {"accepted": True}
     temporal = skills["temporal"]
@@ -89,12 +91,79 @@ def test_code_search_finds_a_skill_no_file_is_named_after(github, deep, model_pr
         ("search_code", {"repo": "shop (TypeScript)", "text": "temporal"}),
         ("search_code", {"repo": "shop", "text": " "}),
     )
-    assert answers[0]["files"] == []
+    assert answers[0]["files"] == {}
     line = "import { Client } from '@temporalio/client'"
-    assert {"path": "src/orders.ts", "line": line} in answers[1]["matches"]
+    assert answers[1]["matches"] == [{"repo": "shop", "path": "src/orders.ts", "line": line}]
     assert "Use only the name" in answers[2]["error"]
     assert "at least 2" in answers[3]["error"]
     assert "name: Temporal | a dependency in: shop" in model_prompts[0]
+
+
+def test_one_search_covers_every_repo_and_leaves_out_mere_mentions(github, deep):
+    github.put("shop", "src/orders.ts", CODE)
+    github.put("shop", "README.md", "Temporal is great")
+    github.put("shop", "package.json", '{"dependencies": {"@temporalio/client": "1.0"}}')
+    github.put("blog", "deploy/worker.ini", "# temporal goes here\nqueue = temporal-main\n")
+    answers, _ = deep(("search_code", {"text": "temporal"}))
+    found = {(m["repo"], m["path"], m["line"]) for m in answers[0]["matches"]}
+    assert found == {
+        ("shop", "src/orders.ts", "import { Client } from '@temporalio/client'"),
+        ("blog", "deploy/worker.ini", "queue = temporal-main"),
+    }
+
+
+def test_the_model_starts_with_lines_from_files_the_user_committed(github, deep, model_prompts):
+    github.put("shop", "src/orders.ts", CODE)
+    github.put("shop", "src/theirs.ts", "import { Worker } from '@temporalio/worker'", by="mate")
+    github.put("shop", "src/todo.ts", "// TODO: move this to Temporal\nexport const x = 1\n")
+    github.put("shop", "README.md", "We plan to use Temporal one day")
+    github.put("shop", "k8s.ts", "export const note = 'kubernetes is not used here'\n" * 4)
+    deep()
+    leads = model_prompts[0].split('<data name="lines already found">')[1].split("</data>")[0]
+    assert leads.strip() == (
+        "- skill_id: temporal | repo: shop | path: src/orders.ts"
+        " | line: import { Client } from '@temporalio/client'"
+    )
+
+
+def test_no_file_is_downloaded_twice(github, deep):
+    github.put("shop", "src/orders.ts", CODE)
+    github.put("shop", "deploy/worker.ini", "queue = temporal-main")
+    quote = "import { Client } from '@temporalio/client'"
+    answers, _ = deep(
+        ("search_code", {"text": "temporal", "repo": "shop"}),
+        ("read_file", {"repo": "shop", "path": "src/orders.ts"}),
+        propose(quote=quote),
+    )
+    assert answers[2] == {"accepted": True}
+    assert sorted(github.files_read) == ["shop/deploy/worker.ini", "shop/src/orders.ts"]
+
+
+def test_search_continues_when_github_will_not_send_more_files(github, deep):
+    github.put("shop", "src/orders.ts", CODE)
+    github.put("shop", "deploy/worker.ini", "queue = temporal-main")
+    github.unreadable = {"deploy/worker.ini"}
+    answers, skills = deep(
+        ("search_code", {"text": "temporal"}),
+        propose(quote="import { Client } from '@temporalio/client'"),
+    )
+    assert [m["path"] for m in answers[0]["matches"]] == ["src/orders.ts"]
+    assert skills["temporal"]["status"] == "proven"
+
+
+@pytest.mark.parametrize(
+    ("name", "text", "matches"),
+    [
+        ("Argo CD", "image: argo-cd", True),
+        ("Argo CD", "repo: argocd", True),
+        ("Argo CD", "cargo\ncd app", False),
+        ("Zod", 'import { z } from "zod"', True),
+        ("Git", "const digit = 1", False),
+        ("C++", "set(CMAKE_C++_FLAGS)", True),
+    ],
+)
+def test_skill_names_match_however_code_spells_them(name, text, matches):
+    assert bool(_mentions(name).search(text)) is matches
 
 
 @pytest.mark.parametrize(
