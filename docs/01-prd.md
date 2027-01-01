@@ -37,7 +37,7 @@ or struggle on a quiz.
 | F3 | Gap analysis | A readiness score from 0 to 100 and a ranked gap list. The user can see how the score was worked out. |
 | F4 | Weekly plan | No week exceeds the stated hours. Each objective has 2 to 3 resources and one build task. Anything that does not fit before the deadline is listed, not hidden. |
 | F5 | Quiz | Each quiz has 4 multiple-choice questions and 1 code question. A wrong answer tags the concept and adds a review session to the plan. |
-| F6 | Re-scan | After a qualifying push, one click moves the skill to Proven, raises the score and marks the objective done. |
+| F6 | Re-scan | After a qualifying push, one click moves the skill to Proven, raises the score and marks that skill's first goal done. Later goals need their quiz. |
 | F7 | Progress report | Shows acquired, in progress, remaining and next steps, with evidence links. |
 | F8 | Ask ProofPath | Answers cite the user's own data. If the data does not cover the question, it says so. |
 

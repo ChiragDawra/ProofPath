@@ -46,38 +46,81 @@ def order_gaps(gaps: list[Gap], catalog: Catalog) -> list[Gap]:
 
 def draft_objectives(gaps: list[Gap], hours_per_week: int, catalog: Catalog) -> list[Objective]:
     """Objectives with template text, split so that each fits inside one week."""
+    return [
+        o
+        for gap in order_gaps(gaps, catalog)
+        for o in _draft_skill(gap.skill_id, gap.skill, hours_per_week, catalog)
+    ]
+
+
+def _draft_skill(
+    skill_id: str, name: str, hours_per_week: int, catalog: Catalog
+) -> list[Objective]:
     drafts = []
     size = min(CHUNK_HOURS, hours_per_week)
-    for gap in order_gaps(gaps, catalog):
-        skill = catalog.skills.get(gap.skill_id)
-        hours = skill.hours if skill else UNKNOWN_SKILL_HOURS
-        parts = -(-hours // size)
-        for n in range(parts):
-            goals = skill.goals if skill else (f"Learn the basics of {gap.skill} and use it once",)
-            goal = goals[min(n * len(goals) // parts, len(goals) - 1)]
-            drafts.append(
-                Objective(
-                    id=f"obj_{gap.skill_id}_{n + 1}",
-                    skill_id=gap.skill_id,
-                    skill=gap.skill,
-                    kind="learn",
-                    goal=goal,
-                    hours=min(size, hours - n * size),
-                    status="todo",
-                    resources=list(skill.resources) if skill else [],
-                    build_task=BuildTask(
-                        repo=None,
-                        task=skill.build_task
-                        if skill
-                        else f"Add a small feature that uses {gap.skill}",
-                        proves_when=skill.proves_when
-                        if skill
-                        else f"Code that clearly uses {gap.skill} is on the default branch. "
-                        "Build the skill map again to check it.",
-                    ),
-                )
+    skill = catalog.skills.get(skill_id)
+    hours = skill.hours if skill else UNKNOWN_SKILL_HOURS
+    goals = skill.goals if skill else (f"Learn the basics of {name} and use it once",)
+    parts = -(-hours // size)
+    for n in range(parts):
+        at = min(n * len(goals) // parts, len(goals) - 1)
+        drafts.append(
+            Objective(
+                id=f"obj_{skill_id}_{n + 1}",
+                skill_id=skill_id,
+                skill=name,
+                kind="learn",
+                goal=goals[at],
+                hours=min(size, hours - n * size),
+                status="todo",
+                # Evidence in a repo shows the first goal. It says nothing about the later ones.
+                done_by="push" if at == 0 else "quiz",
+                resources=list(skill.resources) if skill else [],
+                build_task=BuildTask(
+                    repo=None,
+                    task=skill.build_task if skill else f"Add a small feature that uses {name}",
+                    proves_when=skill.proves_when
+                    if skill
+                    else f"Code that clearly uses {name} is on the default branch. "
+                    "Build the skill map again to check it.",
+                ),
             )
+        )
     return drafts
+
+
+def redraft(
+    old: Plan | None, gaps: list[Gap], hours_per_week: int, catalog: Catalog
+) -> list[Objective]:
+    """Objectives for a new plan that keep what the user has started, finished or still owes.
+
+    Open reviews come first. Skills proven since the last plan come last: their later goals are
+    still worth doing, but they no longer raise the score.
+    """
+    drafts = draft_objectives(gaps, hours_per_week, catalog)
+    if not old:
+        return drafts
+    earlier = {o.id: o for w in old.weeks for o in w.objectives}
+    for i, o in enumerate(drafts):
+        was = earlier.get(o.id)
+        if was and was.status == "done":
+            drafts[i] = was
+        elif was:
+            o.status = was.status
+    open_skills = {g.skill_id for g in gaps}
+    proven = {
+        x.skill_id: x.skill
+        for x in [*earlier.values(), *old.unscheduled]
+        if x.skill_id not in open_skills
+    }
+    for skill_id, name in proven.items():
+        for o in _draft_skill(skill_id, name, hours_per_week, catalog):
+            kept = earlier.get(o.id, o)
+            if kept.done_by == "push":
+                kept.status = "done"
+            drafts.append(kept)
+    reviews = [o for o in earlier.values() if o.kind == "review" and o.status != "done"]
+    return reviews + drafts
 
 
 def empty_weeks(start: date, deadline: date, hours_per_week: int) -> list[Week]:
@@ -141,6 +184,9 @@ def build_plan(
     last_week_of: dict[str, int] = {}
     blocked: set[str] = set()
     for o in objectives:
+        if o.status == "done":  # takes no time, and stays visible as progress
+            plan.weeks[0].objectives.append(o)
+            continue
         skill = catalog.skills.get(o.skill_id)
         needs = [*(skill.needs if skill else ()), o.skill_id]
         # Never plan a skill before its prerequisites, or part 2 when part 1 did not fit.
@@ -203,6 +249,7 @@ def add_review(
         goal=_review_goal(concepts),
         hours=REVIEW_HOURS,
         status="todo",
+        done_by="quiz",
         concepts=list(concepts),
         resources=[easier] if easier else [],
         build_task=None,
@@ -240,17 +287,30 @@ def _make_room(plan: Plan, start: int) -> list[str]:
     return changes
 
 
-def apply_statuses(plan: Plan, proven: set[str]) -> list[str]:
-    """Match objectives to what is now proven. Returns the ids that were just completed."""
+def apply_statuses(plan: Plan, proven: set[str], catalog: Catalog) -> list[str]:
+    """Match objectives to what is now proven. Returns the ids that were just completed.
+
+    A push only finishes the goal it can show. Later goals and reviews wait for their quiz.
+    """
     completed = []
     for week in plan.weeks:
         for o in week.objectives:
+            if o.done_by != "push":
+                continue
             if o.skill_id in proven and o.status != "done":
                 o.status = "done"
                 completed.append(o.id)
-            elif o.skill_id not in proven and o.status == "done" and o.kind == "learn":
+            elif o.skill_id not in proven and o.status == "done":
                 o.status = "todo"  # the evidence was removed
-    plan.unscheduled = [u for u in plan.unscheduled if u.skill_id not in proven]
+    planned = {o.id for w in plan.weeks for o in w.objectives}
+    for u in plan.unscheduled:
+        if u.skill_id in proven:
+            u.hours = sum(
+                o.hours
+                for o in _draft_skill(u.skill_id, u.skill, plan.hours_per_week, catalog)
+                if o.done_by == "quiz" and o.id not in planned
+            )
+    plan.unscheduled = [u for u in plan.unscheduled if u.hours]
     _refresh(plan)
     return completed
 

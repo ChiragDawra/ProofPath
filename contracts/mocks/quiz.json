@@ -1,5 +1,5 @@
 {
-  "id": "qz_69cd8b37008d09da",
+  "id": "qz_69a6d26f1213db9a",
   "objective_id": "obj_kubernetes_1",
   "skill_id": "kubernetes",
   "questions": [
@@ -9,9 +9,9 @@
       "concept": "Services",
       "prompt": "Pods in a Deployment are replaced during a rollout, so their IPs change. How should another app in the cluster reach them?",
       "options": [
+        "By giving every Pod a fixed IP in its manifest",
         "Through a Service, which keeps one stable address",
         "Through the name of the node they run on",
-        "By giving every Pod a fixed IP in its manifest",
         "By reading the Pod IPs once at startup"
       ]
     },
@@ -22,9 +22,9 @@
       "prompt": "A Service exists but requests to it time out, and it has no endpoints. What do you check first?",
       "options": [
         "Whether the Deployment has more than one replica",
-        "Whether its selector matches the Pod labels",
+        "Whether the image tag is 'latest'",
         "Whether the cluster has an Ingress controller",
-        "Whether the image tag is 'latest'"
+        "Whether its selector matches the Pod labels"
       ]
     },
     {
@@ -35,8 +35,8 @@
       "options": [
         "Deletes all Pods and starts again",
         "Stops the rollout and keeps old Pods serving",
-        "Rolls back to the previous version by itself",
-        "Sends half of the traffic to the broken Pods"
+        "Sends half of the traffic to the broken Pods",
+        "Rolls back to the previous version by itself"
       ]
     },
     {
@@ -46,9 +46,9 @@
       "prompt": "When does it make sense to put two containers in the same Pod?",
       "options": [
         "When one helps the other and they must run together",
+        "When both are part of the same product",
         "When you want to scale them separately",
-        "When they use the same base image",
-        "When both are part of the same product"
+        "When they use the same base image"
       ]
     },
     {

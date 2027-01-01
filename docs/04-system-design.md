@@ -256,8 +256,16 @@ If no model is available, step 2 uses the catalog's template text, so a plan is 
 **After a quiz:** code adds a 1-hour review objective and the easier resource to the next week,
 then moves the lowest-priority work later if the week is over its hours. No model call is needed.
 
-**After a re-scan:** objectives for newly Proven skills become `done`. They stay visible so the
-user can see progress.
+**What finishes an objective:** each one has `done_by`.
+
+- `push`: the first goal of a skill. It becomes `done` when the skill turns Proven, and opens again
+  if the evidence is removed.
+- `quiz`: later goals and reviews. A manifest shows that the user can deploy an app. It does not show
+  that they can roll one back. A later goal becomes `done` when every answer in its quiz is right.
+  This never changes the skill's status or the score.
+
+Finished objectives stay visible so the user can see progress. A new plan keeps the open goals of
+skills that are already Proven, after the skills that still raise the score.
 
 ## 5. Re-scan
 

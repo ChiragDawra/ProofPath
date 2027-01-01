@@ -10,6 +10,7 @@ from proofpath.scheduler import (
     draft_objectives,
     find_objective,
     order_gaps,
+    redraft,
 )
 from proofpath.scoring import score, weight
 
@@ -135,9 +136,80 @@ def test_review_in_the_last_week_stays_in_it():
     assert where(plan)["obj_docker-compose_review_1"] == 1
 
 
-def test_proven_skill_completes_its_objectives_and_lost_evidence_reopens_them():
-    plan = make_plan("docker")
-    assert apply_statuses(plan, {"docker"}) == ["obj_docker_1", "obj_docker_2"]
-    assert all(w.hours == 0 for w in plan.weeks)
-    assert apply_statuses(plan, set()) == []
-    assert find_objective(plan, "obj_docker_1").status == "todo"
+def test_a_push_finishes_only_the_goal_it_can_show():
+    plan = make_plan("kubernetes")
+    add_review(plan, find_objective(plan, "obj_kubernetes_1"), ["Services"], None)
+    assert apply_statuses(plan, {"kubernetes"}, CATALOG) == ["obj_kubernetes_1"]
+    left = {o.id for w in plan.weeks for o in w.objectives if o.status == "todo"}
+    assert left == {"obj_kubernetes_2", "obj_kubernetes_3", "obj_kubernetes_review_1"}
+    assert sum(w.hours for w in plan.weeks) == 6 + 2 + 1
+    assert apply_statuses(plan, {"kubernetes"}, CATALOG) == []
+
+
+def test_lost_evidence_reopens_the_pushed_goal_but_not_a_finished_quiz():
+    plan = make_plan("kubernetes")
+    apply_statuses(plan, {"kubernetes"}, CATALOG)
+    find_objective(plan, "obj_kubernetes_2").status = "done"
+    assert apply_statuses(plan, set(), CATALOG) == []
+    assert find_objective(plan, "obj_kubernetes_1").status == "todo"
+    assert find_objective(plan, "obj_kubernetes_2").status == "done"
+
+
+def test_a_push_finishes_every_part_of_the_first_goal():
+    """At one hour a week, one goal is split over many weeks."""
+    plan = make_plan("kubernetes", weeks=20, hours=1)
+    first = CATALOG.skills["kubernetes"].goals[0]
+    parts = [o.id for w in plan.weeks for o in w.objectives if o.goal == first]
+    assert len(parts) > 1
+    assert apply_statuses(plan, {"kubernetes"}, CATALOG) == parts
+
+
+def test_a_skill_with_one_goal_is_finished_by_a_push():
+    single = [s for s in CATALOG.skills.values() if len(s.goals) == 1]
+    assert single
+    for s in single:
+        assert {o.done_by for o in draft_objectives([gap(s.id)], 10, CATALOG)} == {"push"}
+
+
+def test_later_goals_that_do_not_fit_stay_listed_after_a_push():
+    plan = make_plan("kubernetes", weeks=1)
+    assert [u.hours for u in plan.unscheduled] == [8]
+    for _ in range(2):  # running it again changes nothing
+        apply_statuses(plan, {"kubernetes"}, CATALOG)
+        assert [(u.skill_id, u.hours) for u in plan.unscheduled] == [("kubernetes", 8)]
+    plan = make_plan("docker-compose", weeks=1, hours=1)
+    apply_statuses(plan, {"docker-compose"}, CATALOG)
+    assert plan.unscheduled == []
+
+
+def rebuild(old, *gaps, weeks=6, hours=10):
+    drafts = redraft(old, [gap(s) for s in gaps], hours, CATALOG)
+    return build_plan(drafts, START, START + timedelta(weeks=weeks), hours, 2, CATALOG)
+
+
+def test_a_new_plan_keeps_open_goals_of_a_proven_skill():
+    old = make_plan("kubernetes", "terraform")
+    add_review(old, find_objective(old, "obj_kubernetes_1"), ["Services"], None)
+    apply_statuses(old, {"kubernetes"}, CATALOG)
+    find_objective(old, "obj_kubernetes_2").status = "done"
+    for _ in range(2):  # and the plan after that one
+        old = rebuild(old, "terraform")
+        status = {o.id: o.status for w in old.weeks for o in w.objectives}
+        assert status["obj_kubernetes_1"] == status["obj_kubernetes_2"] == "done"
+        assert status["obj_kubernetes_3"] == status["obj_kubernetes_review_1"] == "todo"
+        assert where(old)["obj_terraform_1"] <= where(old)["obj_kubernetes_3"]
+        assert within_capacity(old)
+
+
+def test_a_new_plan_keeps_progress_on_an_unproven_skill():
+    old = make_plan("kubernetes")
+    find_objective(old, "obj_kubernetes_1").status = "in_progress"
+    find_objective(old, "obj_kubernetes_2").status = "done"
+    plan = rebuild(old, "kubernetes")
+    status = {o.id: o.status for w in plan.weeks for o in w.objectives}
+    assert status == {
+        "obj_kubernetes_1": "in_progress",
+        "obj_kubernetes_2": "done",
+        "obj_kubernetes_3": "todo",
+    }
+    assert sum(w.hours for w in plan.weeks) == 6 + 2

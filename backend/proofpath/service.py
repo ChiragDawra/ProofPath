@@ -28,8 +28,8 @@ from .scheduler import (
     add_review,
     apply_statuses,
     build_plan,
-    draft_objectives,
     find_objective,
+    redraft,
 )
 from .scoring import score
 from .store import Store, Tx, make_pool
@@ -123,7 +123,7 @@ class Service:
         if not plan:
             return []
         before = plan.model_dump()
-        done = apply_statuses(plan, {s.id for s in skills if s.status == "proven"})
+        done = apply_statuses(plan, {s.id for s in skills if s.status == "proven"}, self.catalog)
         if plan.model_dump() != before:
             plan.version += 1
             tx.save_plan(jid, plan)
@@ -343,21 +343,13 @@ class Service:
                 )
             hours = journey["hours_per_week"]
             repos = last["repos"] if last else {}
-            earlier = [o for w in old.weeks for o in w.objectives] if old else []
-            started = {o.id for o in earlier if o.status == "in_progress"}
-            open_skills = {g.skill_id for g in gaps}
-            drafts = [
-                o
-                for o in earlier
-                if o.kind == "review" and o.status != "done" and o.skill_id in open_skills
-            ] + draft_objectives(gaps, hours, self.catalog)
+            drafts = redraft(old, gaps, hours, self.catalog)
             newest = max(repos, key=lambda name: repos[name]["pushed_at"], default=None)
             for o in drafts:
-                if o.id in started:
-                    o.status = "in_progress"
                 skill = self.catalog.skills.get(o.skill_id)
                 # Configuration files suit any repo. A new library or language may not.
-                if o.build_task and skill and skill.files and not skill.imports:
+                fits_any = skill and skill.files and not skill.imports
+                if o.build_task and o.status != "done" and fits_any:
                     o.build_task.repo = newest
             plan = build_plan(
                 drafts, start, deadline, hours, old.version + 1 if old else 1, self.catalog
@@ -515,6 +507,11 @@ class Service:
         struggles: dict[str, list[str]],
     ) -> list[str]:
         changes = []
+        objective = find_objective(plan, objective_id)
+        finished = objective and objective.kind == "learn" and objective.done_by == "quiz"
+        if finished and not wrong and objective.status != "done":
+            objective.status = "done"
+            changes.append(f"You finished '{objective.goal}'.")
         still = struggles.get(skill_id, [])
         for week in plan.weeks:
             for o in week.objectives:
@@ -527,7 +524,6 @@ class Service:
                     o.status = "done"
                     changes.append(f"Your {o.skill} review is done.")
             week.hours = sum(o.hours for o in week.objectives if o.status != "done")
-        objective = find_objective(plan, objective_id)
         if wrong and objective and objective.status != "done":
             skill = self.catalog.skills.get(skill_id)
             changes += add_review(plan, objective, wrong, skill.easier if skill else None)
@@ -557,8 +553,10 @@ class Service:
         objectives = [o for w in journey.plan.weeks for o in w.objectives] if journey.plan else []
         unfinished = [o for o in objectives if o.status != "done"]
         steps = [f"{o.goal} ({o.hours} h)" for o in unfinished[:3]]
-        if steps:
+        if any(o.done_by == "push" for o in unfinished):
             steps.append("Push your work, then check your progress to update the score.")
+        elif steps:
+            steps.append("Get every answer right in a goal's quiz to finish it.")
         elif not gaps.gaps:
             steps = ["Every skill this role asks for is proven in your code."]
         else:
