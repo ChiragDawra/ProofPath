@@ -1,0 +1,234 @@
+{
+  "readiness": 59,
+  "gaps": [
+    {
+      "skill_id": "kubernetes",
+      "skill": "Kubernetes",
+      "weight": 3.5,
+      "points_available": 7,
+      "reason": "Required, mentioned 2 times. It is on your resume, but we found no evidence in your public code.",
+      "evidence_ids": [
+        "ev_1a8869ef53bf",
+        "ev_8f385cafa937"
+      ]
+    },
+    {
+      "skill_id": "linux",
+      "skill": "Linux",
+      "weight": 3.0,
+      "points_available": 8,
+      "reason": "Required, mentioned once. It is not on your resume, and we found no evidence in your public code.",
+      "evidence_ids": [
+        "ev_5663135b0b28"
+      ]
+    },
+    {
+      "skill_id": "ansible",
+      "skill": "Ansible",
+      "weight": 1.5,
+      "points_available": 4,
+      "reason": "Preferred, mentioned once. It is not on your resume, and we found no evidence in your public code.",
+      "evidence_ids": [
+        "ev_cee8c9b36d43"
+      ]
+    },
+    {
+      "skill_id": "grafana",
+      "skill": "Grafana",
+      "weight": 1.5,
+      "points_available": 4,
+      "reason": "Preferred, mentioned once. It is not on your resume, and we found no evidence in your public code.",
+      "evidence_ids": [
+        "ev_1d474f5b7767"
+      ]
+    },
+    {
+      "skill_id": "helm",
+      "skill": "Helm",
+      "weight": 1.5,
+      "points_available": 4,
+      "reason": "Preferred, mentioned once. It is not on your resume, and we found no evidence in your public code.",
+      "evidence_ids": [
+        "ev_4163684d051a"
+      ]
+    },
+    {
+      "skill_id": "prometheus",
+      "skill": "Prometheus",
+      "weight": 1.5,
+      "points_available": 4,
+      "reason": "Preferred, mentioned once. It is not on your resume, and we found no evidence in your public code.",
+      "evidence_ids": [
+        "ev_b513ddbf0489"
+      ]
+    },
+    {
+      "skill_id": "nginx",
+      "skill": "Nginx",
+      "weight": 1.5,
+      "points_available": 3,
+      "reason": "Preferred, mentioned once. We found team-project: deploy/nginx.conf, but it does not count: No commit to this file is linked to the GitHub account octo-dev.",
+      "evidence_ids": [
+        "ev_7cc044ef8848",
+        "ev_037b6b4187ce",
+        "ev_eaba698af22d"
+      ]
+    }
+  ],
+  "breakdown": [
+    {
+      "skill_id": "docker",
+      "skill": "Docker",
+      "level": "required",
+      "mentions": 3,
+      "status": "proven",
+      "confidence": 0.8,
+      "weight": 4.0,
+      "credit": 0.92,
+      "points": 3.68
+    },
+    {
+      "skill_id": "kubernetes",
+      "skill": "Kubernetes",
+      "level": "required",
+      "mentions": 2,
+      "status": "claimed",
+      "confidence": 0.0,
+      "weight": 3.5,
+      "credit": 0.25,
+      "points": 0.88
+    },
+    {
+      "skill_id": "terraform",
+      "skill": "Terraform",
+      "level": "required",
+      "mentions": 2,
+      "status": "proven",
+      "confidence": 0.7,
+      "weight": 3.5,
+      "credit": 0.88,
+      "points": 3.08
+    },
+    {
+      "skill_id": "aws",
+      "skill": "AWS",
+      "level": "required",
+      "mentions": 1,
+      "status": "proven",
+      "confidence": 0.7,
+      "weight": 3.0,
+      "credit": 0.88,
+      "points": 2.64
+    },
+    {
+      "skill_id": "ci-cd",
+      "skill": "CI/CD",
+      "level": "required",
+      "mentions": 1,
+      "status": "proven",
+      "confidence": 0.8,
+      "weight": 3.0,
+      "credit": 0.92,
+      "points": 2.76
+    },
+    {
+      "skill_id": "github-actions",
+      "skill": "GitHub Actions",
+      "level": "required",
+      "mentions": 1,
+      "status": "proven",
+      "confidence": 0.8,
+      "weight": 3.0,
+      "credit": 0.92,
+      "points": 2.76
+    },
+    {
+      "skill_id": "linux",
+      "skill": "Linux",
+      "level": "required",
+      "mentions": 1,
+      "status": "missing",
+      "confidence": 0.0,
+      "weight": 3.0,
+      "credit": 0.0,
+      "points": 0.0
+    },
+    {
+      "skill_id": "python",
+      "skill": "Python",
+      "level": "required",
+      "mentions": 1,
+      "status": "proven",
+      "confidence": 0.7,
+      "weight": 3.0,
+      "credit": 0.88,
+      "points": 2.64
+    },
+    {
+      "skill_id": "bash",
+      "skill": "Shell scripting",
+      "level": "required",
+      "mentions": 1,
+      "status": "proven",
+      "confidence": 0.7,
+      "weight": 3.0,
+      "credit": 0.88,
+      "points": 2.64
+    },
+    {
+      "skill_id": "ansible",
+      "skill": "Ansible",
+      "level": "preferred",
+      "mentions": 1,
+      "status": "missing",
+      "confidence": 0.0,
+      "weight": 1.5,
+      "credit": 0.0,
+      "points": 0.0
+    },
+    {
+      "skill_id": "grafana",
+      "skill": "Grafana",
+      "level": "preferred",
+      "mentions": 1,
+      "status": "missing",
+      "confidence": 0.0,
+      "weight": 1.5,
+      "credit": 0.0,
+      "points": 0.0
+    },
+    {
+      "skill_id": "helm",
+      "skill": "Helm",
+      "level": "preferred",
+      "mentions": 1,
+      "status": "missing",
+      "confidence": 0.0,
+      "weight": 1.5,
+      "credit": 0.0,
+      "points": 0.0
+    },
+    {
+      "skill_id": "nginx",
+      "skill": "Nginx",
+      "level": "preferred",
+      "mentions": 1,
+      "status": "claimed",
+      "confidence": 0.0,
+      "weight": 1.5,
+      "credit": 0.25,
+      "points": 0.38
+    },
+    {
+      "skill_id": "prometheus",
+      "skill": "Prometheus",
+      "level": "preferred",
+      "mentions": 1,
+      "status": "missing",
+      "confidence": 0.0,
+      "weight": 1.5,
+      "credit": 0.0,
+      "points": 0.0
+    }
+  ]
+}

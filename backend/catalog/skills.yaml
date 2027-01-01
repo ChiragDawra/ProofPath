@@ -1,0 +1,953 @@
+# Skill catalog. Adding a skill means editing this file, not code.
+#
+# aliases      matched without regard to case
+# exact        matched with case, for names that are also ordinary words
+# files        path and content are regular expressions; BOTH must match
+# packages     dependency names per ecosystem. A trailing * matches a prefix.
+# modules      import names, when they differ from the package name
+# extensions   marks a programming language
+# resources    first is the main one; `easier` is added when someone struggles
+# Check links with: uv run python scripts/check_links.py
+
+# Ordinary phrases that contain a skill name. Regular expressions, removed before matching.
+ignore:
+  - 'react native'
+  - 'google docs'
+  - 'go[- ]to\b'
+  - 'go (live|through|above|beyond|over|ahead|into|further)\b'
+  - 'spring (semester|term|break|of )?\s*\d{4}'
+  - 'swift(ly)? (response|resolution|delivery)'
+
+
+skills:
+  # --- Containers and orchestration ---------------------------------------------------------
+  - id: docker
+    name: Docker
+    aliases: [docker, dockerfile, dockerized, containerization, containers]
+    hours: 8
+    needs: [linux]
+    concepts: [Images and layers, Multi-stage builds, Volumes, Container networking]
+    goals: ["Write a Dockerfile and explain each layer", "Shrink an image with a multi-stage build and run it with a volume"]
+    build_task: "Add a multi-stage Dockerfile that builds and runs the app"
+    proves_when: "A Dockerfile with a FROM line is on the default branch"
+    files: [{path: '(^|/)(dockerfile[^/]*|[^/]+\.dockerfile|containerfile)$', content: '^\s*FROM\s+\S+'}]
+    resources:
+      - {title: "Docker: Get started", url: "https://docs.docker.com/get-started/", level: beginner}
+      - {title: "Dockerfile best practices", url: "https://docs.docker.com/build/building/best-practices/", level: intermediate}
+    easier: {title: "Docker curriculum for beginners", url: "https://docker-curriculum.com/", level: beginner}
+
+  - id: docker-compose
+    name: Docker Compose
+    aliases: [docker compose, docker-compose]
+    hours: 4
+    needs: [docker]
+    concepts: [Services, Networks, Volumes, Health checks]
+    goals: ["Run an app and its database together with one command"]
+    build_task: "Add a compose file that starts the app with its database"
+    proves_when: "A compose file with a services section is on the default branch"
+    files: [{path: '(^|/)(docker-)?compose[^/]*\.ya?ml$', content: '^services\s*:'}]
+    resources:
+      - {title: "Docker Compose quickstart", url: "https://docs.docker.com/compose/gettingstarted/", level: beginner}
+      - {title: "How Compose works", url: "https://docs.docker.com/compose/intro/compose-application-model/", level: intermediate}
+    easier: {title: "Awesome Compose examples", url: "https://github.com/docker/awesome-compose", level: beginner}
+
+  - id: kubernetes
+    name: Kubernetes
+    aliases: [kubernetes, k8s, eks, gke, aks]
+    hours: 14
+    needs: [docker]
+    concepts: [Pods, Deployments, Services, Ingress, ConfigMaps and Secrets]
+    goals: ["Explain pods, deployments and services, and run one locally", "Deploy a service and reach it through an Ingress", "Roll out an update and roll it back"]
+    build_task: "Add a Deployment and a Service manifest for the app"
+    proves_when: "A YAML file with apiVersion and a kind such as Deployment is on the default branch"
+    files: [{path: '\.ya?ml$', content: '^kind:\s*(Deployment|Service|Ingress|StatefulSet|DaemonSet|CronJob|Job|Pod)\s*$', also: '^apiVersion:\s*\S+'}]
+    resources:
+      - {title: "Kubernetes Basics", url: "https://kubernetes.io/docs/tutorials/kubernetes-basics/", level: beginner}
+      - {title: "Connecting applications with Services", url: "https://kubernetes.io/docs/tutorials/services/connect-applications-service/", level: intermediate}
+    easier: {title: "Hello Minikube", url: "https://kubernetes.io/docs/tutorials/hello-minikube/", level: beginner}
+
+  - id: helm
+    name: Helm
+    aliases: [helm charts, helm chart]
+    exact: [Helm]
+    hours: 5
+    needs: [kubernetes]
+    concepts: [Charts, Values, Templates, Releases]
+    goals: ["Package an app as a chart with configurable values"]
+    build_task: "Package the app's manifests as a Helm chart"
+    proves_when: "A Chart.yaml with apiVersion and name is on the default branch"
+    files: [{path: '(^|/)Chart\.ya?ml$', content: '^name:\s*\S+', also: '^apiVersion:\s*v[12]'}]
+    resources:
+      - {title: "Helm quickstart", url: "https://helm.sh/docs/intro/quickstart/", level: beginner}
+      - {title: "Chart template guide", url: "https://helm.sh/docs/chart_template_guide/getting_started/", level: intermediate}
+    easier: {title: "Using Helm", url: "https://helm.sh/docs/intro/using_helm/", level: beginner}
+
+  # --- Infrastructure and delivery ----------------------------------------------------------
+  - id: terraform
+    name: Terraform
+    aliases: [terraform, infrastructure as code, iac, opentofu]
+    hours: 10
+    needs: []
+    concepts: [Providers, State, Modules, Plan and apply]
+    goals: ["Create and destroy one cloud resource from code", "Split configuration into a reusable module with remote state"]
+    build_task: "Describe one piece of the app's infrastructure in Terraform"
+    proves_when: "A .tf file with a resource or module block is on the default branch"
+    files: [{path: '\.tf$', content: '^\s*(resource|module)\s+"'}]
+    resources:
+      - {title: "Terraform tutorials", url: "https://developer.hashicorp.com/terraform/tutorials", level: beginner}
+      - {title: "Terraform language", url: "https://developer.hashicorp.com/terraform/language", level: intermediate}
+    easier: {title: "What is Terraform?", url: "https://developer.hashicorp.com/terraform/intro", level: beginner}
+
+  - id: ansible
+    name: Ansible
+    aliases: [ansible]
+    hours: 6
+    needs: [linux]
+    concepts: [Inventory, Playbooks, Roles, Idempotence]
+    goals: ["Configure a server with a playbook that is safe to run twice"]
+    build_task: "Write a playbook that sets up the app's server"
+    proves_when: "A playbook with hosts and tasks is on the default branch"
+    files: [{path: '\.ya?ml$', content: '^\s*(-[ \t]*)?hosts:\s*\S+', also: '^\s*(tasks|roles):'}]
+    resources:
+      - {title: "Getting started with Ansible", url: "https://docs.ansible.com/ansible/latest/getting_started/index.html", level: beginner}
+      - {title: "Ansible playbooks", url: "https://docs.ansible.com/ansible/latest/playbook_guide/index.html", level: intermediate}
+    easier: {title: "Introduction to Ansible", url: "https://docs.ansible.com/ansible/latest/getting_started/introduction.html", level: beginner}
+
+  - id: ci-cd
+    name: CI/CD
+    aliases: [ci/cd, ci / cd, continuous integration, continuous delivery, continuous deployment, build pipelines, deployment pipelines]
+    hours: 6
+    needs: [git]
+    concepts: [Triggers, Jobs and stages, Caching, Deployment gates]
+    goals: ["Run tests on every push and block merges when they fail"]
+    build_task: "Add a pipeline that runs the tests on every push"
+    proves_when: "A root .github/workflows file or another CI config with jobs is on the default branch"
+    ci: true
+    files:
+      - {path: '^\.github/workflows/[^/]+\.ya?ml$', content: '^jobs\s*:'}
+      - {path: '^\.gitlab-ci\.yml$', content: '^\s*script\s*:'}
+      - {path: '^\.circleci/config\.yml$', content: '^jobs\s*:'}
+      - {path: '^Jenkinsfile$', content: '^\s*(pipeline|node)\b'}
+    resources:
+      - {title: "Understanding GitHub Actions", url: "https://docs.github.com/en/actions/get-started/understand-github-actions", level: beginner}
+      - {title: "Continuous integration", url: "https://docs.github.com/en/actions/get-started/continuous-integration", level: intermediate}
+    easier: {title: "GitHub Actions quickstart", url: "https://docs.github.com/en/actions/get-started/quickstart", level: beginner}
+
+  - id: github-actions
+    name: GitHub Actions
+    aliases: [github actions, github workflows]
+    hours: 5
+    needs: [git]
+    concepts: [Workflow triggers, Jobs and steps, Secrets, Caching]
+    goals: ["Write a workflow that tests and builds the project"]
+    build_task: "Add a GitHub Actions workflow that runs the tests"
+    proves_when: "A file in the root .github/workflows folder with a jobs section is on the default branch"
+    ci: true
+    files: [{path: '^\.github/workflows/[^/]+\.ya?ml$', content: '^jobs\s*:'}]
+    resources:
+      - {title: "GitHub Actions quickstart", url: "https://docs.github.com/en/actions/get-started/quickstart", level: beginner}
+      - {title: "Workflow syntax", url: "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax", level: intermediate}
+    easier: {title: "Understanding GitHub Actions", url: "https://docs.github.com/en/actions/get-started/understand-github-actions", level: beginner}
+
+  - id: jenkins
+    name: Jenkins
+    aliases: [jenkins, jenkinsfile]
+    hours: 6
+    needs: [git]
+    concepts: [Pipelines, Agents, Stages, Credentials]
+    goals: ["Define a build and test pipeline in a Jenkinsfile"]
+    build_task: "Add a Jenkinsfile with build and test stages"
+    proves_when: "A Jenkinsfile with a pipeline block is on the default branch"
+    files: [{path: '(^|/)Jenkinsfile[^/]*$', content: '^\s*(pipeline|node)\b'}]
+    resources:
+      - {title: "Jenkins guided tour", url: "https://www.jenkins.io/doc/pipeline/tour/getting-started/", level: beginner}
+      - {title: "Pipeline syntax", url: "https://www.jenkins.io/doc/book/pipeline/syntax/", level: intermediate}
+    easier: {title: "Creating your first pipeline", url: "https://www.jenkins.io/doc/pipeline/tour/hello-world/", level: beginner}
+
+  - id: aws
+    name: AWS
+    aliases: [aws, amazon web services, ec2, aws lambda, cloudformation, cloudwatch]
+    hours: 14
+    needs: []
+    concepts: [IAM, Compute, Storage with S3, VPC networking]
+    goals: ["Explain IAM roles and grant least privilege", "Deploy a small service and store files in S3", "Put a service in a VPC and monitor it"]
+    build_task: "Deploy one part of the app to AWS, defined in code"
+    proves_when: "Infrastructure code with an AWS resource, or code that imports an AWS SDK, is on the default branch"
+    files:
+      - {path: '\.tf$', content: '^\s*resource\s+"aws_'}
+      - {path: '(^|/)(template|serverless|sam)[^/]*\.ya?ml$', content: '(AWS::|^\s*name:\s*aws)'}
+    packages: {npm: ["@aws-sdk/*", aws-sdk, aws-cdk-lib], pypi: [boto3, aiobotocore, aws-cdk-lib]}
+    modules: {py: [boto3, aiobotocore, aws_cdk]}
+    resources:
+      - {title: "AWS hands-on tutorials", url: "https://aws.amazon.com/getting-started/hands-on/", level: beginner}
+      - {title: "IAM best practices", url: "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html", level: intermediate}
+    easier: {title: "What is cloud computing?", url: "https://aws.amazon.com/what-is-cloud-computing/", level: beginner}
+
+  - id: gcp
+    name: Google Cloud
+    aliases: [gcp, google cloud, google cloud platform, cloud run, bigquery]
+    hours: 12
+    needs: []
+    concepts: [Projects and IAM, Cloud Run, Cloud Storage, Service accounts]
+    goals: ["Deploy a container to Cloud Run", "Connect a service to storage with a service account"]
+    build_task: "Deploy one part of the app to Google Cloud, defined in code"
+    proves_when: "Infrastructure code with a Google resource, or code that imports a Google Cloud library, is on the default branch"
+    files: [{path: '\.tf$', content: '^\s*resource\s+"google_'}]
+    packages: {npm: ["@google-cloud/*"], pypi: ["google-cloud-*"]}
+    modules: {py: [google.cloud]}
+    resources:
+      - {title: "Google Cloud documentation", url: "https://docs.cloud.google.com/docs/get-started", level: beginner}
+      - {title: "Cloud Run documentation", url: "https://docs.cloud.google.com/run/docs", level: intermediate}
+    easier: {title: "Google Cloud overview", url: "https://docs.cloud.google.com/docs/overview", level: beginner}
+
+  - id: azure
+    name: Azure
+    aliases: [azure, microsoft azure]
+    hours: 12
+    needs: []
+    concepts: [Resource groups, App Service, Storage accounts, Entra ID]
+    goals: ["Deploy a web app to App Service", "Secure it with managed identity"]
+    build_task: "Deploy one part of the app to Azure, defined in code"
+    proves_when: "Infrastructure code with an Azure resource, or code that imports an Azure library, is on the default branch"
+    files:
+      - {path: '\.tf$', content: '^\s*resource\s+"azurerm_'}
+      - {path: '\.bicep$', content: '^\s*resource\s+\w+'}
+    packages: {npm: ["@azure/*"], pypi: ["azure-*"]}
+    modules: {py: [azure]}
+    resources:
+      - {title: "Azure fundamentals", url: "https://learn.microsoft.com/en-us/training/paths/microsoft-azure-fundamentals-describe-cloud-concepts/", level: beginner}
+      - {title: "Azure architecture center", url: "https://learn.microsoft.com/en-us/azure/architecture/", level: intermediate}
+    easier: {title: "What is Azure?", url: "https://azure.microsoft.com/en-us/resources/cloud-computing-dictionary/what-is-azure", level: beginner}
+
+  - id: linux
+    name: Linux
+    aliases: [linux, unix, ubuntu, rhel]
+    hours: 8
+    needs: []
+    concepts: [Permissions, Processes, Services, Networking tools]
+    goals: ["Manage files, permissions and processes from the shell", "Run an app as a service that restarts itself"]
+    build_task: "Add a server setup script or a systemd unit for the app"
+    proves_when: "A systemd unit, or a shell script that manages a Linux system, is on the default branch"
+    files:
+      - {path: '\.service$', content: '^\[Service\]'}
+      - {path: '\.sh$', content: '\b(systemctl|apt-get|apt install|yum|dnf|journalctl|useradd|ufw|chown|crontab)\b'}
+    resources:
+      - {title: "Linux Journey", url: "https://linuxjourney.com/", level: beginner}
+      - {title: "systemd service units", url: "https://www.freedesktop.org/software/systemd/man/latest/systemd.service.html", level: intermediate}
+    easier: {title: "The Linux command line for beginners", url: "https://ubuntu.com/tutorials/command-line-for-beginners", level: beginner}
+
+  - id: nginx
+    name: Nginx
+    aliases: [nginx]
+    hours: 4
+    needs: [linux]
+    concepts: [Server blocks, Reverse proxy, TLS, Load balancing]
+    goals: ["Put Nginx in front of an app as a reverse proxy"]
+    build_task: "Add an Nginx config that proxies to the app"
+    proves_when: "An Nginx config with a server block is on the default branch"
+    files: [{path: '(nginx[^/]*|conf\.d/[^/]+|sites-[a-z]+/[^/]+)\.(conf|template)$', content: '^\s*(server|upstream\s+\S+)\s*\{'}]
+    resources:
+      - {title: "Nginx beginner's guide", url: "https://nginx.org/en/docs/beginners_guide.html", level: beginner}
+      - {title: "Nginx reverse proxy", url: "https://docs.nginx.com/nginx/admin-guide/web-server/reverse-proxy/", level: intermediate}
+    easier: {title: "How Nginx processes a request", url: "https://nginx.org/en/docs/http/request_processing.html", level: beginner}
+
+  - id: prometheus
+    name: Prometheus
+    aliases: [prometheus, promql]
+    hours: 6
+    needs: [docker]
+    concepts: [Metrics types, Scraping, PromQL, Alert rules]
+    goals: ["Expose metrics from an app and query them"]
+    build_task: "Expose a metrics endpoint and add a Prometheus scrape config"
+    proves_when: "A Prometheus config with scrape_configs, or code that imports a Prometheus client, is on the default branch"
+    files: [{path: 'prometheus[^/]*\.ya?ml$', content: '^\s*scrape_configs\s*:'}]
+    packages: {npm: [prom-client], pypi: [prometheus-client, prometheus-fastapi-instrumentator]}
+    modules: {py: [prometheus_client, prometheus_fastapi_instrumentator]}
+    resources:
+      - {title: "Prometheus: first steps", url: "https://prometheus.io/docs/introduction/first_steps/", level: beginner}
+      - {title: "Querying basics", url: "https://prometheus.io/docs/prometheus/latest/querying/basics/", level: intermediate}
+    easier: {title: "Prometheus overview", url: "https://prometheus.io/docs/introduction/overview/", level: beginner}
+
+  - id: grafana
+    name: Grafana
+    aliases: [grafana]
+    hours: 4
+    needs: [prometheus]
+    concepts: [Data sources, Panels, Variables, Alerting]
+    goals: ["Build a dashboard that shows an app's health"]
+    build_task: "Add a provisioned Grafana dashboard for the app"
+    proves_when: "A Grafana dashboard JSON or provisioning file is on the default branch"
+    files:
+      - {path: 'grafana.*\.json$', content: '"panels"\s*:'}
+      - {path: 'grafana.*\.ya?ml$', content: '^\s*(datasources|providers)\s*:'}
+    resources:
+      - {title: "Grafana fundamentals", url: "https://grafana.com/tutorials/grafana-fundamentals/", level: beginner}
+      - {title: "Build dashboards", url: "https://grafana.com/docs/grafana/latest/dashboards/", level: intermediate}
+    easier: {title: "Build your first dashboard", url: "https://grafana.com/docs/grafana/latest/getting-started/build-first-dashboard/", level: beginner}
+
+  - id: git
+    name: Git
+    aliases: [version control]
+    exact: [Git, GitHub, GitLab]
+    hours: 3
+    needs: []
+    concepts: [Branches, Merging, Rebasing, Undoing changes]
+    goals: ["Work on a branch, open a pull request and resolve a conflict"]
+    build_task: "Add a .gitignore suited to the project"
+    proves_when: "A .gitignore you committed is on the default branch"
+    files: [{path: '^\.gitignore$', content: '^[^#\s].*'}]
+    resources:
+      - {title: "Pro Git book", url: "https://git-scm.com/book/en/v2", level: beginner}
+      - {title: "GitHub flow", url: "https://docs.github.com/en/get-started/using-github/github-flow", level: intermediate}
+    easier: {title: "Learn Git Branching", url: "https://learngitbranching.js.org/", level: beginner}
+
+  # --- Languages ----------------------------------------------------------------------------
+  - id: python
+    name: Python
+    aliases: [python, python3]
+    hours: 12
+    needs: []
+    concepts: [Data structures, Functions, Exceptions, Modules]
+    goals: ["Write a script that reads, changes and saves data", "Structure a small package with tests"]
+    build_task: "Add a small Python tool that automates something in the project"
+    proves_when: "Python code you committed, more than a short script, is on the default branch"
+    extensions: [.py, .ipynb]
+    resources:
+      - {title: "The Python tutorial", url: "https://docs.python.org/3/tutorial/", level: beginner}
+      - {title: "Python packaging guide", url: "https://packaging.python.org/en/latest/tutorials/packaging-projects/", level: intermediate}
+    easier: {title: "Automate the Boring Stuff", url: "https://automatetheboringstuff.com/", level: beginner}
+
+  - id: javascript
+    name: JavaScript
+    aliases: [javascript, es6]
+    exact: [JS]
+    hours: 12
+    needs: []
+    concepts: [Closures, Promises, The event loop, Modules]
+    goals: ["Use promises and async functions with confidence", "Structure code into modules with tests"]
+    build_task: "Add an interactive feature written in JavaScript"
+    proves_when: "JavaScript code you committed, more than a short script, is on the default branch"
+    extensions: [.js, .jsx, .mjs, .cjs]
+    resources:
+      - {title: "MDN JavaScript guide", url: "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide", level: beginner}
+      - {title: "The modern JavaScript tutorial", url: "https://javascript.info/", level: intermediate}
+    easier: {title: "MDN: dynamic scripting", url: "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting", level: beginner}
+
+  - id: typescript
+    name: TypeScript
+    aliases: [typescript]
+    exact: [TS]
+    hours: 8
+    needs: [javascript]
+    concepts: [Types and interfaces, Generics, Narrowing, Strict mode]
+    goals: ["Type a module and fix every strict mode error", "Write a generic function with useful types"]
+    build_task: "Convert one module to strict TypeScript"
+    proves_when: "TypeScript code you committed, more than a short script, is on the default branch"
+    extensions: [.ts, .tsx]
+    resources:
+      - {title: "TypeScript handbook", url: "https://www.typescriptlang.org/docs/handbook/intro.html", level: beginner}
+      - {title: "Generics", url: "https://www.typescriptlang.org/docs/handbook/2/generics.html", level: intermediate}
+    easier: {title: "TypeScript in 5 minutes", url: "https://www.typescriptlang.org/docs/handbook/typescript-in-5-minutes.html", level: beginner}
+
+  - id: java
+    name: Java
+    aliases: [java]
+    hours: 12
+    needs: []
+    concepts: [Classes and interfaces, Collections, Streams, Exceptions]
+    goals: ["Model a small problem with classes and collections", "Use streams and handle errors cleanly"]
+    build_task: "Add a small Java service or library with tests"
+    proves_when: "Java code you committed, more than a short script, is on the default branch"
+    extensions: [.java]
+    resources:
+      - {title: "Learn Java", url: "https://dev.java/learn/", level: beginner}
+      - {title: "The Stream API", url: "https://dev.java/learn/api/streams/", level: intermediate}
+    easier: {title: "Getting started with Java", url: "https://dev.java/learn/getting-started/", level: beginner}
+
+  - id: go
+    name: Go
+    aliases: [golang]
+    exact: [Go]
+    hours: 10
+    needs: []
+    concepts: [Goroutines, Channels, Interfaces, Error handling]
+    goals: ["Write a small command-line tool", "Use goroutines and channels safely"]
+    build_task: "Write a small Go service or command-line tool"
+    proves_when: "Go code you committed, more than a short script, is on the default branch"
+    extensions: [.go]
+    resources:
+      - {title: "A tour of Go", url: "https://go.dev/tour/", level: beginner}
+      - {title: "Effective Go", url: "https://go.dev/doc/effective_go", level: intermediate}
+    easier: {title: "Go by Example", url: "https://gobyexample.com/", level: beginner}
+
+  - id: cpp
+    name: C++
+    aliases: ["c++", "cpp"]
+    hours: 12
+    needs: []
+    concepts: [Pointers and references, RAII, Templates, The STL]
+    goals: ["Use references, smart pointers and containers", "Write a class that manages a resource safely"]
+    build_task: "Add a small C++ program with a build file"
+    proves_when: "C++ code you committed, more than a short script, is on the default branch"
+    extensions: [.cpp, .cc, .cxx, .hpp]
+    resources:
+      - {title: "LearnCpp", url: "https://www.learncpp.com/", level: beginner}
+      - {title: "C++ Core Guidelines", url: "https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines", level: intermediate}
+    easier: {title: "Get started with C++", url: "https://isocpp.org/get-started", level: beginner}
+
+  - id: rust
+    name: Rust
+    aliases: [rustlang]
+    exact: [Rust]
+    hours: 14
+    needs: []
+    concepts: [Ownership, Borrowing, Traits, Error handling]
+    goals: ["Explain ownership and fix borrow errors", "Write a command-line tool with proper errors"]
+    build_task: "Write a small Rust command-line tool"
+    proves_when: "Rust code you committed, more than a short script, is on the default branch"
+    extensions: [.rs]
+    resources:
+      - {title: "The Rust book", url: "https://doc.rust-lang.org/book/", level: beginner}
+      - {title: "Rust by Example", url: "https://doc.rust-lang.org/rust-by-example/", level: intermediate}
+    easier: {title: "Rustlings exercises", url: "https://rustlings.rust-lang.org/", level: beginner}
+
+  - id: dart
+    name: Dart
+    aliases: [dartlang]
+    exact: [Dart]
+    hours: 8
+    needs: []
+    concepts: [Null safety, Futures, Streams, Classes]
+    goals: ["Write typed, null-safe Dart with async code"]
+    build_task: "Add a tested Dart module"
+    proves_when: "Dart code you committed, more than a short script, is on the default branch"
+    extensions: [.dart]
+    resources:
+      - {title: "Introduction to Dart", url: "https://dart.dev/language", level: beginner}
+      - {title: "Asynchronous programming", url: "https://dart.dev/libraries/async/async-await", level: intermediate}
+    easier: {title: "Dart tutorials", url: "https://dart.dev/tutorials", level: beginner}
+
+  - id: swift
+    name: Swift
+    aliases: [swiftui]
+    exact: [Swift]
+    hours: 12
+    needs: []
+    concepts: [Optionals, Value types, Protocols, Concurrency]
+    goals: ["Build a small screen with SwiftUI", "Load data with async functions"]
+    build_task: "Add a small SwiftUI feature"
+    proves_when: "Swift code you committed, more than a short script, is on the default branch"
+    extensions: [.swift]
+    resources:
+      - {title: "A Swift tour", url: "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/guidedtour/", level: beginner}
+      - {title: "Swift concurrency", url: "https://docs.swift.org/swift-book/documentation/the-swift-programming-language/concurrency/", level: intermediate}
+    easier: {title: "Swift getting started", url: "https://www.swift.org/getting-started/", level: beginner}
+
+  - id: bash
+    name: Shell scripting
+    aliases: [bash, shell scripting, shell scripts, bash scripting]
+    exact: [Shell]
+    hours: 4
+    needs: [linux]
+    concepts: [Quoting, Exit codes, Pipes, Functions]
+    goals: ["Write a script that fails safely and explains errors"]
+    build_task: "Add a setup or deploy script with error handling"
+    proves_when: "A shell script with a shebang line is on the default branch"
+    files: [{path: '\.(sh|bash)$', content: '^#!.*\b(ba|z)?sh\b'}]
+    resources:
+      - {title: "Bash guide", url: "https://mywiki.wooledge.org/BashGuide", level: beginner}
+      - {title: "ShellCheck", url: "https://www.shellcheck.net/", level: intermediate}
+    easier: {title: "The shell, from MIT's Missing Semester", url: "https://missing.csail.mit.edu/2020/course-shell/", level: beginner}
+
+  - id: sql
+    name: SQL
+    aliases: [sql]
+    hours: 8
+    needs: []
+    concepts: [Joins, Grouping, Indexes, Transactions]
+    goals: ["Answer questions with joins and grouping", "Use an index and explain a query plan"]
+    build_task: "Add a schema or migration with at least one join query"
+    proves_when: "A .sql file with a real statement is on the default branch"
+    files: [{path: '\.sql$', content: '^\s*(create\s+(or\s+replace\s+)?(table|view|index|function)|select\s|insert\s+into|alter\s+table|with\s+\w+\s+as)'}]
+    resources:
+      - {title: "PostgreSQL tutorial", url: "https://www.postgresql.org/docs/current/tutorial.html", level: beginner}
+      - {title: "Use The Index, Luke", url: "https://use-the-index-luke.com/", level: intermediate}
+    easier: {title: "SQLBolt lessons", url: "https://sqlbolt.com/", level: beginner}
+
+  # --- Web and APIs -------------------------------------------------------------------------
+  - id: html-css
+    name: HTML and CSS
+    aliases: [html, css, html5, css3, html/css]
+    hours: 8
+    needs: []
+    concepts: [Semantic HTML, Flexbox, Grid, Responsive design]
+    goals: ["Build a responsive page with semantic HTML"]
+    build_task: "Add a responsive, accessible page"
+    proves_when: "An HTML or CSS file you committed is on the default branch"
+    files:
+      - {path: '\.html?$', content: '<(main|section|nav|header|article|form|div)\b'}
+      - {path: '\.(css|scss)$', content: '^\s*[^@/\s][^{]{0,200}\{'}
+    resources:
+      - {title: "MDN: learn web development", url: "https://developer.mozilla.org/en-US/docs/Learn_web_development", level: beginner}
+      - {title: "MDN: CSS layout", url: "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout", level: intermediate}
+    easier: {title: "Flexbox Froggy", url: "https://flexboxfroggy.com/", level: beginner}
+
+  - id: react
+    name: React
+    aliases: [react.js, reactjs]
+    exact: [React]
+    hours: 12
+    needs: [javascript]
+    concepts: [Components and props, State, Effects, Keys and lists]
+    goals: ["Build a component with state and props", "Fetch data and handle loading and errors"]
+    build_task: "Add a React screen that loads data and handles errors"
+    proves_when: "A source file that imports react is on the default branch"
+    packages: {npm: [react, react-dom]}
+    resources:
+      - {title: "React quick start", url: "https://react.dev/learn", level: beginner}
+      - {title: "Managing state", url: "https://react.dev/learn/managing-state", level: intermediate}
+    easier: {title: "Tutorial: tic-tac-toe", url: "https://react.dev/learn/tutorial-tic-tac-toe", level: beginner}
+
+  - id: nextjs
+    name: Next.js
+    aliases: [next.js, nextjs]
+    hours: 8
+    needs: [react]
+    concepts: [App router, Server components, Data fetching, Caching]
+    goals: ["Build a page that fetches data on the server"]
+    build_task: "Add a server-rendered Next.js page"
+    proves_when: "A source file that imports from next is on the default branch"
+    packages: {npm: [next]}
+    resources:
+      - {title: "Learn Next.js", url: "https://nextjs.org/learn", level: beginner}
+      - {title: "Next.js documentation", url: "https://nextjs.org/docs", level: intermediate}
+    easier: {title: "React foundations", url: "https://nextjs.org/learn/react-foundations", level: beginner}
+
+  - id: tailwind
+    name: Tailwind CSS
+    aliases: [tailwind, tailwindcss, tailwind css]
+    hours: 4
+    needs: [html-css]
+    concepts: [Utility classes, Responsive variants, Themes, State variants]
+    goals: ["Style a responsive component with utilities"]
+    build_task: "Restyle one page with Tailwind"
+    proves_when: "A stylesheet or config that loads Tailwind is on the default branch"
+    files:
+      - {path: '\.(css|scss)$', content: '^\s*@(import\s+["'']tailwindcss|tailwind\s+\w+)'}
+      - {path: '(^|/)tailwind\.config\.\w+$', content: '\bcontent\s*:'}
+    resources:
+      - {title: "Tailwind documentation", url: "https://tailwindcss.com/docs/installation", level: beginner}
+      - {title: "Styling with utility classes", url: "https://tailwindcss.com/docs/styling-with-utility-classes", level: intermediate}
+    easier: {title: "Responsive design in Tailwind", url: "https://tailwindcss.com/docs/responsive-design", level: beginner}
+
+  - id: nodejs
+    name: Node.js
+    aliases: [node.js, nodejs]
+    exact: [Node]
+    hours: 10
+    needs: [javascript]
+    concepts: [The event loop, Modules, Streams, Error handling]
+    goals: ["Build a small server and handle errors", "Process a large file with streams"]
+    build_task: "Add a Node.js script or server feature"
+    proves_when: "A source file that imports a Node built-in module or a Node server library is on the default branch"
+    packages: {npm: [express, fastify, koa, "@nestjs/*", hono]}
+    modules: {js: [fs, http, path, "node:*", os, crypto, child_process]}
+    resources:
+      - {title: "Introduction to Node.js", url: "https://nodejs.org/en/learn/getting-started/introduction-to-nodejs", level: beginner}
+      - {title: "Don't block the event loop", url: "https://nodejs.org/en/learn/asynchronous-work/dont-block-the-event-loop", level: intermediate}
+    easier: {title: "MDN: Express and Node introduction", url: "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Server-side/Express_Nodejs/Introduction", level: beginner}
+
+  - id: express
+    name: Express
+    aliases: [express.js, expressjs]
+    exact: [Express]
+    hours: 6
+    needs: [nodejs]
+    concepts: [Routing, Middleware, Error handlers, Validation]
+    goals: ["Build routes with validation and error handling"]
+    build_task: "Add a validated Express route with tests"
+    proves_when: "A source file that imports express is on the default branch"
+    packages: {npm: [express]}
+    resources:
+      - {title: "Express: getting started", url: "https://expressjs.com/en/starter/installing.html", level: beginner}
+      - {title: "Writing middleware", url: "https://expressjs.com/en/guide/writing-middleware.html", level: intermediate}
+    easier: {title: "Basic routing", url: "https://expressjs.com/en/starter/basic-routing.html", level: beginner}
+
+  - id: fastapi
+    name: FastAPI
+    aliases: [fastapi, fast api]
+    hours: 6
+    needs: [python]
+    concepts: [Path operations, Pydantic models, Dependencies, Async]
+    goals: ["Build validated endpoints with automatic docs"]
+    build_task: "Add a FastAPI endpoint with a validated body and a test"
+    proves_when: "A source file that imports fastapi is on the default branch"
+    packages: {pypi: [fastapi]}
+    resources:
+      - {title: "FastAPI tutorial", url: "https://fastapi.tiangolo.com/tutorial/", level: beginner}
+      - {title: "Bigger applications", url: "https://fastapi.tiangolo.com/tutorial/bigger-applications/", level: intermediate}
+    easier: {title: "FastAPI first steps", url: "https://fastapi.tiangolo.com/tutorial/first-steps/", level: beginner}
+
+  - id: django
+    name: Django
+    aliases: [django, django rest framework]
+    hours: 10
+    needs: [python]
+    concepts: [Models, Views, Migrations, Authentication]
+    goals: ["Build a model, view and form", "Add authentication and tests"]
+    build_task: "Add a Django app with a model and tests"
+    proves_when: "A source file that imports django is on the default branch"
+    packages: {pypi: [django, djangorestframework]}
+    modules: {py: [django, rest_framework]}
+    resources:
+      - {title: "Django tutorial", url: "https://docs.djangoproject.com/en/stable/intro/tutorial01/", level: beginner}
+      - {title: "Django topics", url: "https://docs.djangoproject.com/en/stable/topics/", level: intermediate}
+    easier: {title: "Django Girls tutorial", url: "https://tutorial.djangogirls.org/en/", level: beginner}
+
+  - id: flask
+    name: Flask
+    aliases: [flask framework]
+    exact: [Flask]
+    hours: 5
+    needs: [python]
+    concepts: [Routing, Blueprints, Templates, Request context]
+    goals: ["Build a small API split into blueprints"]
+    build_task: "Add a Flask endpoint with a test"
+    proves_when: "A source file that imports flask is on the default branch"
+    packages: {pypi: [flask]}
+    resources:
+      - {title: "Flask tutorial", url: "https://flask.palletsprojects.com/en/stable/tutorial/", level: beginner}
+      - {title: "Blueprints", url: "https://flask.palletsprojects.com/en/stable/blueprints/", level: intermediate}
+    easier: {title: "Flask quickstart", url: "https://flask.palletsprojects.com/en/stable/quickstart/", level: beginner}
+
+  - id: spring-boot
+    name: Spring Boot
+    aliases: [spring boot, springboot, spring framework]
+    exact: [Spring]
+    hours: 12
+    needs: [java]
+    concepts: [Dependency injection, REST controllers, Spring Data, Configuration]
+    goals: ["Build a REST controller with dependency injection", "Store data with Spring Data and test it"]
+    build_task: "Add a Spring Boot endpoint with a test"
+    proves_when: "A Java file that imports org.springframework is on the default branch"
+    packages: {maven: ["spring-boot*"]}
+    modules: {java: [org.springframework]}
+    resources:
+      - {title: "Building a REST service", url: "https://spring.io/guides/gs/rest-service", level: beginner}
+      - {title: "Accessing data with JPA", url: "https://spring.io/guides/gs/accessing-data-jpa", level: intermediate}
+    easier: {title: "Spring quickstart", url: "https://spring.io/quickstart", level: beginner}
+
+  - id: flutter
+    name: Flutter
+    aliases: [flutter]
+    hours: 12
+    needs: [dart]
+    concepts: [Widgets, State, Layout, Navigation]
+    goals: ["Build a screen from widgets", "Manage state across two screens"]
+    build_task: "Add a Flutter screen with state and a widget test"
+    proves_when: "A Dart file that imports package:flutter is on the default branch"
+    modules: {dart: ["package:flutter/"]}
+    resources:
+      - {title: "Learn Flutter", url: "https://docs.flutter.dev/learn", level: beginner}
+      - {title: "State management", url: "https://docs.flutter.dev/data-and-backend/state-mgmt/intro", level: intermediate}
+    easier: {title: "Building layouts", url: "https://docs.flutter.dev/ui/layout/tutorial", level: beginner}
+
+  - id: rest-api
+    name: REST APIs
+    aliases: [rest api, rest apis, restful, restful apis, restful services, api development, api design]
+    exact: [REST]
+    hours: 5
+    needs: []
+    concepts: [HTTP methods, Status codes, Validation, Pagination]
+    goals: ["Design and build a small resource with correct status codes"]
+    build_task: "Add an API resource with validation and correct status codes"
+    proves_when: "A source file that defines HTTP routes is on the default branch"
+    files:
+      - {path: '\.(js|ts|mjs)$', content: '\b(app|router|server|fastify)\.(get|post|put|patch|delete)\(\s*["''`]/'}
+      - {path: '\.py$', content: '^\s*@\w+\.(get|post|put|patch|delete|route)\(\s*["'']'}
+      - {path: '\.java$', content: '^\s*@(Get|Post|Put|Patch|Delete)Mapping\b'}
+    source_scan: true
+    resources:
+      - {title: "MDN: HTTP overview", url: "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview", level: beginner}
+      - {title: "Microsoft REST API guidelines", url: "https://learn.microsoft.com/en-us/azure/architecture/best-practices/api-design", level: intermediate}
+    easier: {title: "MDN: HTTP response status codes", url: "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status", level: beginner}
+
+  - id: graphql
+    name: GraphQL
+    aliases: [graphql]
+    hours: 6
+    needs: [rest-api]
+    concepts: [Schemas, Queries, Mutations, Resolvers]
+    goals: ["Define a schema and resolve a nested query"]
+    build_task: "Add a GraphQL schema with one query and one mutation"
+    proves_when: "A GraphQL schema, or code that imports a GraphQL library, is on the default branch"
+    files: [{path: '\.(graphql|gql)$', content: '^\s*(type|query|mutation|schema|extend)\b'}]
+    packages: {npm: [graphql, "@apollo/*", graphql-request, urql], pypi: [graphene, strawberry-graphql, ariadne]}
+    modules: {py: [graphene, strawberry, ariadne]}
+    resources:
+      - {title: "Introduction to GraphQL", url: "https://graphql.org/learn/", level: beginner}
+      - {title: "GraphQL best practices", url: "https://graphql.org/learn/best-practices/", level: intermediate}
+    easier: {title: "Queries", url: "https://graphql.org/learn/queries/", level: beginner}
+
+  - id: websockets
+    name: WebSockets
+    aliases: [websocket, websockets, socket.io, real-time communication]
+    hours: 4
+    needs: []
+    concepts: [Handshake, Broadcasting, Reconnection, Authentication]
+    goals: ["Send live updates to several clients and handle reconnects"]
+    build_task: "Add a live update to the app over WebSockets"
+    proves_when: "A source file that imports a WebSocket library is on the default branch"
+    packages: {npm: [ws, socket.io, socket.io-client], pypi: [websockets, python-socketio]}
+    modules: {py: [websockets, socketio]}
+    resources:
+      - {title: "MDN: WebSockets API", url: "https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API", level: beginner}
+      - {title: "Socket.IO rooms", url: "https://socket.io/docs/v4/rooms/", level: intermediate}
+    easier: {title: "Socket.IO tutorial", url: "https://socket.io/docs/v4/tutorial/introduction", level: beginner}
+
+  # --- Data stores and messaging ------------------------------------------------------------
+  - id: postgresql
+    name: PostgreSQL
+    aliases: [postgresql, postgres, supabase]
+    hours: 7
+    needs: [sql]
+    concepts: [Schemas and keys, Indexes, Transactions, Query plans]
+    goals: ["Design a schema with keys and constraints", "Speed up a query with an index"]
+    build_task: "Store one feature's data in PostgreSQL with a migration"
+    proves_when: "A source file that imports a PostgreSQL driver is on the default branch"
+    files: [{path: '(^|/)schema\.prisma$', content: 'provider\s*=\s*"postgres(ql)?"'}]
+    packages: {npm: [pg, postgres, "@supabase/supabase-js", "@neondatabase/serverless"], pypi: [psycopg, psycopg2, psycopg2-binary, asyncpg, supabase], maven: [postgresql]}
+    modules: {py: [psycopg, psycopg2, asyncpg, supabase], java: [org.postgresql]}
+    resources:
+      - {title: "PostgreSQL tutorial", url: "https://www.postgresql.org/docs/current/tutorial.html", level: beginner}
+      - {title: "PostgreSQL indexes", url: "https://www.postgresql.org/docs/current/indexes.html", level: intermediate}
+    easier: {title: "PostgreSQL exercises", url: "https://pgexercises.com/", level: beginner}
+
+  - id: mysql
+    name: MySQL
+    aliases: [mysql, mariadb]
+    hours: 6
+    needs: [sql]
+    concepts: [Schemas and keys, Indexes, Transactions, Joins]
+    goals: ["Design a schema and query it from an app"]
+    build_task: "Store one feature's data in MySQL"
+    proves_when: "A source file that imports a MySQL driver is on the default branch"
+    files: [{path: '(^|/)schema\.prisma$', content: 'provider\s*=\s*"mysql"'}]
+    packages: {npm: [mysql, mysql2], pypi: [mysql-connector-python, pymysql, mysqlclient], maven: [mysql-connector-java, mysql-connector-j]}
+    modules: {py: [mysql, pymysql, MySQLdb], java: [com.mysql]}
+    resources:
+      - {title: "MySQL tutorial", url: "https://dev.mysql.com/doc/refman/8.4/en/tutorial.html", level: beginner}
+      - {title: "MySQL optimization", url: "https://dev.mysql.com/doc/refman/8.4/en/optimization.html", level: intermediate}
+    easier: {title: "SQLBolt lessons", url: "https://sqlbolt.com/", level: beginner}
+
+  - id: mongodb
+    name: MongoDB
+    aliases: [mongodb, mongoose]
+    exact: [Mongo]
+    hours: 6
+    needs: []
+    concepts: [Documents, Indexes, Aggregation, Schema design]
+    goals: ["Model related data as documents and query it"]
+    build_task: "Store one feature's data in MongoDB with an index"
+    proves_when: "A source file that imports a MongoDB driver is on the default branch"
+    packages: {npm: [mongodb, mongoose], pypi: [pymongo, motor], maven: ["mongodb-driver*", spring-boot-starter-data-mongodb]}
+    modules: {py: [pymongo, motor], java: [com.mongodb]}
+    resources:
+      - {title: "MongoDB: getting started", url: "https://www.mongodb.com/docs/manual/tutorial/getting-started/", level: beginner}
+      - {title: "Data modeling", url: "https://www.mongodb.com/docs/manual/data-modeling/", level: intermediate}
+    easier: {title: "MongoDB CRUD operations", url: "https://www.mongodb.com/docs/manual/crud/", level: beginner}
+
+  - id: redis
+    name: Redis
+    aliases: [redis, valkey]
+    hours: 4
+    needs: []
+    concepts: [Data types, Expiry, Caching patterns, Pub/sub]
+    goals: ["Cache a slow call and expire it correctly"]
+    build_task: "Cache one slow endpoint in Redis with an expiry"
+    proves_when: "A source file that imports a Redis client is on the default branch"
+    packages: {npm: [redis, ioredis, "@upstash/redis", bullmq], pypi: [redis, aioredis], maven: [jedis, lettuce-core, spring-boot-starter-data-redis]}
+    modules: {py: [redis, aioredis], java: [redis.clients, org.springframework.data.redis]}
+    resources:
+      - {title: "Redis data types", url: "https://redis.io/docs/latest/develop/data-types/", level: beginner}
+      - {title: "Redis key expiry", url: "https://redis.io/docs/latest/commands/expire/", level: intermediate}
+    easier: {title: "Get started with Redis", url: "https://redis.io/docs/latest/get-started/", level: beginner}
+
+  - id: kafka
+    name: Kafka
+    aliases: [kafka, apache kafka, event streaming]
+    hours: 8
+    needs: [docker]
+    concepts: [Topics and partitions, Consumer groups, Offsets, Delivery guarantees]
+    goals: ["Produce and consume events", "Scale consumers with a group and handle failures"]
+    build_task: "Publish one app event to Kafka and consume it"
+    proves_when: "A source file that imports a Kafka client is on the default branch"
+    packages: {npm: [kafkajs, "@confluentinc/kafka-javascript"], pypi: [kafka-python, confluent-kafka, aiokafka], maven: [spring-kafka, kafka-clients]}
+    modules: {py: [kafka, confluent_kafka, aiokafka], java: [org.apache.kafka, org.springframework.kafka]}
+    resources:
+      - {title: "Apache Kafka quickstart", url: "https://kafka.apache.org/quickstart", level: beginner}
+      - {title: "Kafka documentation", url: "https://kafka.apache.org/documentation/", level: intermediate}
+    easier: {title: "Kafka 101", url: "https://developer.confluent.io/courses/apache-kafka/events/", level: beginner}
+
+  - id: rabbitmq
+    name: RabbitMQ
+    aliases: [rabbitmq, message queue, message queues]
+    hours: 5
+    needs: []
+    concepts: [Exchanges, Queues, Acknowledgements, Dead letters]
+    goals: ["Move slow work to a queue and retry failures"]
+    build_task: "Move one slow task to a RabbitMQ worker"
+    proves_when: "A source file that imports a RabbitMQ client is on the default branch"
+    packages: {npm: [amqplib], pypi: [pika, aio-pika], maven: [spring-boot-starter-amqp, amqp-client]}
+    modules: {py: [pika, aio_pika], java: [com.rabbitmq]}
+    resources:
+      - {title: "RabbitMQ tutorials", url: "https://www.rabbitmq.com/tutorials", level: beginner}
+      - {title: "Consumer acknowledgements", url: "https://www.rabbitmq.com/docs/confirms", level: intermediate}
+    easier: {title: "RabbitMQ: AMQP concepts", url: "https://www.rabbitmq.com/tutorials/amqp-concepts", level: beginner}
+
+  # --- AI and data --------------------------------------------------------------------------
+  - id: numpy
+    name: NumPy
+    aliases: [numpy]
+    hours: 4
+    needs: [python]
+    concepts: [Arrays, Broadcasting, Indexing, Vectorization]
+    goals: ["Replace loops with array operations"]
+    build_task: "Add a vectorized calculation with a test"
+    proves_when: "A source file that imports numpy is on the default branch"
+    packages: {pypi: [numpy]}
+    resources:
+      - {title: "NumPy quickstart", url: "https://numpy.org/doc/stable/user/quickstart.html", level: beginner}
+      - {title: "Broadcasting", url: "https://numpy.org/doc/stable/user/basics.broadcasting.html", level: intermediate}
+    easier: {title: "NumPy for absolute beginners", url: "https://numpy.org/doc/stable/user/absolute_beginners.html", level: beginner}
+
+  - id: pandas
+    name: pandas
+    aliases: [pandas]
+    hours: 6
+    needs: [python]
+    concepts: [DataFrames, Grouping, Merging, Missing data]
+    goals: ["Clean a messy dataset and summarize it"]
+    build_task: "Add a data cleaning step with a test"
+    proves_when: "A source file that imports pandas is on the default branch"
+    packages: {pypi: [pandas]}
+    resources:
+      - {title: "pandas: getting started tutorials", url: "https://pandas.pydata.org/docs/getting_started/intro_tutorials/index.html", level: beginner}
+      - {title: "Group by: split, apply, combine", url: "https://pandas.pydata.org/docs/user_guide/groupby.html", level: intermediate}
+    easier: {title: "10 minutes to pandas", url: "https://pandas.pydata.org/docs/user_guide/10min.html", level: beginner}
+
+  - id: scikit-learn
+    name: scikit-learn
+    aliases: [scikit-learn, sklearn, machine learning]
+    hours: 10
+    needs: [python, numpy]
+    concepts: [Train and test splits, Overfitting, Metrics, Pipelines]
+    goals: ["Train a model and measure it on unseen data", "Build a pipeline and tune it without leaking data"]
+    build_task: "Train and evaluate a model with a proper test split"
+    proves_when: "A source file that imports sklearn is on the default branch"
+    packages: {pypi: [scikit-learn, xgboost, lightgbm]}
+    modules: {py: [sklearn, xgboost, lightgbm]}
+    resources:
+      - {title: "scikit-learn: getting started", url: "https://scikit-learn.org/stable/getting_started.html", level: beginner}
+      - {title: "Common pitfalls", url: "https://scikit-learn.org/stable/common_pitfalls.html", level: intermediate}
+    easier: {title: "Google's machine learning crash course", url: "https://developers.google.com/machine-learning/crash-course", level: beginner}
+
+  - id: pytorch
+    name: PyTorch
+    aliases: [pytorch, deep learning]
+    hours: 14
+    needs: [python, numpy]
+    concepts: [Tensors, Autograd, Training loops, Data loaders]
+    goals: ["Write a training loop from scratch", "Train on a real dataset and track validation loss"]
+    build_task: "Train a small model and save its metrics"
+    proves_when: "A source file that imports torch is on the default branch"
+    packages: {pypi: [torch, torchvision, pytorch-lightning]}
+    modules: {py: [torch, torchvision, pytorch_lightning]}
+    resources:
+      - {title: "PyTorch: learn the basics", url: "https://docs.pytorch.org/tutorials/beginner/basics/intro.html", level: beginner}
+      - {title: "What is torch.nn really?", url: "https://docs.pytorch.org/tutorials/beginner/nn_tutorial.html", level: intermediate}
+    easier: {title: "Deep learning: a 60 minute blitz", url: "https://docs.pytorch.org/tutorials/beginner/deep_learning_60min_blitz.html", level: beginner}
+
+  - id: tensorflow
+    name: TensorFlow
+    aliases: [tensorflow, keras]
+    hours: 12
+    needs: [python, numpy]
+    concepts: [Layers, Training, Callbacks, Saving models]
+    goals: ["Train a classifier with Keras", "Prevent overfitting and save the best model"]
+    build_task: "Train a small Keras model and save its metrics"
+    proves_when: "A source file that imports tensorflow or keras is on the default branch"
+    packages: {pypi: [tensorflow, keras, tflite-runtime]}
+    modules: {py: [tensorflow, keras, tflite_runtime]}
+    resources:
+      - {title: "TensorFlow tutorials", url: "https://www.tensorflow.org/tutorials", level: beginner}
+      - {title: "Overfit and underfit", url: "https://www.tensorflow.org/tutorials/keras/overfit_and_underfit", level: intermediate}
+    easier: {title: "TensorFlow quickstart for beginners", url: "https://www.tensorflow.org/tutorials/quickstart/beginner", level: beginner}
+
+  - id: hugging-face
+    name: Hugging Face
+    aliases: [hugging face, huggingface, transformers library]
+    hours: 7
+    needs: [python]
+    concepts: [Pipelines, Tokenizers, Fine-tuning, Datasets]
+    goals: ["Run a pretrained model and measure its output"]
+    build_task: "Use a pretrained model for one feature and evaluate it"
+    proves_when: "A source file that imports a Hugging Face library is on the default branch"
+    packages: {pypi: [transformers, datasets, huggingface-hub, sentence-transformers, diffusers], npm: ["@huggingface/*"]}
+    modules: {py: [transformers, datasets, huggingface_hub, sentence_transformers, diffusers]}
+    resources:
+      - {title: "Hugging Face LLM course", url: "https://huggingface.co/learn/llm-course/chapter1/1", level: beginner}
+      - {title: "Transformers documentation", url: "https://huggingface.co/docs/transformers/index", level: intermediate}
+    easier: {title: "Transformers quickstart", url: "https://huggingface.co/docs/transformers/quicktour", level: beginner}
+
+  - id: llm-apis
+    name: LLM APIs
+    aliases: [llm, llms, large language models, generative ai, genai, openai api, prompt engineering, ai agents]
+    hours: 6
+    needs: []
+    concepts: [Prompting, Structured output, Tool calling, Evaluation]
+    goals: ["Get validated JSON from a model and handle failures"]
+    build_task: "Add one model-backed feature with validated output"
+    proves_when: "A source file that imports a model provider's SDK is on the default branch"
+    packages: {npm: [openai, "@anthropic-ai/sdk", "@google/genai", "@google/generative-ai", groq-sdk, ai], pypi: [openai, anthropic, google-genai, google-generativeai, groq, litellm]}
+    modules: {py: [openai, anthropic, google.genai, google.generativeai, groq, litellm]}
+    resources:
+      - {title: "Gemini API quickstart", url: "https://ai.google.dev/gemini-api/docs/quickstart", level: beginner}
+      - {title: "Prompt engineering guide", url: "https://www.promptingguide.ai/", level: intermediate}
+    easier: {title: "Introduction to prompting", url: "https://www.promptingguide.ai/introduction", level: beginner}
+
+  - id: langchain
+    name: LangChain
+    aliases: [langchain, langgraph, rag, retrieval augmented generation, retrieval-augmented generation]
+    hours: 7
+    needs: [llm-apis]
+    concepts: [Retrieval, Embeddings, Chains, Agents]
+    goals: ["Answer questions over documents and show sources"]
+    build_task: "Add question answering over a small set of documents"
+    proves_when: "A source file that imports langchain or langgraph is on the default branch"
+    packages: {pypi: ["langchain*", "langgraph*", llama-index], npm: [langchain, "@langchain/*"]}
+    modules: {py: [langchain, langchain_core, langchain_community, langchain_openai, langgraph, llama_index]}
+    resources:
+      - {title: "LangChain documentation", url: "https://docs.langchain.com/oss/python/langchain/overview", level: beginner}
+      - {title: "LangGraph documentation", url: "https://docs.langchain.com/oss/python/langgraph/overview", level: intermediate}
+    easier: {title: "What is retrieval-augmented generation?", url: "https://aws.amazon.com/what-is/retrieval-augmented-generation/", level: beginner}
+
+  # --- Quality ------------------------------------------------------------------------------
+  - id: testing
+    name: Automated testing
+    aliases: [unit testing, unit tests, automated testing, automated tests, integration testing, integration tests, test automation, pytest, jest, junit, vitest, playwright, cypress, tdd]
+    hours: 5
+    needs: []
+    concepts: [Unit tests, Test doubles, Edge cases, Coverage]
+    goals: ["Cover one module with tests that catch real bugs"]
+    build_task: "Add tests for one module, including failure cases"
+    proves_when: "A test file with at least one test is on the default branch"
+    files:
+      - {path: '(\.(test|spec)\.[jt]sx?|(^|/)(tests?|__tests__)/.*\.[jt]sx?)$', content: '^\s*(describe|test|it)(\.\w+)?\('}
+      - {path: '(^|/)(test_[^/]+|[^/]+_test)\.py$', content: '^\s*(async\s+)?def\s+test_\w+'}
+      - {path: 'Tests?\.java$', content: '^\s*@(Test|ParameterizedTest)\b'}
+      - {path: '_test\.(go|dart)$', content: '^\s*(func\s+Test\w+|test(Widgets)?\()'}
+    resources:
+      - {title: "pytest: get started", url: "https://docs.pytest.org/en/stable/getting-started.html", level: beginner}
+      - {title: "The practical test pyramid", url: "https://martinfowler.com/articles/practical-test-pyramid.html", level: intermediate}
+    easier: {title: "Vitest: getting started", url: "https://vitest.dev/guide/", level: beginner}

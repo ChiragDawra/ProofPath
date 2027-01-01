@@ -1,0 +1,62 @@
+{
+  "id": "qz_69cd8b37008d09da",
+  "objective_id": "obj_kubernetes_1",
+  "skill_id": "kubernetes",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "concept": "Services",
+      "prompt": "Pods in a Deployment are replaced during a rollout, so their IPs change. How should another app in the cluster reach them?",
+      "options": [
+        "Through a Service, which keeps one stable address",
+        "Through the name of the node they run on",
+        "By giving every Pod a fixed IP in its manifest",
+        "By reading the Pod IPs once at startup"
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "concept": "Services",
+      "prompt": "A Service exists but requests to it time out, and it has no endpoints. What do you check first?",
+      "options": [
+        "Whether the Deployment has more than one replica",
+        "Whether its selector matches the Pod labels",
+        "Whether the cluster has an Ingress controller",
+        "Whether the image tag is 'latest'"
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "concept": "Deployments",
+      "prompt": "A new version crashes on start. What does a Deployment do by default?",
+      "options": [
+        "Deletes all Pods and starts again",
+        "Stops the rollout and keeps old Pods serving",
+        "Rolls back to the previous version by itself",
+        "Sends half of the traffic to the broken Pods"
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "concept": "Pods",
+      "prompt": "When does it make sense to put two containers in the same Pod?",
+      "options": [
+        "When one helps the other and they must run together",
+        "When you want to scale them separately",
+        "When they use the same base image",
+        "When both are part of the same product"
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "code",
+      "concept": "Ingress",
+      "prompt": "Complete the rule so that requests to shop.example.com/api reach the Service shop-api on port 80.",
+      "starter": "rules:\n  - host: shop.example.com\n    http:\n      paths:\n        # here\n"
+    }
+  ]
+}

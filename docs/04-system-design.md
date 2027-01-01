@@ -195,12 +195,14 @@ The maximum is 1.0.
 
 ### Skill catalog
 
-`backend/catalog/skills.yaml` holds about 45 skills across the three preset roles. Each entry has
-its aliases, detection rules, 2 to 3 checked resources, one easier resource, typical hours, and a
+`backend/catalog/skills.yaml` holds 57 skills across the three preset roles. Each entry has
+its aliases, detection rules, two checked resources, one easier resource, typical hours, and a
 build task template. Adding a skill means editing this file, not code.
 
 A job skill that is not in the catalog can still be proven. The model must find a file, and code
-must confirm the quoted text is there. Confidence for these is capped at 0.6.
+must confirm that the quoted line is there and names the skill. Confidence is capped at 0.6 when
+only the model found the evidence. For skills outside
+the catalog, documents, dependency lists and comments are refused too.
 
 ## 3. Readiness score
 
@@ -251,13 +253,15 @@ user can see progress.
 ## 5. Re-scan
 
 1. List the user's repos and compare `pushed_at` with the last scan.
-2. For changed repos only, fetch the tree and compare file hashes.
-3. Fetch new or changed files that match a detection rule, then run the evidence checks.
+2. For changed repos only, run the same scan and evidence checks as the first time. Files that
+   counted before are always read again.
+3. Keep existing evidence for unchanged repos. Drop it for repos that are gone.
 4. Recalculate statuses, readiness and plan in one transaction.
 5. Return what changed.
 
-If evidence was deleted, the skill moves back and is listed in `regressions`. A scan that could not
-read GitHub changes nothing.
+If evidence was deleted, the skill moves back and is listed in `regressions`. If GitHub is down,
+nothing changes. If one repo cannot be read, its old evidence stays, the response has a warning, and
+the next re-scan tries it again.
 
 ## 6. Chat
 
@@ -270,16 +274,16 @@ with "I don't have data on that in your journey."
 | Table | Holds | Notes |
 |---|---|---|
 | `journeys` | GitHub username, role, hours, deadline, token hash, resume text | One row per user session |
-| `requirements` | Skills the job asks for, weight, source line | |
+| `requirements` | Skills the job asks for, level, mentions, weight | |
 | `skills` | Status, confidence | Unique per journey and skill |
 | `evidence` | Kind, URL, quote, accepted, rejected reason | |
 | `struggles` | Concept, skill, when added and cleared | |
 | `plans` | Version, weeks as JSON | Old versions are kept |
 | `quizzes` | Questions and correct answers | Answers never leave the backend before grading |
 | `quiz_attempts` | Answers, score | |
-| `scans` | Repos checked, commit per repo, before and after score | |
-| `file_cache` | File hash, detection results | Shared, and only ever public files |
-| `events` | Everything that happened, for the report | Also counts model calls |
+| `scans` | Repos checked, last push per repo, score | Also the history in the report |
+| `events` | What happened and when | For debugging |
+| `model_usage` | Model calls per day | Enforces the daily limit |
 
 Every table has row-level security on with no public policies, so Supabase's public API returns
 nothing. Deleting a journey deletes everything linked to it.
@@ -291,6 +295,7 @@ nothing. Deleting a journey deletes everything linked to it.
 | Resume, job post or repo text contains instructions to the model | Treated as data. The model cannot set a status or score, so the worst case is a rejected suggestion. |
 | Someone uses up the model quota | Daily limit per session and overall, plus input size limits |
 | Session token stolen from the database | Only a SHA-256 hash is stored |
+| A hostile file makes the scanner hang | File size limits, and patterns tested against worst-case input |
 | Private code exposed | The token has public access only, and we only list public repos |
 | Resume data kept too long | The PDF is never stored. Text is deleted with the journey, or after 30 days. |
 | Huge or malformed uploads | PDF only, 4 MB and 10 pages at most. Vercel rejects bodies over 4.5 MB. |

@@ -1,0 +1,417 @@
+{
+  "based_on": "3 public repos, checked 1 Jan 2027, 21:07 UTC",
+  "readiness": 65,
+  "history": [
+    {
+      "at": "2027-01-01T21:07:36.825991+05:30",
+      "readiness": 59
+    },
+    {
+      "at": "2027-01-01T21:07:36.878759+05:30",
+      "readiness": 65
+    }
+  ],
+  "acquired": [
+    {
+      "id": "aws",
+      "name": "AWS",
+      "status": "proven",
+      "confidence": 0.7,
+      "in_target_role": true,
+      "struggling_concepts": [],
+      "evidence": [
+        {
+          "id": "ev_d4d0297b48b5",
+          "kind": "repo_file",
+          "label": "shop-api: infra/main.tf",
+          "url": "https://github.com/octo-dev/shop-api/blob/118397173448212b359fb94b7bde4af4d49cd174/infra/main.tf#L1",
+          "quote": "resource \"aws_s3_bucket\" \"files\" {",
+          "accepted": true,
+          "rejected_reason": null
+        },
+        {
+          "id": "ev_65ac77612c12",
+          "kind": "resume_line",
+          "label": "Resume",
+          "url": null,
+          "quote": "Skills: Docker, Kubernetes, Terraform, AWS, Python",
+          "accepted": true,
+          "rejected_reason": null
+        },
+        {
+          "id": "ev_7ffd17530b26",
+          "kind": "jd_line",
+          "label": "Job description",
+          "url": null,
+          "quote": "- Hands-on experience with AWS",
+          "accepted": true,
+          "rejected_reason": null
+        }
+      ]
+    },
+    {
+      "id": "ci-cd",
+      "name": "CI/CD",
+      "status": "proven",
+      "confidence": 0.8,
+      "in_target_role": true,
+      "struggling_concepts": [],
+      "evidence": [
+        {
+          "id": "ev_d1e187291f80",
+          "kind": "repo_file",
+          "label": "shop-api: .github/workflows/ci.yml",
+          "url": "https://github.com/octo-dev/shop-api/blob/118397173448212b359fb94b7bde4af4d49cd174/.github/workflows/ci.yml#L3",
+          "quote": "jobs:",
+          "accepted": true,
+          "rejected_reason": null
+        },
+        {
+          "id": "ev_142b71bc9b84",
+          "kind": "jd_line",
+          "label": "Job description",
+          "url": null,
+          "quote": "- Build CI/CD pipelines, for example with GitHub Actions",
+          "accepted": true,
+          "rejected_reason": null
+        }
+      ]
+    },
+    {
+      "id": "docker",
+      "name": "Docker",
+      "status": "proven",
+      "confidence": 0.8,
+      "in_target_role": true,
+      "struggling_concepts": [],
+      "evidence": [
+        {
+          "id": "ev_c5f2963133f3",
+          "kind": "repo_file",
+          "label": "home-server: Dockerfile",
+          "url": "https://github.com/octo-dev/home-server/blob/a0883d484b6e4f439b0fef3d13900e5aec6baeb7/Dockerfile#L1",
+          "quote": "FROM alpine:3.21",
+          "accepted": true,
+          "rejected_reason": null
+        },
+        {
+          "id": "ev_976cf3adbeeb",
+          "kind": "repo_file",
+          "label": "shop-api: Dockerfile",
+          "url": "https://github.com/octo-dev/shop-api/blob/118397173448212b359fb94b7bde4af4d49cd174/Dockerfile#L1",
+          "quote": "FROM python:3.13-slim",
+          "accepted": true,
+          "rejected_reason": null
+        },
+        {
+          "id": "ev_ae81ba5b4351",
+          "kind": "resume_line",
+          "label": "Resume",
+          "url": null,
+          "quote": "Skills: Docker, Kubernetes, Terraform, AWS, Python",
+          "accepted": true,
+          "rejected_reason": null
+        },
+        {
+          "id": "ev_b5c065bcae01",
+          "kind": "jd_line",
+          "label": "Job description",
+          "url": null,
+          "quote": "- Build and run containers with Docker in production",
+          "accepted": true,
+          "rejected_reason": null
+        }
+      ]
+    },
+    {
+      "id": "github-actions",
+      "name": "GitHub Actions",
+      "status": "proven",
+      "confidence": 0.8,
+      "in_target_role": true,
+      "struggling_concepts": [],
+      "evidence": [
+        {
+          "id": "ev_7f2b727600c9",
+          "kind": "repo_file",
+          "label": "shop-api: .github/workflows/ci.yml",
+          "url": "https://github.com/octo-dev/shop-api/blob/118397173448212b359fb94b7bde4af4d49cd174/.github/workflows/ci.yml#L3",
+          "quote": "jobs:",
+          "accepted": true,
+          "rejected_reason": null
+        },
+        {
+          "id": "ev_73fd453f6d55",
+          "kind": "jd_line",
+          "label": "Job description",
+          "url": null,
+          "quote": "- Build CI/CD pipelines, for example with GitHub Actions",
+          "accepted": true,
+          "rejected_reason": null
+        }
+      ]
+    },
+    {
+      "id": "kubernetes",
+      "name": "Kubernetes",
+      "status": "proven",
+      "confidence": 0.7,
+      "in_target_role": true,
+      "struggling_concepts": [
+        "Services"
+      ],
+      "evidence": [
+        {
+          "id": "ev_59d59545dff9",
+          "kind": "repo_file",
+          "label": "shop-api: k8s/deployment.yaml",
+          "url": "https://github.com/octo-dev/shop-api/blob/118397173448212b359fb94b7bde4af4d49cd174/k8s/deployment.yaml#L2",
+          "quote": "kind: Deployment",
+          "accepted": true,
+          "rejected_reason": null
+        },
+        {
+          "id": "ev_1a8869ef53bf",
+          "kind": "resume_line",
+          "label": "Resume",
+          "url": null,
+          "quote": "Skills: Docker, Kubernetes, Terraform, AWS, Python",
+          "accepted": true,
+          "rejected_reason": null
+        },
+        {
+          "id": "ev_8f385cafa937",
+          "kind": "jd_line",
+          "label": "Job description",
+          "url": null,
+          "quote": "- Deploy and operate services on Kubernetes",
+          "accepted": true,
+          "rejected_reason": null
+        },
+        {
+          "id": "ev_fc26f0f0925d",
+          "kind": "quiz_answer",
+          "label": "Quiz: Deployments",
+          "url": null,
+          "quote": "A new version crashes on start. What does a Deployment do by default?",
+          "accepted": true,
+          "rejected_reason": null
+        },
+        {
+          "id": "ev_c7013fee861f",
+          "kind": "quiz_answer",
+          "label": "Quiz: Ingress",
+          "url": null,
+          "quote": "Complete the rule so that requests to shop.example.com/api reach the Service shop-api on port 80.",
+          "accepted": true,
+          "rejected_reason": null
+        },
+        {
+          "id": "ev_6fc9bed38cbc",
+          "kind": "quiz_answer",
+          "label": "Quiz: Pods",
+          "url": null,
+          "quote": "When does it make sense to put two containers in the same Pod?",
+          "accepted": true,
+          "rejected_reason": null
+        },
+        {
+          "id": "ev_0b4b6d2bb552",
+          "kind": "quiz_answer",
+          "label": "Quiz: Services",
+          "url": null,
+          "quote": "Pods in a Deployment are replaced during a rollout, so their IPs change. How should another app in the cluster reach them?",
+          "accepted": false,
+          "rejected_reason": "Answered incorrectly."
+        },
+        {
+          "id": "ev_f2b19c17287a",
+          "kind": "quiz_answer",
+          "label": "Quiz: Services",
+          "url": null,
+          "quote": "A Service exists but requests to it time out, and it has no endpoints. What do you check first?",
+          "accepted": false,
+          "rejected_reason": "Answered incorrectly."
+        }
+      ]
+    },
+    {
+      "id": "python",
+      "name": "Python",
+      "status": "proven",
+      "confidence": 0.7,
+      "in_target_role": true,
+      "struggling_concepts": [],
+      "evidence": [
+        {
+          "id": "ev_5c7c1702c856",
+          "kind": "repo_file",
+          "label": "shop-api: src/storage.py",
+          "url": "https://github.com/octo-dev/shop-api/blob/118397173448212b359fb94b7bde4af4d49cd174/src/storage.py#L4",
+          "quote": "def upload(path: str) -> None:",
+          "accepted": true,
+          "rejected_reason": null
+        },
+        {
+          "id": "ev_2ab6459d8f59",
+          "kind": "resume_line",
+          "label": "Resume",
+          "url": null,
+          "quote": "Skills: Docker, Kubernetes, Terraform, AWS, Python",
+          "accepted": true,
+          "rejected_reason": null
+        },
+        {
+          "id": "ev_c845097a4358",
+          "kind": "jd_line",
+          "label": "Job description",
+          "url": null,
+          "quote": "- Script automation in Python",
+          "accepted": true,
+          "rejected_reason": null
+        }
+      ]
+    },
+    {
+      "id": "bash",
+      "name": "Shell scripting",
+      "status": "proven",
+      "confidence": 0.7,
+      "in_target_role": true,
+      "struggling_concepts": [],
+      "evidence": [
+        {
+          "id": "ev_d53996e79e6d",
+          "kind": "repo_file",
+          "label": "home-server: backup.sh",
+          "url": "https://github.com/octo-dev/home-server/blob/a0883d484b6e4f439b0fef3d13900e5aec6baeb7/backup.sh#L1",
+          "quote": "#!/usr/bin/env bash",
+          "accepted": true,
+          "rejected_reason": null
+        },
+        {
+          "id": "ev_7b4c67fe3104",
+          "kind": "jd_line",
+          "label": "Job description",
+          "url": null,
+          "quote": "- Comfortable with Linux and shell scripting",
+          "accepted": true,
+          "rejected_reason": null
+        }
+      ]
+    },
+    {
+      "id": "terraform",
+      "name": "Terraform",
+      "status": "proven",
+      "confidence": 0.7,
+      "in_target_role": true,
+      "struggling_concepts": [],
+      "evidence": [
+        {
+          "id": "ev_2a95680cf36c",
+          "kind": "repo_file",
+          "label": "shop-api: infra/main.tf",
+          "url": "https://github.com/octo-dev/shop-api/blob/118397173448212b359fb94b7bde4af4d49cd174/infra/main.tf#L1",
+          "quote": "resource \"aws_s3_bucket\" \"files\" {",
+          "accepted": true,
+          "rejected_reason": null
+        },
+        {
+          "id": "ev_593949c9770e",
+          "kind": "resume_line",
+          "label": "Resume",
+          "url": null,
+          "quote": "Skills: Docker, Kubernetes, Terraform, AWS, Python",
+          "accepted": true,
+          "rejected_reason": null
+        },
+        {
+          "id": "ev_c40f7c7a44c1",
+          "kind": "jd_line",
+          "label": "Job description",
+          "url": null,
+          "quote": "- Manage infrastructure as code with Terraform",
+          "accepted": true,
+          "rejected_reason": null
+        }
+      ]
+    }
+  ],
+  "in_progress": [],
+  "remaining_gaps": [
+    {
+      "skill_id": "linux",
+      "skill": "Linux",
+      "weight": 3.0,
+      "points_available": 8,
+      "reason": "Required, mentioned once. It is not on your resume, and we found no evidence in your public code.",
+      "evidence_ids": [
+        "ev_5663135b0b28"
+      ]
+    },
+    {
+      "skill_id": "ansible",
+      "skill": "Ansible",
+      "weight": 1.5,
+      "points_available": 4,
+      "reason": "Preferred, mentioned once. It is not on your resume, and we found no evidence in your public code.",
+      "evidence_ids": [
+        "ev_cee8c9b36d43"
+      ]
+    },
+    {
+      "skill_id": "grafana",
+      "skill": "Grafana",
+      "weight": 1.5,
+      "points_available": 4,
+      "reason": "Preferred, mentioned once. It is not on your resume, and we found no evidence in your public code.",
+      "evidence_ids": [
+        "ev_1d474f5b7767"
+      ]
+    },
+    {
+      "skill_id": "helm",
+      "skill": "Helm",
+      "weight": 1.5,
+      "points_available": 4,
+      "reason": "Preferred, mentioned once. It is not on your resume, and we found no evidence in your public code.",
+      "evidence_ids": [
+        "ev_4163684d051a"
+      ]
+    },
+    {
+      "skill_id": "prometheus",
+      "skill": "Prometheus",
+      "weight": 1.5,
+      "points_available": 4,
+      "reason": "Preferred, mentioned once. It is not on your resume, and we found no evidence in your public code.",
+      "evidence_ids": [
+        "ev_b513ddbf0489"
+      ]
+    },
+    {
+      "skill_id": "nginx",
+      "skill": "Nginx",
+      "weight": 1.5,
+      "points_available": 3,
+      "reason": "Preferred, mentioned once. We found team-project: deploy/nginx.conf, but it does not count: No commit to this file is linked to the GitHub account octo-dev.",
+      "evidence_ids": [
+        "ev_7cc044ef8848",
+        "ev_037b6b4187ce",
+        "ev_eaba698af22d"
+      ]
+    }
+  ],
+  "struggling": {
+    "Kubernetes": [
+      "Services"
+    ]
+  },
+  "next_steps": [
+    "Manage files, permissions and processes from the shell (6 h)",
+    "Run an app as a service that restarts itself (2 h)",
+    "Configure a server with a playbook that is safe to run twice (6 h)",
+    "Push your work, then check your progress to update the score."
+  ]
+}

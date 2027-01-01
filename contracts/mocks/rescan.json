@@ -1,0 +1,23 @@
+{
+  "repos_checked": 3,
+  "repos_changed": 1,
+  "readiness_before": 59,
+  "readiness_after": 65,
+  "flips": [
+    {
+      "skill_id": "kubernetes",
+      "skill": "Kubernetes",
+      "from": "claimed",
+      "to": "proven",
+      "evidence_id": "ev_59d59545dff9"
+    }
+  ],
+  "regressions": [],
+  "objectives_completed": [
+    "obj_kubernetes_1",
+    "obj_kubernetes_review_1",
+    "obj_kubernetes_2",
+    "obj_kubernetes_3"
+  ],
+  "warnings": []
+}

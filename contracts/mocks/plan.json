@@ -1,0 +1,353 @@
+{
+  "version": 1,
+  "hours_per_week": 10,
+  "weeks": [
+    {
+      "number": 1,
+      "starts_on": "2027-01-04",
+      "hours": 6,
+      "capacity": 10,
+      "objectives": [
+        {
+          "id": "obj_kubernetes_1",
+          "skill_id": "kubernetes",
+          "skill": "Kubernetes",
+          "kind": "learn",
+          "goal": "Explain pods, deployments and services, and run one locally",
+          "hours": 6,
+          "status": "todo",
+          "concepts": [],
+          "resources": [
+            {
+              "title": "Kubernetes Basics",
+              "url": "https://kubernetes.io/docs/tutorials/kubernetes-basics/",
+              "level": "beginner"
+            },
+            {
+              "title": "Connecting applications with Services",
+              "url": "https://kubernetes.io/docs/tutorials/services/connect-applications-service/",
+              "level": "intermediate"
+            }
+          ],
+          "build_task": {
+            "repo": "shop-api",
+            "task": "Add a Deployment and a Service for the API server",
+            "proves_when": "A YAML file with apiVersion and a kind such as Deployment is on the default branch"
+          }
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "starts_on": "2027-01-11",
+      "hours": 8,
+      "capacity": 10,
+      "objectives": [
+        {
+          "id": "obj_kubernetes_2",
+          "skill_id": "kubernetes",
+          "skill": "Kubernetes",
+          "kind": "learn",
+          "goal": "Deploy a service and reach it through an Ingress",
+          "hours": 6,
+          "status": "todo",
+          "concepts": [],
+          "resources": [
+            {
+              "title": "Kubernetes Basics",
+              "url": "https://kubernetes.io/docs/tutorials/kubernetes-basics/",
+              "level": "beginner"
+            },
+            {
+              "title": "Connecting applications with Services",
+              "url": "https://kubernetes.io/docs/tutorials/services/connect-applications-service/",
+              "level": "intermediate"
+            }
+          ],
+          "build_task": {
+            "repo": "shop-api",
+            "task": "Add a Deployment and a Service for the API server",
+            "proves_when": "A YAML file with apiVersion and a kind such as Deployment is on the default branch"
+          }
+        },
+        {
+          "id": "obj_kubernetes_3",
+          "skill_id": "kubernetes",
+          "skill": "Kubernetes",
+          "kind": "learn",
+          "goal": "Roll out an update and roll it back",
+          "hours": 2,
+          "status": "todo",
+          "concepts": [],
+          "resources": [
+            {
+              "title": "Kubernetes Basics",
+              "url": "https://kubernetes.io/docs/tutorials/kubernetes-basics/",
+              "level": "beginner"
+            },
+            {
+              "title": "Connecting applications with Services",
+              "url": "https://kubernetes.io/docs/tutorials/services/connect-applications-service/",
+              "level": "intermediate"
+            }
+          ],
+          "build_task": {
+            "repo": "shop-api",
+            "task": "Add a Deployment and a Service for the API server",
+            "proves_when": "A YAML file with apiVersion and a kind such as Deployment is on the default branch"
+          }
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "starts_on": "2027-01-18",
+      "hours": 8,
+      "capacity": 10,
+      "objectives": [
+        {
+          "id": "obj_linux_1",
+          "skill_id": "linux",
+          "skill": "Linux",
+          "kind": "learn",
+          "goal": "Manage files, permissions and processes from the shell",
+          "hours": 6,
+          "status": "todo",
+          "concepts": [],
+          "resources": [
+            {
+              "title": "Linux Journey",
+              "url": "https://linuxjourney.com/",
+              "level": "beginner"
+            },
+            {
+              "title": "systemd service units",
+              "url": "https://www.freedesktop.org/software/systemd/man/latest/systemd.service.html",
+              "level": "intermediate"
+            }
+          ],
+          "build_task": {
+            "repo": "home-server",
+            "task": "Add a systemd unit that restarts the backup job when it fails",
+            "proves_when": "A systemd unit, or a shell script that manages a Linux system, is on the default branch"
+          }
+        },
+        {
+          "id": "obj_linux_2",
+          "skill_id": "linux",
+          "skill": "Linux",
+          "kind": "learn",
+          "goal": "Run an app as a service that restarts itself",
+          "hours": 2,
+          "status": "todo",
+          "concepts": [],
+          "resources": [
+            {
+              "title": "Linux Journey",
+              "url": "https://linuxjourney.com/",
+              "level": "beginner"
+            },
+            {
+              "title": "systemd service units",
+              "url": "https://www.freedesktop.org/software/systemd/man/latest/systemd.service.html",
+              "level": "intermediate"
+            }
+          ],
+          "build_task": {
+            "repo": "home-server",
+            "task": "Add a systemd unit that restarts the backup job when it fails",
+            "proves_when": "A systemd unit, or a shell script that manages a Linux system, is on the default branch"
+          }
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "starts_on": "2027-01-25",
+      "hours": 10,
+      "capacity": 10,
+      "objectives": [
+        {
+          "id": "obj_ansible_1",
+          "skill_id": "ansible",
+          "skill": "Ansible",
+          "kind": "learn",
+          "goal": "Configure a server with a playbook that is safe to run twice",
+          "hours": 6,
+          "status": "todo",
+          "concepts": [],
+          "resources": [
+            {
+              "title": "Getting started with Ansible",
+              "url": "https://docs.ansible.com/ansible/latest/getting_started/index.html",
+              "level": "beginner"
+            },
+            {
+              "title": "Ansible playbooks",
+              "url": "https://docs.ansible.com/ansible/latest/playbook_guide/index.html",
+              "level": "intermediate"
+            }
+          ],
+          "build_task": {
+            "repo": "home-server",
+            "task": "Write a playbook that installs and configures Nginx",
+            "proves_when": "A playbook with hosts and tasks is on the default branch"
+          }
+        },
+        {
+          "id": "obj_nginx_1",
+          "skill_id": "nginx",
+          "skill": "Nginx",
+          "kind": "learn",
+          "goal": "Put Nginx in front of an app as a reverse proxy",
+          "hours": 4,
+          "status": "todo",
+          "concepts": [],
+          "resources": [
+            {
+              "title": "Nginx beginner's guide",
+              "url": "https://nginx.org/en/docs/beginners_guide.html",
+              "level": "beginner"
+            },
+            {
+              "title": "Nginx reverse proxy",
+              "url": "https://docs.nginx.com/nginx/admin-guide/web-server/reverse-proxy/",
+              "level": "intermediate"
+            }
+          ],
+          "build_task": {
+            "repo": "home-server",
+            "task": "Add a server block that proxies to the dashboard",
+            "proves_when": "An Nginx config with a server block is on the default branch"
+          }
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "starts_on": "2027-02-01",
+      "hours": 10,
+      "capacity": 10,
+      "objectives": [
+        {
+          "id": "obj_prometheus_1",
+          "skill_id": "prometheus",
+          "skill": "Prometheus",
+          "kind": "learn",
+          "goal": "Expose metrics from an app and query them",
+          "hours": 6,
+          "status": "todo",
+          "concepts": [],
+          "resources": [
+            {
+              "title": "Prometheus: first steps",
+              "url": "https://prometheus.io/docs/introduction/first_steps/",
+              "level": "beginner"
+            },
+            {
+              "title": "Querying basics",
+              "url": "https://prometheus.io/docs/prometheus/latest/querying/basics/",
+              "level": "intermediate"
+            }
+          ],
+          "build_task": {
+            "repo": "shop-api",
+            "task": "Expose request counts at /metrics and add a scrape config",
+            "proves_when": "A Prometheus config with scrape_configs, or code that imports a Prometheus client, is on the default branch"
+          }
+        },
+        {
+          "id": "obj_grafana_1",
+          "skill_id": "grafana",
+          "skill": "Grafana",
+          "kind": "learn",
+          "goal": "Build a dashboard that shows an app's health",
+          "hours": 4,
+          "status": "todo",
+          "concepts": [],
+          "resources": [
+            {
+              "title": "Grafana fundamentals",
+              "url": "https://grafana.com/tutorials/grafana-fundamentals/",
+              "level": "beginner"
+            },
+            {
+              "title": "Build dashboards",
+              "url": "https://grafana.com/docs/grafana/latest/dashboards/",
+              "level": "intermediate"
+            }
+          ],
+          "build_task": {
+            "repo": "shop-api",
+            "task": "Add a dashboard that charts request rate and error rate",
+            "proves_when": "A Grafana dashboard JSON or provisioning file is on the default branch"
+          }
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "starts_on": "2027-02-08",
+      "hours": 5,
+      "capacity": 10,
+      "objectives": [
+        {
+          "id": "obj_helm_1",
+          "skill_id": "helm",
+          "skill": "Helm",
+          "kind": "learn",
+          "goal": "Package an app as a chart with configurable values",
+          "hours": 5,
+          "status": "todo",
+          "concepts": [],
+          "resources": [
+            {
+              "title": "Helm quickstart",
+              "url": "https://helm.sh/docs/intro/quickstart/",
+              "level": "beginner"
+            },
+            {
+              "title": "Chart template guide",
+              "url": "https://helm.sh/docs/chart_template_guide/getting_started/",
+              "level": "intermediate"
+            }
+          ],
+          "build_task": {
+            "repo": "shop-api",
+            "task": "Turn the Kubernetes manifests into a chart with an image tag value",
+            "proves_when": "A Chart.yaml with apiVersion and name is on the default branch"
+          }
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "starts_on": "2027-02-15",
+      "hours": 0,
+      "capacity": 10,
+      "objectives": []
+    },
+    {
+      "number": 8,
+      "starts_on": "2027-02-22",
+      "hours": 0,
+      "capacity": 10,
+      "objectives": []
+    },
+    {
+      "number": 9,
+      "starts_on": "2027-03-01",
+      "hours": 0,
+      "capacity": 10,
+      "objectives": []
+    },
+    {
+      "number": 10,
+      "starts_on": "2027-03-08",
+      "hours": 0,
+      "capacity": 10,
+      "objectives": []
+    }
+  ],
+  "unscheduled": []
+}

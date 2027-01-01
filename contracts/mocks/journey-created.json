@@ -1,0 +1,338 @@
+{
+  "session_token": "mock-session-token",
+  "journey": {
+    "github_username": "octo-dev",
+    "role": "cloud_devops",
+    "role_title": "Cloud/DevOps Engineer",
+    "hours_per_week": 10,
+    "deadline": "2027-03-15",
+    "stage": "created",
+    "created_at": "2027-01-01T21:07:36.804193+05:30",
+    "last_scanned_at": null,
+    "skills": [
+      {
+        "id": "aws",
+        "name": "AWS",
+        "status": "claimed",
+        "confidence": 0.0,
+        "in_target_role": true,
+        "struggling_concepts": [],
+        "evidence": [
+          {
+            "id": "ev_65ac77612c12",
+            "kind": "resume_line",
+            "label": "Resume",
+            "url": null,
+            "quote": "Skills: Docker, Kubernetes, Terraform, AWS, Python",
+            "accepted": true,
+            "rejected_reason": null
+          },
+          {
+            "id": "ev_7ffd17530b26",
+            "kind": "jd_line",
+            "label": "Job description",
+            "url": null,
+            "quote": "- Hands-on experience with AWS",
+            "accepted": true,
+            "rejected_reason": null
+          }
+        ]
+      },
+      {
+        "id": "docker",
+        "name": "Docker",
+        "status": "claimed",
+        "confidence": 0.0,
+        "in_target_role": true,
+        "struggling_concepts": [],
+        "evidence": [
+          {
+            "id": "ev_ae81ba5b4351",
+            "kind": "resume_line",
+            "label": "Resume",
+            "url": null,
+            "quote": "Skills: Docker, Kubernetes, Terraform, AWS, Python",
+            "accepted": true,
+            "rejected_reason": null
+          },
+          {
+            "id": "ev_b5c065bcae01",
+            "kind": "jd_line",
+            "label": "Job description",
+            "url": null,
+            "quote": "- Build and run containers with Docker in production",
+            "accepted": true,
+            "rejected_reason": null
+          }
+        ]
+      },
+      {
+        "id": "kubernetes",
+        "name": "Kubernetes",
+        "status": "claimed",
+        "confidence": 0.0,
+        "in_target_role": true,
+        "struggling_concepts": [],
+        "evidence": [
+          {
+            "id": "ev_1a8869ef53bf",
+            "kind": "resume_line",
+            "label": "Resume",
+            "url": null,
+            "quote": "Skills: Docker, Kubernetes, Terraform, AWS, Python",
+            "accepted": true,
+            "rejected_reason": null
+          },
+          {
+            "id": "ev_8f385cafa937",
+            "kind": "jd_line",
+            "label": "Job description",
+            "url": null,
+            "quote": "- Deploy and operate services on Kubernetes",
+            "accepted": true,
+            "rejected_reason": null
+          }
+        ]
+      },
+      {
+        "id": "nginx",
+        "name": "Nginx",
+        "status": "claimed",
+        "confidence": 0.0,
+        "in_target_role": true,
+        "struggling_concepts": [],
+        "evidence": [
+          {
+            "id": "ev_037b6b4187ce",
+            "kind": "resume_line",
+            "label": "Resume",
+            "url": null,
+            "quote": "Set up Nginx for a team project",
+            "accepted": true,
+            "rejected_reason": null
+          },
+          {
+            "id": "ev_eaba698af22d",
+            "kind": "jd_line",
+            "label": "Job description",
+            "url": null,
+            "quote": "- Nginx",
+            "accepted": true,
+            "rejected_reason": null
+          }
+        ]
+      },
+      {
+        "id": "python",
+        "name": "Python",
+        "status": "claimed",
+        "confidence": 0.0,
+        "in_target_role": true,
+        "struggling_concepts": [],
+        "evidence": [
+          {
+            "id": "ev_2ab6459d8f59",
+            "kind": "resume_line",
+            "label": "Resume",
+            "url": null,
+            "quote": "Skills: Docker, Kubernetes, Terraform, AWS, Python",
+            "accepted": true,
+            "rejected_reason": null
+          },
+          {
+            "id": "ev_c845097a4358",
+            "kind": "jd_line",
+            "label": "Job description",
+            "url": null,
+            "quote": "- Script automation in Python",
+            "accepted": true,
+            "rejected_reason": null
+          }
+        ]
+      },
+      {
+        "id": "terraform",
+        "name": "Terraform",
+        "status": "claimed",
+        "confidence": 0.0,
+        "in_target_role": true,
+        "struggling_concepts": [],
+        "evidence": [
+          {
+            "id": "ev_593949c9770e",
+            "kind": "resume_line",
+            "label": "Resume",
+            "url": null,
+            "quote": "Skills: Docker, Kubernetes, Terraform, AWS, Python",
+            "accepted": true,
+            "rejected_reason": null
+          },
+          {
+            "id": "ev_c40f7c7a44c1",
+            "kind": "jd_line",
+            "label": "Job description",
+            "url": null,
+            "quote": "- Manage infrastructure as code with Terraform",
+            "accepted": true,
+            "rejected_reason": null
+          }
+        ]
+      },
+      {
+        "id": "ansible",
+        "name": "Ansible",
+        "status": "missing",
+        "confidence": 0.0,
+        "in_target_role": true,
+        "struggling_concepts": [],
+        "evidence": [
+          {
+            "id": "ev_cee8c9b36d43",
+            "kind": "jd_line",
+            "label": "Job description",
+            "url": null,
+            "quote": "- Ansible",
+            "accepted": true,
+            "rejected_reason": null
+          }
+        ]
+      },
+      {
+        "id": "ci-cd",
+        "name": "CI/CD",
+        "status": "missing",
+        "confidence": 0.0,
+        "in_target_role": true,
+        "struggling_concepts": [],
+        "evidence": [
+          {
+            "id": "ev_142b71bc9b84",
+            "kind": "jd_line",
+            "label": "Job description",
+            "url": null,
+            "quote": "- Build CI/CD pipelines, for example with GitHub Actions",
+            "accepted": true,
+            "rejected_reason": null
+          }
+        ]
+      },
+      {
+        "id": "github-actions",
+        "name": "GitHub Actions",
+        "status": "missing",
+        "confidence": 0.0,
+        "in_target_role": true,
+        "struggling_concepts": [],
+        "evidence": [
+          {
+            "id": "ev_73fd453f6d55",
+            "kind": "jd_line",
+            "label": "Job description",
+            "url": null,
+            "quote": "- Build CI/CD pipelines, for example with GitHub Actions",
+            "accepted": true,
+            "rejected_reason": null
+          }
+        ]
+      },
+      {
+        "id": "grafana",
+        "name": "Grafana",
+        "status": "missing",
+        "confidence": 0.0,
+        "in_target_role": true,
+        "struggling_concepts": [],
+        "evidence": [
+          {
+            "id": "ev_1d474f5b7767",
+            "kind": "jd_line",
+            "label": "Job description",
+            "url": null,
+            "quote": "- Monitoring with Prometheus and Grafana",
+            "accepted": true,
+            "rejected_reason": null
+          }
+        ]
+      },
+      {
+        "id": "helm",
+        "name": "Helm",
+        "status": "missing",
+        "confidence": 0.0,
+        "in_target_role": true,
+        "struggling_concepts": [],
+        "evidence": [
+          {
+            "id": "ev_4163684d051a",
+            "kind": "jd_line",
+            "label": "Job description",
+            "url": null,
+            "quote": "- Helm charts",
+            "accepted": true,
+            "rejected_reason": null
+          }
+        ]
+      },
+      {
+        "id": "linux",
+        "name": "Linux",
+        "status": "missing",
+        "confidence": 0.0,
+        "in_target_role": true,
+        "struggling_concepts": [],
+        "evidence": [
+          {
+            "id": "ev_5663135b0b28",
+            "kind": "jd_line",
+            "label": "Job description",
+            "url": null,
+            "quote": "- Comfortable with Linux and shell scripting",
+            "accepted": true,
+            "rejected_reason": null
+          }
+        ]
+      },
+      {
+        "id": "prometheus",
+        "name": "Prometheus",
+        "status": "missing",
+        "confidence": 0.0,
+        "in_target_role": true,
+        "struggling_concepts": [],
+        "evidence": [
+          {
+            "id": "ev_b513ddbf0489",
+            "kind": "jd_line",
+            "label": "Job description",
+            "url": null,
+            "quote": "- Monitoring with Prometheus and Grafana",
+            "accepted": true,
+            "rejected_reason": null
+          }
+        ]
+      },
+      {
+        "id": "bash",
+        "name": "Shell scripting",
+        "status": "missing",
+        "confidence": 0.0,
+        "in_target_role": true,
+        "struggling_concepts": [],
+        "evidence": [
+          {
+            "id": "ev_7b4c67fe3104",
+            "kind": "jd_line",
+            "label": "Job description",
+            "url": null,
+            "quote": "- Comfortable with Linux and shell scripting",
+            "accepted": true,
+            "rejected_reason": null
+          }
+        ]
+      }
+    ],
+    "gaps": null,
+    "plan": null
+  },
+  "warnings": []
+}
