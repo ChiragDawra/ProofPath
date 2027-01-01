@@ -9,7 +9,7 @@ class Settings(BaseSettings):
     database_url: str = "postgresql://localhost:5432/proofpath"
     github_token: str = ""
     gemini_api_key: str = ""
-    gemini_model: str = "gemini-helium"
+    gemini_model: str = "gemini-3.5-flash-lite"
     groq_api_key: str = ""
     groq_model: str = "openai/gpt-oss-120b"
     allowed_origins: str = "http://localhost:3000"

@@ -9,6 +9,7 @@ from proofpath.scheduler import (
     build_plan,
     draft_objectives,
     find_objective,
+    order_gaps,
 )
 from proofpath.scoring import score, weight
 
@@ -97,6 +98,12 @@ def test_skill_outside_the_catalog_gets_no_links():
     objective = find_objective(plan, "obj_temporal_1")
     assert objective.resources == []
     assert "temporal" in objective.build_task.task
+
+
+def test_skill_outside_the_catalog_waits_for_what_it_may_build_on():
+    gaps = [gap("argo-cd"), gap("kubernetes"), gap("grafana", 1.5)]
+    order = [g.skill_id for g in order_gaps(gaps, CATALOG)]
+    assert order == ["kubernetes", "argo-cd", "grafana"]
 
 
 def test_review_goes_to_next_week_and_moves_the_least_important_work():

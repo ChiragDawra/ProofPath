@@ -6,7 +6,7 @@
 | Backend | Python 3.13, FastAPI, Pydantic | Pydantic models validate data, constrain the model's output and generate the frontend's types | Node: weaker PDF parsing |
 | Backend host | Vercel, as a second project from this repo | One platform, requests can run up to 300 seconds | A free-tier host that sleeps: a cold start could stall the demo |
 | Database | Supabase Postgres, reached with `psycopg` through the connection pooler | Replacing a plan needs real transactions | Calling Supabase from the browser: exposes data rules to the client |
-| Model | Gemini (`gemini-helium`) through the official `google-genai` SDK | Structured output, tool calling, and a free tier | Claude: no API key available. Gemini Carbon and Neon: not on the free tier. |
+| Model | Gemini (`gemini-3.5-flash-lite`) through the official `google-genai` SDK | Structured output, tool calling, and a free tier | Claude: no API key available. Gemini Carbon and Neon: not on the free tier. |
 | Backup model | Groq (`openai/gpt-oss-120b`), used when Gemini is over quota or down | Strict JSON output, free tier | Using Groq for everything: its free tier allows 8,000 tokens a minute, too few for searching repos |
 | Resume text | `pdfplumber` | In the spec | OCR for scanned PDFs: out of scope, we show a clear error |
 | GitHub | REST API with a server token | 5,000 requests an hour | See the scan comparison below |
@@ -29,11 +29,15 @@ whose `pushed_at` date has changed.
 
 ## Model settings
 
+- **Which Gemini:** on 1 January 2027, `gemini-helium` took 24 to 39 seconds for a tiny request on our
+  free-tier key, at every thinking level. `gemini-3.5-flash-lite` took 1 to 5 seconds, and its
+  quizzes and grades were good enough. Change `GEMINI_MODEL` to switch.
 - **Thinking level:** `low` for reading job posts, searching repos and chat. `medium` for plans,
   quizzes and grading.
 - **Structured output** on every call that feeds the UI. A response that does not match the schema
-  is discarded and retried once.
-- **Backup:** if Gemini is over quota or down, short calls go to Groq. Searching repos for extra
+  is discarded, and the model gets up to two more tries.
+- **Backup:** if Gemini is over quota, down or silent for 30 seconds, short calls go to Groq. Its free
+  tier allows 8,000 tokens a minute, so chat sends a shortened journey. Searching repos for extra
   evidence is skipped, and the response says so.
 - **Privacy:** Google may use free-tier content to improve its products, so **resume text is never
   sent to a model**. Our own code reads it. The onboarding screen must say that the job post, quiz

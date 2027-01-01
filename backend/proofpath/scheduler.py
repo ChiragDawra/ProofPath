@@ -13,7 +13,11 @@ NO_ROOM = "Does not fit before the deadline"
 
 
 def order_gaps(gaps: list[Gap], catalog: Catalog) -> list[Gap]:
-    """Most valuable first, but a skill comes after any prerequisite that is also a gap."""
+    """Most valuable first, but a skill comes after any prerequisite that is also a gap.
+
+    We don't know what a skill outside the catalog builds on (Argo CD needs Kubernetes, say), so it
+    comes after every catalog skill that matters at least as much.
+    """
     by_id = {g.skill_id: g for g in gaps}
     ordered: list[Gap] = []
     placed: set[str] = set()
@@ -23,7 +27,14 @@ def order_gaps(gaps: list[Gap], catalog: Catalog) -> list[Gap]:
             return
         placed.add(gap.skill_id)
         skill = catalog.skills.get(gap.skill_id)
-        for need in skill.needs if skill else ():
+        needs = (
+            skill.needs
+            if skill
+            else [
+                g.skill_id for g in gaps if g.skill_id in catalog.skills and g.weight >= gap.weight
+            ]
+        )
+        for need in needs:
             if need in by_id:
                 place(by_id[need])
         ordered.append(gap)

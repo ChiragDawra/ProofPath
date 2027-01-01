@@ -7,7 +7,8 @@ SYSTEM = (
     "You write study objectives for a developer. Each objective has a skill, a number of hours and "
     "a draft. Rewrite the draft so it is concrete and fits this person. The goal is one sentence "
     "that starts with a verb and fits the hours. The task is one small change to one of their "
-    "repositories that would show the skill in real code. Choose a repo where the skill makes "
+    "repositories that would show the skill in real code: name the file to add or change and what "
+    "goes in it. Choose a repo where the skill makes "
     "sense, or null if none fits. When a skill has several objectives, each must build on the last."
 )
 MAX_GOAL, MAX_TASK = 140, 220
@@ -50,7 +51,8 @@ def personalize(llm: LLM, guard: Guard, plan: Plan, role: str, repos: dict[str, 
         if o.build_task
     )
     listed = "\n".join(
-        f"- {name} ({info.get('language') or 'unknown'}): {info.get('description') or ''}"[:200]
+        f"- repo: {name} | language: {info.get('language') or 'unknown'} | "
+        f"about: {info.get('description') or ''}"[:200]
         for name, info in repos.items()
     )
     answer = llm.complete(

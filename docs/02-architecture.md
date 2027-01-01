@@ -42,7 +42,7 @@ The browser never talks to Supabase, GitHub or the model directly. All keys stay
 
 | Agent | Tools | Output | Checked by |
 |---|---|---|---|
-| Profiler | `list_files`, `read_file`, `propose_evidence` | `skills[]` | Evidence checker |
+| Profiler | `list_files`, `search_code`, `read_file`, `propose_evidence` | `skills[]` | Evidence checker |
 | Gap analyzer | None. Reads the job post. | `gaps[]`, `readiness` | Readiness scorer |
 | Planner | None. Resources come from the catalog. | `weeks[]` | Scheduler and repo list |
 | Coach | None. Code gives it a snapshot of this user's journey. | quiz, grade, chat answer | Schema and citation check |

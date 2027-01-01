@@ -4,17 +4,21 @@ import json
 import re
 
 from ..contracts import ChatAnswer, Citation, GapResult, Journey
-from ..llm import LLM, Guard, Output, data
+from ..errors import ModelUnavailable
+from ..llm import LLM, BadOutput, Guard, Output, data
 
 NO_DATA = "I don't have data on that in your journey."
 SYSTEM = (
     "You answer questions about one developer's learning journey, using only the journey data. Put "
     "the id of the item each claim rests on in square brackets right after it, like "
     "[ev_1a2b3c4d5e6f] or [obj_docker_1] or [skill:docker]. Every sentence that states a fact "
-    "needs one. For the readiness score, hours or deadline, name and cite the skills or objectives "
-    "behind the number. If the data does not answer the question, reply with exactly: "
-    f"{NO_DATA} Use plain sentences, at most 120 words. Do not change or dispute a skill's status."
+    "needs one. An id is a footnote, never a name, so write the name too: 'Your score is 40%. "
+    "Docker would raise it most [skill:docker].' For the readiness score, hours or deadline, name "
+    "and cite the skills or objectives behind the number. If the data does not answer the "
+    f"question, reply with exactly: {NO_DATA} Use plain sentences, at most 120 words. Do not "
+    "change or dispute a skill's status."
 )
+SHOWN_EVIDENCE, SHOWN_QUOTE = 3, 120
 MARKER = re.compile(r"\s*\[([^\[\]]{1,120})\]")
 
 
@@ -23,7 +27,11 @@ class GuideAnswer(Output):
 
 
 def snapshot(journey: Journey, gaps: GapResult) -> tuple[dict, dict[str, Citation]]:
-    """What the model may see, and everything it may cite. Resume lines are left out."""
+    """What the model may see, and everything it may cite. Resume lines are left out.
+
+    Kept short, because Groq's free tier refuses requests over 8,000 tokens: skills outside the
+    role are listed with one source and no quotes.
+    """
     sources: dict[str, Citation] = {}
     skills = []
     for s in journey.skills:
@@ -31,24 +39,22 @@ def snapshot(journey: Journey, gaps: GapResult) -> tuple[dict, dict[str, Citatio
             id=s.id, kind="skill", label=f"{s.name}: {s.status}", url=None
         )
         evidence = []
-        for e in s.evidence:
+        shown = sorted(s.evidence, key=lambda e: not e.accepted)
+        for e in shown[: SHOWN_EVIDENCE if s.in_target_role else 1]:
             sources[e.id] = Citation(id=e.id, kind="evidence", label=e.label, url=e.url)
             item = {"id": e.id, "source": e.label, "accepted": e.accepted}
-            if e.kind != "resume_line":
-                item["quote"] = e.quote
-            if e.rejected_reason:
-                item["why_not"] = e.rejected_reason
+            if s.in_target_role:
+                if e.kind != "resume_line":
+                    item["quote"] = e.quote[:SHOWN_QUOTE]
+                if e.rejected_reason:
+                    item["why_not"] = e.rejected_reason
             evidence.append(item)
-        skills.append(
-            {
-                "id": f"skill:{s.id}",
-                "name": s.name,
-                "status": s.status,
-                "needed_for_role": s.in_target_role,
-                "struggling_with": s.struggling_concepts,
-                "evidence": evidence,
-            }
-        )
+        skill = {"id": f"skill:{s.id}", "name": s.name, "status": s.status, "evidence": evidence}
+        if s.in_target_role:
+            skill["needed_for_role"] = True
+        if s.struggling_concepts:
+            skill["struggling_with"] = s.struggling_concepts
+        skills.append(skill)
     weeks = []
     for w in journey.plan.weeks if journey.plan else []:
         for o in w.objectives:
@@ -110,11 +116,28 @@ def answer_question(
     llm: LLM, guard: Guard, journey: Journey, gaps: GapResult, question: str
 ) -> ChatAnswer:
     facts, sources = snapshot(journey, gaps)
-    answer = llm.complete(
-        GuideAnswer,
-        SYSTEM,
-        f"{data('journey', json.dumps(facts, separators=(',', ':')))}\n\n"
-        f"{data('question', question)}",
-        guard,
-    )
+    asked_again = False
+
+    def check(written: GuideAnswer) -> None:
+        # Models sometimes answer well but forget the ids. Ask once more before giving up on it.
+        nonlocal asked_again
+        if asked_again or NO_DATA in written.answer:
+            return
+        if not resolve_citations(written.answer, sources).citations:
+            asked_again = True
+            raise BadOutput("It cites no ids. Put the id of a skill or objective after each claim.")
+
+    try:
+        answer = llm.complete(
+            GuideAnswer,
+            SYSTEM,
+            f"{data('journey', json.dumps(facts, separators=(',', ':')))}\n\n"
+            f"{data('question', question)}",
+            guard,
+            check=check,
+        )
+    except ModelUnavailable:
+        if asked_again:  # there was an answer, but nothing to back it up
+            return ChatAnswer(answer=NO_DATA, citations=[])
+        raise
     return resolve_citations(answer.answer, sources)

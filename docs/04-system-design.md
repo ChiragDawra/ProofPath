@@ -201,7 +201,8 @@ build task template. Adding a skill means editing this file, not code.
 
 A job skill that is not in the catalog can still be proven. The model must find a file, and code
 must confirm that the quoted line is there and names the skill. Confidence is capped at 0.6 when
-only the model found the evidence.
+only the model found the evidence. For skills outside
+the catalog, documents, dependency lists and comments are refused too.
 
 ## 3. Readiness score
 

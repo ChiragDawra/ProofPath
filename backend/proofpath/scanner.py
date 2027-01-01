@@ -29,6 +29,8 @@ NOT_PROJECT_CODE = re.compile(
 MANIFEST = re.compile(
     r"(^|/)(package\.json|requirements[^/]*\.txt|pyproject\.toml|pom\.xml|build\.gradle(\.kts)?)$"
 )
+PROSE = re.compile(r"\.(md|mdx|markdown|rst|txt|adoc|html?)$|(^|/)(README|CHANGELOG)[^/]*$", re.I)
+COMMENT = re.compile(r"[ \t]*(//|/\*|\*|<!--|--[ \t]|#(?!include\b|\[|!))")
 ENTRY_POINT = re.compile(
     r"(^|/)(main|index|app|server|db|database|config|client|cache|queue|api|model|train)\.\w+$",
     re.I,
@@ -41,6 +43,8 @@ FILES_PER_RULE = 8
 SOURCES_PER_REPO = 30
 EXTRA_SOURCES = 40
 CANDIDATES_PER_SKILL = 4
+SEARCHED_FILES = 150
+CONFIG_EXTS = {".yml", ".yaml", ".json", ".toml", ".tf", ".sh", ".sql", ".conf", ".ini", ""}
 WORKERS = 8
 
 
@@ -59,6 +63,7 @@ class RepoScan:
     commit: str | None = None
     files: list[TreeFile] = field(default_factory=list)
     evidence: list[EvidenceRow] = field(default_factory=list)
+    packages: set[str] = field(default_factory=set)  # every dependency its manifests list
     failed: bool = False
 
 
@@ -198,6 +203,11 @@ class Scanner:
         first |= {r.path: by_path[r.path] for r in recheck if r.path in by_path}
         texts = self.github.contents(repo, list(first.values()))
         hits = [h for path, text in texts.items() for h in detect(path, text, self.catalog)]
+        for path, text in texts.items():
+            if MANIFEST.search(path):
+                scan.packages |= {
+                    n for names in declared_packages(path, text).values() for n in names
+                }
 
         # A dependency with no import yet: look through more of the source before giving up.
         declared = self._declared(texts)
@@ -209,6 +219,17 @@ class Scanner:
 
         scan.evidence = self._judge(scan, hits, declared, texts, recheck, login, user_id)
         return scan
+
+    def searchable_text(self, scan: RepoScan) -> dict[str, str]:
+        """Source and config files to search through, most telling first."""
+        sources = self._rank_sources(scan.files)
+        config = [
+            f for f in scan.files if _extension(f.path) in CONFIG_EXTS and 0 < f.size <= MAX_BYTES
+        ]
+        chosen = {f.path: f for f in config[: SEARCHED_FILES // 3]}
+        for f in sources[: SEARCHED_FILES - len(chosen)]:
+            chosen.setdefault(f.path, f)
+        return self.github.contents(scan.repo, list(chosen.values()))
 
     def _infrastructure(self, files: list[TreeFile]) -> list[TreeFile]:
         def rank(f: TreeFile) -> tuple:
@@ -419,11 +440,15 @@ class Scanner:
                 return f"The file does not meet the rule for {skill_name}: {known.proves_when}."
             line, text = hit.line, hit.quote
         else:
+            if PROSE.search(path) or MANIFEST.search(path):
+                return "Documents and dependency lists are not proof. Find code that uses it."
             if len(text.strip()) < 8 or not contains(content, text):
                 return "The quote is not in the file. Copy one full line exactly."
             if squash(skill_name) not in squash(text) + squash(path):
                 return f"The quoted line does not mention {skill_name}."
             line, text = _find_line(content, text)
+            if COMMENT.match(text):
+                return "That line is a comment. Find code that uses it."
         authored = self.github.last_commit_by(scan.repo, scan.commit or "", [path], user_id)
         if path not in authored:
             return f"No commit to this file is linked to the GitHub account {login}."

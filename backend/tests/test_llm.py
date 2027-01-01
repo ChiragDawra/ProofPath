@@ -3,6 +3,7 @@
 import json
 
 import httpx
+import httpx2
 import pytest
 
 from proofpath.errors import AppError, ModelUnavailable
@@ -99,6 +100,22 @@ def test_falls_back_to_groq_when_gemini_fails(status):
         ]
     )
     assert llm.complete(Answer, "s", "u", no_guard).word == "backup"
+
+
+@pytest.mark.parametrize("error", [httpx2.ReadTimeout, httpx2.ConnectError, httpx.ReadTimeout])
+def test_falls_back_to_groq_when_gemini_times_out(error):
+    def fail(_):
+        raise error("slow")
+
+    llm = LLM([gemini(fail), groq(lambda _: groq_reply('{"word": "backup"}'))])
+    assert llm.complete(Answer, "s", "u", no_guard).word == "backup"
+
+
+def test_groq_is_asked_again_after_it_writes_broken_json():
+    error = {"error": {"code": "json_validate_failed", "message": "Failed to generate JSON."}}
+    replies = [httpx.Response(400, json=error), groq_reply('{"word": "hi"}')]
+    llm = LLM([groq(lambda _: replies.pop(0))])
+    assert llm.complete(Answer, "s", "u", no_guard).word == "hi"
 
 
 def test_a_broken_rule_is_explained_and_retried_once():

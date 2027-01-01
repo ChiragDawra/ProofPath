@@ -13,13 +13,19 @@ JOB = "Requirements\n- Temporal workflows in production\n- Kubernetes"
 
 
 @pytest.fixture
-def deep(api, github, service, start, model):
+def model_prompts():
+    return []
+
+
+@pytest.fixture
+def deep(api, github, service, start, model, model_prompts):
     """Run a profile where the model makes the given tool calls, and return what code answered."""
 
     def run(*calls: tuple[str, dict]):
         answers, queue = [], list(calls)
 
         def handler(request):
+            model_prompts.append(json.loads(request.content)["contents"][0]["parts"][0]["text"])
             for part in json.loads(request.content)["contents"][-1]["parts"]:
                 if "functionResponse" in part:
                     answers.append(part["functionResponse"]["response"])
@@ -74,6 +80,23 @@ def test_checked_proposal_proves_a_skill_outside_the_catalog(github, deep):
     assert temporal["evidence"][0]["url"].endswith("/src/orders.ts#L1")
 
 
+def test_code_search_finds_a_skill_no_file_is_named_after(github, deep, model_prompts):
+    github.put("shop", "src/orders.ts", CODE)
+    github.put("shop", "package.json", '{"dependencies": {"@temporalio/client": "1.0"}}')
+    answers, _ = deep(
+        ("list_files", {"repo": "shop", "contains": "temporal"}),
+        ("search_code", {"repo": "shop", "text": "TEMPORALIO"}),
+        ("search_code", {"repo": "shop (TypeScript)", "text": "temporal"}),
+        ("search_code", {"repo": "shop", "text": " "}),
+    )
+    assert answers[0]["files"] == []
+    line = "import { Client } from '@temporalio/client'"
+    assert {"path": "src/orders.ts", "line": line} in answers[1]["matches"]
+    assert "Use only the name" in answers[2]["error"]
+    assert "at least 2" in answers[3]["error"]
+    assert "name: Temporal | a dependency in: shop" in model_prompts[0]
+
+
 @pytest.mark.parametrize(
     ("changes", "reason"),
     [
@@ -82,6 +105,9 @@ def test_checked_proposal_proves_a_skill_outside_the_catalog(github, deep):
         ({"path": "src/missing.ts"}, "does not exist"),
         ({"path": "src/theirs.ts", "quote": "from '@temporalio/client'"}, "No commit"),
         ({"path": "docs/notes.ts", "quote": "from '@temporalio/client'"}, "not project code"),
+        ({"path": "README.md", "quote": "We plan to use Temporal one day"}, "are not proof"),
+        ({"path": "package.json", "quote": '"@temporalio/client": "1.0"'}, "are not proof"),
+        ({"path": "src/todo.ts", "quote": "// TODO: move this to Temporal"}, "a comment"),
         ({"repo": "someone-else"}, "Unknown repo"),
         ({"skill_id": "rust"}, "Unknown repo or skill_id"),
         ({"skill_id": "kubernetes"}, "does not meet the rule"),
@@ -91,6 +117,9 @@ def test_bad_proposals_are_refused(github, deep, changes, reason):
     github.put("shop", "src/orders.ts", CODE)
     github.put("shop", "src/theirs.ts", CODE, by="teammate")
     github.put("shop", "docs/notes.ts", CODE)
+    github.put("shop", "README.md", "We plan to use Temporal one day")
+    github.put("shop", "package.json", '{\n"dependencies": {\n"@temporalio/client": "1.0"\n}}')
+    github.put("shop", "src/todo.ts", "// TODO: move this to Temporal\nexport const x = 1\n")
     answers, skills = deep(propose(**changes))
     assert answers[0]["accepted"] is False
     assert reason in answers[0]["reason"]
