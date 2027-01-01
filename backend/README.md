@@ -11,8 +11,8 @@ You need [uv](https://docs.astral.sh/uv/) and a Postgres database.
 cd backend
 uv sync
 cp .env.example .env          # then fill it in
-createdb proofpath            # skip if you use Supabase
-psql proofpath -f ../supabase/migrations/20270101000000_init.sql
+createdb proofpath            # skip both lines if you use Supabase: its tables exist already
+psql proofpath -f ../supabase/migrations/20270101165203_init.sql
 uv run uvicorn app:app --reload
 ```
 
