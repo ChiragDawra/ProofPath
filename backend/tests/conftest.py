@@ -9,6 +9,10 @@ import psycopg
 import pytest
 from fastapi.testclient import TestClient
 
+# The app reads .env when it is imported. Tests must never see a developer's real database or keys.
+os.environ["DATABASE_URL"] = "postgresql://localhost:1/not-used-by-tests"
+os.environ["GITHUB_TOKEN"] = os.environ["GEMINI_API_KEY"] = os.environ["GROQ_API_KEY"] = ""
+
 from proofpath.catalog import get_catalog
 from proofpath.config import Settings
 from proofpath.github import GitHub

@@ -1,10 +1,16 @@
 """The database must refuse a Proven skill without proof, even if our own code has a bug."""
 
+from datetime import UTC, datetime
+
 import psycopg
 import pytest
+from pydantic import ValidationError
 
+from proofpath.config import Settings
+from proofpath.contracts import Skill
 from proofpath.errors import AppError
-from proofpath.store import Store
+from proofpath.evidence import EvidenceRow, Requirement
+from proofpath.store import ROWS_PER_INSERT, Store, make_pool
 
 URL = "https://github.com/me/app/blob/" + "a" * 40 + "/Dockerfile#L1"
 
@@ -124,3 +130,93 @@ def test_expired_journeys_are_deleted_and_cannot_sign_in(pool, jid):
         assert tx.journey_by_token("h") is None
         tx.delete_expired()
         assert tx.conn.execute("select count(*) as n from journeys").fetchone()["n"] == 0
+
+
+def many_skills(count):
+    skills = [
+        Skill(id=f"s{i}", name=f"Skill {i}", status="claimed", confidence=0.3, in_target_role=True)
+        for i in range(count)
+    ]
+    rows = [
+        EvidenceRow(id=f"ev_{i}", skill_id=f"s{i}", kind="resume_line", label="Resume", quote="x")
+        for i in range(count)
+    ]
+    # One row with every optional value set, next to rows where they are empty.
+    rows[0] = EvidenceRow(
+        id="ev_0",
+        skill_id="s0",
+        kind="repo_file",
+        label="app: Dockerfile",
+        quote="FROM",
+        repo="app",
+        path="Dockerfile",
+        url=URL,
+        authored_at=datetime(2026, 5, 1, tzinfo=UTC),
+        usage_confirmed=True,
+    )
+    return skills, rows
+
+
+def test_bulk_inserts_avoid_pipelining(pool, jid, monkeypatch):
+    """Supabase's transaction pooler does not support pipelining, which `executemany` uses."""
+
+    def refuse(*args, **kwargs):
+        raise AssertionError("pipelining is not supported by the pooler")
+
+    monkeypatch.setattr(psycopg.Connection, "_pipeline_nolock", refuse)
+    monkeypatch.setattr(psycopg.Connection, "pipeline", refuse)
+    needed = [
+        Requirement("s0", "Skill 0", "required", 2, 1.5),
+        Requirement("s1", "B", "preferred", 1, 1),
+    ]
+    with Store(pool).tx() as tx:
+        tx.insert_requirements(jid, needed)
+        tx.save_skills(jid, *many_skills(3))
+        tx.insert_requirements(jid, [])
+    with pool.connection() as conn:
+        assert conn.execute("select count(*) n from requirements").fetchone()["n"] == 2
+        assert conn.execute("select count(*) n from skills").fetchone()["n"] == 3
+        found = conn.execute("select * from evidence order by id").fetchall()
+    assert [(r["id"], r["repo"], r["usage_confirmed"]) for r in found] == [
+        ("ev_0", "app", True),
+        ("ev_1", None, False),
+        ("ev_2", None, False),
+    ]
+    assert found[0]["authored_at"] == datetime(2026, 5, 1, tzinfo=UTC)
+
+
+def test_large_inserts_are_split_without_losing_rows(pool, jid):
+    count = ROWS_PER_INSERT * 2 + 1
+    with Store(pool).tx() as tx:
+        tx.save_skills(jid, *many_skills(count))
+    with pool.connection() as conn:
+        assert conn.execute("select count(distinct id) n from evidence").fetchone()["n"] == count
+
+
+@pytest.mark.parametrize(
+    ("url", "sslmode"),
+    [
+        ("postgresql://u:p@aws-0-eu.pooler.supabase.com:6543/postgres", "require"),
+        ("postgresql://u:p@aws-0-eu.pooler.supabase.com:6543/postgres?sslmode=verify-full", None),
+        ("postgresql://localhost:5432/proofpath", None),
+        ("postgresql://postgres@/postgres?host=/tmp/pg", None),
+    ],
+)
+def test_remote_databases_must_use_encryption(url, sslmode):
+    assert make_pool(url).kwargs.get("sslmode") == sslmode
+
+
+@pytest.mark.parametrize(
+    ("url", "hint"),
+    [
+        ("https://secret-ref.supabase.co", "Transaction pooler"),
+        ("postgresql://postgres.secret-ref:[YOUR-PASSWORD]@host:6543/postgres", "placeholder"),
+        ("postgresql://postgres.secret-ref:[hunter2]@host:6543/postgres", "square brackets"),
+    ],
+)
+def test_a_wrong_database_url_is_explained_without_repeating_it(url, hint):
+    with pytest.raises(ValidationError) as error:
+        Settings(_env_file=None, database_url=url)
+    assert hint in str(error.value)
+    assert "secret-ref" not in str(error.value)
+    assert "hunter2" not in str(error.value)

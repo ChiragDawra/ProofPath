@@ -54,7 +54,7 @@ calls. That is an estimate, not a measurement.
 | `GEMINI_API_KEY` | Main model |
 | `GROQ_API_KEY` | Backup model, optional |
 | `GITHUB_TOKEN` | Fine-grained token with public read access only |
-| `DATABASE_URL` | Supabase pooler connection string |
+| `DATABASE_URL` | Supabase transaction pooler string. The pooler supports neither prepared statements nor pipelining, so the code uses neither. |
 | `ALLOWED_ORIGINS` | Frontend addresses allowed to call the API |
 | `DAILY_MODEL_CALL_LIMIT` | Spending guard |
 

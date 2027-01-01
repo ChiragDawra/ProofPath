@@ -23,7 +23,12 @@ Open http://localhost:8000/docs to try every route.
 | A Gemini or Groq key | Everything except quizzes, code grading and chat. Plans use template text. |
 | `GITHUB_TOKEN` | Onboarding only. Scanning needs a token: use a fine-grained one with public read access. |
 
-With Supabase, set `DATABASE_URL` to the **transaction pooler** string (port 6543).
+With Supabase, set `DATABASE_URL` to the **transaction pooler** string (port 6543): click Connect in the
+dashboard, copy it, and replace `[YOUR-PASSWORD]` **including the square brackets**. The direct string
+(`db.<project>.supabase.co`) also works, but only from networks with IPv6.
+
+The database is in Frankfurt, so `vercel.json` runs the API there too. From India each query takes about
+170 ms, which makes a local server feel slow: about 2.5 seconds to load a journey.
 
 ## Test it
 

@@ -1,12 +1,14 @@
 """All SQL lives here. Transactions are short and never wait on GitHub or a model."""
 
-from collections.abc import Iterator
+from collections.abc import Iterator, Sequence
 from contextlib import contextmanager
 from dataclasses import astuple, fields
 from datetime import date
 
 from psycopg import Connection
+from psycopg.conninfo import conninfo_to_dict
 from psycopg.rows import dict_row
+from psycopg.sql import SQL, Identifier, Placeholder
 from psycopg.types.json import Jsonb
 from psycopg_pool import ConnectionPool
 
@@ -16,10 +18,17 @@ from .evidence import EvidenceRow, Requirement
 
 KEEP_DAYS = 30
 BUSY_MINUTES = 5
+ROWS_PER_INSERT = 500
+LOCAL_HOSTS = ("localhost", "127.0.0.1", "::1")
 EVIDENCE_COLUMNS = [f.name for f in fields(EvidenceRow)]
 
 
 def make_pool(url: str) -> ConnectionPool:
+    settings = conninfo_to_dict(url)
+    host = str(settings.get("host") or "localhost")
+    local = host in LOCAL_HOSTS or host.startswith("/")
+    # Without this, a failed encrypted connection is silently retried in plain text.
+    encrypt = {} if local or "sslmode" in settings else {"sslmode": "require"}
     return ConnectionPool(
         url,
         min_size=0,
@@ -28,7 +37,7 @@ def make_pool(url: str) -> ConnectionPool:
         open=False,
         check=ConnectionPool.check_connection,
         # Supabase's transaction pooler cannot keep prepared statements.
-        kwargs={"row_factory": dict_row, "prepare_threshold": None},
+        kwargs={"row_factory": dict_row, "prepare_threshold": None, **encrypt},
     )
 
 
@@ -54,6 +63,23 @@ class Tx:
 
     def _all(self, sql: str, *args) -> list[dict]:
         return self.conn.execute(sql, args).fetchall()
+
+    def _insert(self, table: str, columns: Sequence[str], rows: list[tuple]) -> None:
+        """Insert many rows with one statement.
+
+        Not `executemany`: it uses pipelining, which Supabase's transaction pooler does not support.
+        """
+        row = SQL("({})").format(SQL(", ").join([Placeholder()] * len(columns)))
+        for start in range(0, len(rows), ROWS_PER_INSERT):
+            batch = rows[start : start + ROWS_PER_INSERT]
+            self.conn.execute(
+                SQL("insert into {} ({}) values {}").format(
+                    Identifier(table),
+                    SQL(", ").join(map(Identifier, columns)),
+                    SQL(", ").join([row] * len(batch)),
+                ),
+                [value for values in batch for value in values],
+            )
 
     # --- Journeys ---------------------------------------------------------------------------
 
@@ -131,12 +157,11 @@ class Tx:
     # --- Requirements, evidence and skills --------------------------------------------------
 
     def insert_requirements(self, jid: str, requirements: list[Requirement]) -> None:
-        with self.conn.cursor() as cur:
-            cur.executemany(
-                "insert into requirements (journey_id, skill_id, name, level, mentions, weight)"
-                " values (%s, %s, %s, %s, %s, %s)",
-                [(jid, *astuple(r)) for r in requirements],
-            )
+        self._insert(
+            "requirements",
+            ("journey_id", "skill_id", "name", "level", "mentions", "weight"),
+            [(jid, *astuple(r)) for r in requirements],
+        )
 
     def requirements(self, jid: str) -> list[Requirement]:
         return [
@@ -156,18 +181,16 @@ class Tx:
         """Replace the skill map. The database checks the Proven rule when this commits."""
         kept = {s.id for s in skills}
         self.conn.execute("delete from skills where journey_id = %s", (jid,))  # and its evidence
-        columns = ", ".join(EVIDENCE_COLUMNS)
-        marks = ", ".join(["%s"] * len(EVIDENCE_COLUMNS))
-        with self.conn.cursor() as cur:
-            cur.executemany(
-                "insert into skills (journey_id, skill_id, name, status, confidence)"
-                " values (%s, %s, %s, %s, %s)",
-                [(jid, s.id, s.name, s.status, s.confidence) for s in skills],
-            )
-            cur.executemany(
-                f"insert into evidence (journey_id, {columns}) values (%s, {marks})",  # noqa: S608
-                [(jid, *astuple(r)) for r in rows if r.skill_id in kept],
-            )
+        self._insert(
+            "skills",
+            ("journey_id", "skill_id", "name", "status", "confidence"),
+            [(jid, s.id, s.name, s.status, s.confidence) for s in skills],
+        )
+        self._insert(
+            "evidence",
+            ("journey_id", *EVIDENCE_COLUMNS),
+            [(jid, *astuple(r)) for r in rows if r.skill_id in kept],
+        )
 
     # --- Struggles --------------------------------------------------------------------------
 
