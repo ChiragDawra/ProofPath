@@ -49,7 +49,7 @@ report page polish, the code question in quizzes. Never cut the evidence checks 
 | Evidence checks | Recorded GitHub responses, with one test for each trap in the system design |
 | Scorer and scheduler | Unit tests, including the worked example (63, then 82) |
 | The Proven rule | A database test that tries to break it and must fail |
-| Model outputs | 10 saved resume and job samples, checked for schema and made-up skills |
+| Model outputs | Fake answers that break each rule. Real answers need a key, so they are not tested yet. |
 | Full journey | One scripted run against the live link before recording |
 
 ## Demo risks

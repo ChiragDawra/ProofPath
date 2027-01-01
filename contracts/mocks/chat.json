@@ -1,0 +1,29 @@
+{
+  "answer": "Docker is proven by a Dockerfile you committed [1]. Nginx is not: the config in team-project has no commits from your account [2]. Kubernetes is your biggest gap [3], and your plan starts on it in week 1 [4].",
+  "citations": [
+    {
+      "id": "ev_c5f2963133f3",
+      "kind": "evidence",
+      "label": "home-server: Dockerfile",
+      "url": "https://github.com/octo-dev/home-server/blob/a0883d484b6e4f439b0fef3d13900e5aec6baeb7/Dockerfile#L1"
+    },
+    {
+      "id": "ev_7cc044ef8848",
+      "kind": "evidence",
+      "label": "team-project: deploy/nginx.conf",
+      "url": "https://github.com/octo-dev/team-project/blob/948916850475830f6eac86dfdd5cce707c8ffaac/deploy/nginx.conf#L1"
+    },
+    {
+      "id": "kubernetes",
+      "kind": "skill",
+      "label": "Kubernetes: claimed",
+      "url": null
+    },
+    {
+      "id": "obj_kubernetes_1",
+      "kind": "objective",
+      "label": "Week 1: Explain pods, deployments and services, and run one locally",
+      "url": null
+    }
+  ]
+}

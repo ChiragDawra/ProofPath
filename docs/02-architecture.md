@@ -42,9 +42,9 @@ The browser never talks to Supabase, GitHub or the model directly. All keys stay
 
 | Agent | Tools | Output | Checked by |
 |---|---|---|---|
-| Profiler | `parse_resume`, `list_repos`, `read_repo_files` | `skills[]` | Evidence checker |
-| Gap analyzer | `parse_jd` | `gaps[]`, `readiness` | Readiness scorer |
-| Planner | `search_resources` | `weeks[]` | Scheduler and link allowlist |
+| Profiler | `list_files`, `read_file`, `propose_evidence` | `skills[]` | Evidence checker |
+| Gap analyzer | None. Reads the job post. | `gaps[]`, `readiness` | Readiness scorer |
+| Planner | None. Resources come from the catalog. | `weeks[]` | Scheduler and repo list |
 | Coach | None. Code gives it a snapshot of this user's journey. | quiz, grade, chat answer | Schema and citation check |
 
 The **orchestrator** is plain code: a fixed order with saved results. The Profiler is
@@ -52,7 +52,7 @@ where the model chooses its own tool calls, within a fixed limit.
 
 ### One change from the original spec
 
-A skill can only be Missing if we already know what the job needs. So `parse_jd` has to run
+A skill can only be Missing if we already know what the job needs. So the job post has to be read
 **before** the Profiler finishes, not after it. We parse the resume and job description together
 at onboarding. Agent outputs keep the shapes in the spec.
 

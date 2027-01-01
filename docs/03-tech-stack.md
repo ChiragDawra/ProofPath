@@ -23,18 +23,21 @@ Measured on 1 January 2027 against an account with 36 public, non-fork repositor
 | Download every repo as an archive | 62 seconds, and 4 repos hit the 40-second limit |
 | **Read every file tree, then fetch only files that matter** | **4 seconds for all trees**, plus the selected files |
 
-An unchanged tree requested with its ETag returned `304 Not Modified`, so repeat scans are cheap.
+The finished scanner also reads the chosen files and checks who committed them. The same account
+takes 16 to 18 seconds. A re-scan with no changes takes about 1 second, because it only reads repos
+whose `pushed_at` date has changed.
 
 ## Model settings
 
-- **Thinking level:** `low` for parsing and grading, `medium` for the Profiler, Planner and chat.
+- **Thinking level:** `low` for reading job posts, searching repos and chat. `medium` for plans,
+  quizzes and grading.
 - **Structured output** on every call that feeds the UI. A response that does not match the schema
   is discarded and retried once.
 - **Backup:** if Gemini is over quota or down, short calls go to Groq. Searching repos for extra
   evidence is skipped, and the response says so.
-- **Privacy:** Google may use free-tier content to improve its products. We remove email addresses,
-  phone numbers and links from a resume before sending it, and the onboarding screen must say that
-  resume text goes to Google or Groq.
+- **Privacy:** Google may use free-tier content to improve its products, so **resume text is never
+  sent to a model**. Our own code reads it. The onboarding screen must say that the job post, quiz
+  answers and questions go to Google or Groq, along with public code.
 
 **Cost:** free on both free tiers, within their request limits. Google shows each project's own
 limits in AI Studio, so check them before the demo. One full journey needs roughly 10 to 25 model
