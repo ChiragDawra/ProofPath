@@ -24,7 +24,9 @@ Measured on 1 January 2027 against an account with 36 public, non-fork repositor
 | **Read every file tree, then fetch only files that matter** | **4 seconds for all trees**, plus the selected files |
 
 The finished scanner also reads the chosen files and checks who committed them. The same account
-takes 16 to 18 seconds. A re-scan with no changes takes about 1 second, because it only reads repos
+takes 12 to 13 seconds, with 16 repos at a time. The model-led search after it takes another 10 to
+20 seconds, mostly waiting for Gemini. A full skill map took 33 and 39 seconds from a laptop in India
+with the database in Frankfurt. A re-scan with no changes takes about 1 second, because it only reads repos
 whose `pushed_at` date has changed.
 
 ## Model settings

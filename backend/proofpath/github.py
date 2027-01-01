@@ -6,6 +6,7 @@ request can cover many files.
 
 import re
 import time
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 from datetime import datetime
 
@@ -15,6 +16,9 @@ from .errors import AppError
 
 USERNAME = re.compile(r"^[A-Za-z0-9](?:[A-Za-z0-9]|-(?=[A-Za-z0-9])){0,38}$")
 BLOB_BATCH = 30
+BATCH_BYTES = 1_500_000
+PARALLEL_BATCHES = 4
+MAX_CONNECTIONS = 24  # GitHub allows 100 at once
 HISTORY_BATCH = 20
 
 
@@ -39,6 +43,19 @@ def github_unavailable(detail: str = "GitHub did not respond.") -> AppError:
     return AppError(502, "github_unavailable", f"{detail} Try again in a minute.", retryable=True)
 
 
+def _batches(files: list[TreeFile]) -> list[list[TreeFile]]:
+    """Groups small enough, in files and in bytes, for GitHub to answer quickly."""
+    groups: list[list[TreeFile]] = []
+    size = 0
+    for f in files:
+        if not groups or len(groups[-1]) == BLOB_BATCH or size + f.size > BATCH_BYTES:
+            groups.append([])
+            size = 0
+        groups[-1].append(f)
+        size += f.size
+    return groups
+
+
 class GitHub:
     def __init__(self, token: str, *, transport: httpx.BaseTransport | None = None):
         headers = {
@@ -52,9 +69,10 @@ class GitHub:
         self._http = httpx.Client(
             base_url="https://api.github.com",
             headers=headers,
-            timeout=20,
+            # Normal answers take about 1 second. Waiting for a free connection is not a failure.
+            timeout=httpx.Timeout(10, pool=60),
             transport=transport,
-            limits=httpx.Limits(max_connections=20),
+            limits=httpx.Limits(max_connections=MAX_CONNECTIONS),
         )
 
     def _send(self, method: str, url: str, **kwargs) -> httpx.Response:
@@ -169,24 +187,32 @@ class GitHub:
 
     def contents(self, repo: Repo, files: list[TreeFile]) -> dict[str, str]:
         """Text of each file by path. Binary and oversized files are left out."""
+        batches = _batches(files)
+        if len(batches) < 2:
+            return self._read_batch(repo, batches[0]) if batches else {}
         texts: dict[str, str] = {}
-        for start in range(0, len(files), BLOB_BATCH):
-            batch = files[start : start + BLOB_BATCH]
-            fields = " ".join(
-                f"f{i}: object(oid: $o{i}) {{ ... on Blob {{ text isTruncated }} }}"
-                for i in range(len(batch))
-            )
-            declared = "".join(f", $o{i}: GitObjectID!" for i in range(len(batch)))
-            data = self._graphql(
-                f"query($owner: String!, $name: String!{declared}) "
-                f"{{ repository(owner: $owner, name: $name) {{ {fields} }} }}",
-                {"owner": repo.owner, "name": repo.name}
-                | {f"o{i}": f.sha for i, f in enumerate(batch)},
-            )
-            for i, f in enumerate(batch):
-                blob = data.get(f"f{i}")
-                if blob and blob.get("text") and not blob.get("isTruncated"):
-                    texts[f.path] = blob["text"]
+        with ThreadPoolExecutor(PARALLEL_BATCHES) as pool:
+            for part in pool.map(lambda batch: self._read_batch(repo, batch), batches):
+                texts |= part
+        return texts
+
+    def _read_batch(self, repo: Repo, batch: list[TreeFile]) -> dict[str, str]:
+        fields = " ".join(
+            f"f{i}: object(oid: $o{i}) {{ ... on Blob {{ text isTruncated }} }}"
+            for i in range(len(batch))
+        )
+        declared = "".join(f", $o{i}: GitObjectID!" for i in range(len(batch)))
+        data = self._graphql(
+            f"query($owner: String!, $name: String!{declared}) "
+            f"{{ repository(owner: $owner, name: $name) {{ {fields} }} }}",
+            {"owner": repo.owner, "name": repo.name}
+            | {f"o{i}": f.sha for i, f in enumerate(batch)},
+        )
+        texts = {}
+        for i, f in enumerate(batch):
+            blob = data.get(f"f{i}")
+            if blob and blob.get("text") and not blob.get("isTruncated"):
+                texts[f.path] = blob["text"]
         return texts
 
     def last_commit_by(

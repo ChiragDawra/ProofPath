@@ -39,6 +39,8 @@ class FakeGitHub:
     def __init__(self, repos: dict[str, FakeRepo] | None = None):
         self.repos = repos or {}
         self.requests: list[str] = []
+        self.files_read: list[str] = []
+        self.unreadable: set[str] = set()
         self.rate_limited = False
 
     def put(self, repo: str, path: str, text: str, by: str = ME, when: str = RECENT) -> None:
@@ -101,6 +103,11 @@ class FakeGitHub:
         repo = self.repos[v["name"]]
         if "o0" in v:
             blobs = {sha(p + f.text): f.text for p, f in repo.files.items()}
+            paths = {sha(p + f.text): p for p, f in repo.files.items()}
+            asked = [paths[oid] for k, oid in v.items() if re.fullmatch(r"o\d+", k)]
+            if self.unreadable & set(asked):
+                return httpx.Response(502)
+            self.files_read += [f"{v['name']}/{p}" for p in asked]
             out = {
                 f"f{k[1:]}": {"text": blobs[oid], "isTruncated": False}
                 for k, oid in v.items()

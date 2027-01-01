@@ -7,6 +7,7 @@ import pytest
 
 from proofpath.catalog import get_catalog
 from proofpath.evidence import EvidenceRow, confidence, derive_skills
+from proofpath.github import BATCH_BYTES, BLOB_BATCH, GitHub, TreeFile, _batches
 from proofpath.scanner import detect
 
 from .fakes import ME, RECENT, FakeRepo
@@ -142,6 +143,23 @@ def test_an_unreadable_repo_is_failed_not_empty(github):
     client = GitHub("t", transport=github.transport())
     scans = Scanner(client, get_catalog()).scan(client.repos(ME), ME, "U_me")
     assert {s.repo.name: s.failed for s in scans} == {"good": False, "bad": True}
+
+
+def test_files_are_read_in_batches_without_losing_any(github):
+    count = BLOB_BATCH * 2 + 1
+    for i in range(count):
+        github.put("app", f"src/f{i}.py", f"x = {i}")
+    client = GitHub("token", transport=github.transport())
+    (repo,) = client.repos(ME)
+    texts = client.contents(repo, client.tree(repo, client.head(repo)))
+    assert texts == {f"src/f{i}.py": f"x = {i}" for i in range(count)}
+    assert github.requests.count("/graphql") == 3
+
+
+def test_batches_are_limited_by_size_too():
+    big, small = TreeFile("big", "1", BATCH_BYTES), TreeFile("small", "2", 10)
+    assert _batches([small, small, big, small]) == [[small, small], [big], [small]]
+    assert _batches([]) == []
 
 
 def test_empty_repo_is_fine(github, scan):

@@ -204,6 +204,15 @@ must confirm that the quoted line is there and names the skill. Confidence is ca
 only the model found the evidence. For skills outside
 the catalog, documents, dependency lists and comments are refused too.
 
+The model gets at most 4 turns, because each one takes Gemini several seconds. So code does the
+searching that needs no judgement first:
+
+1. It keeps every file the rules already read, then fetches the remaining config files. It also
+   fetches more source files from repos that list the skill as a dependency.
+2. It gives the model up to 6 lines per skill that name it, only from files the user committed.
+3. The model decides which lines show real use, and searches all repos at once for the other skills.
+4. Code checks every proposal, as above.
+
 ## 3. Readiness score
 
 ```text

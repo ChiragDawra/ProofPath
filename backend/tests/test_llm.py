@@ -1,6 +1,7 @@
 """Runs the real Gemini and Groq SDKs against a fake network, to check what we send and read."""
 
 import json
+import threading
 
 import httpx
 import httpx2
@@ -196,3 +197,25 @@ def test_tool_loop_stops_at_its_limit():
 
     LLM([gemini(handler)]).use_tools("s", "u", [], no_guard, rounds=3, seconds=30)
     assert len(count) == 3
+
+
+def test_tools_called_in_one_turn_run_together_and_keep_their_order():
+    sent, together = [], threading.Barrier(2, timeout=5)
+
+    def handler(request):
+        sent.append(json.loads(request.content))
+        if len(sent) > 1:
+            return gemini_reply({"text": "done"})
+        return gemini_reply(
+            {"functionCall": {"id": "a", "name": "look", "args": {"at": "x"}}},
+            {"functionCall": {"id": "b", "name": "look", "args": {"at": "y"}}},
+        )
+
+    def look(args: dict) -> dict:
+        together.wait()  # breaks if the calls run one after the other
+        return {"saw": args["at"]}
+
+    tool = Tool("look", "Look.", {"type": "object", "properties": {"at": {"type": "string"}}}, look)
+    LLM([gemini(handler)]).use_tools("s", "u", [tool], no_guard, rounds=5, seconds=30)
+    answers = [p["functionResponse"] for p in sent[1]["contents"][-1]["parts"]]
+    assert [(a["id"], a["response"]) for a in answers] == [("a", {"saw": "x"}), ("b", {"saw": "y"})]
