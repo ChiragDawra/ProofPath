@@ -1,0 +1,50 @@
+# Preset roles are ordinary job descriptions, so they go through the same parser as a pasted one.
+cloud_devops:
+  title: Cloud/DevOps Engineer
+  description: |
+    Requirements
+    - Build and run containers with Docker in production
+    - Deploy and operate services on Kubernetes
+    - Manage infrastructure as code with Terraform
+    - Hands-on experience with AWS
+    - Build CI/CD pipelines, for example with GitHub Actions
+    - Comfortable with Linux and shell scripting
+    - Script automation in Python
+    - Debug Kubernetes networking and Docker images under pressure
+    Nice to have
+    - Monitoring with Prometheus and Grafana
+    - Helm charts
+    - Ansible
+    - Nginx
+sde:
+  title: Software Development Engineer
+  description: |
+    Requirements
+    - Strong coding skills in Java or Python
+    - Build REST APIs and services with Spring Boot or Node.js
+    - Design schemas and queries in SQL and PostgreSQL
+    - Write automated tests for your code
+    - Work with Git and code review every day
+    - Build interfaces with React and TypeScript
+    Nice to have
+    - Docker
+    - Redis
+    - CI/CD
+    - AWS
+ai_ml:
+  title: AI/ML Engineer
+  description: |
+    Requirements
+    - Strong Python
+    - Train and evaluate models with PyTorch
+    - Classical machine learning with scikit-learn
+    - Work with data in pandas and NumPy
+    - Build features on LLM APIs
+    - Serve models behind FastAPI
+    - Package services with Docker
+    Nice to have
+    - LangChain or another retrieval framework
+    - Hugging Face
+    - TensorFlow
+    - SQL
+    - AWS
