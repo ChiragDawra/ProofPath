@@ -3,10 +3,11 @@
 | Layer | Choice | Why | Rejected |
 |---|---|---|---|
 | Frontend | Next.js on Vercel | In the spec, quick to deploy | |
-| Backend | Python 3.13, FastAPI, Pydantic | Pydantic models validate data, constrain Claude's output and generate the frontend's types | Node: weaker PDF parsing |
+| Backend | Python 3.13, FastAPI, Pydantic | Pydantic models validate data, constrain the model's output and generate the frontend's types | Node: weaker PDF parsing |
 | Backend host | Vercel, as a second project from this repo | One platform, requests can run up to 300 seconds | A free-tier host that sleeps: a cold start could stall the demo |
 | Database | Supabase Postgres, reached with `psycopg` through the connection pooler | Replacing a plan needs real transactions | Calling Supabase from the browser: exposes data rules to the client |
-| Model | Claude Opus 5.6 (`claude-opus-5-6`) through the official `anthropic` SDK | Structured output and tool calling | Supporting Gemini too: twice the prompt testing for no demo value |
+| Model | Gemini (`gemini-helium`) through the official `google-genai` SDK | Structured output, tool calling, and a free tier | Claude: no API key available. Gemini Carbon and Neon: not on the free tier. |
+| Backup model | Groq (`openai/gpt-oss-120b`), used when Gemini is over quota or down | Strict JSON output, free tier | Using Groq for everything: its free tier allows 8,000 tokens a minute, too few for searching repos |
 | Resume text | `pdfplumber` | In the spec | OCR for scanned PDFs: out of scope, we show a clear error |
 | GitHub | REST API with a server token | 5,000 requests an hour | See the scan comparison below |
 | Types | OpenAPI to TypeScript with `openapi-typescript` | Frontend and backend cannot drift apart | Hand-written types |
@@ -26,22 +27,25 @@ An unchanged tree requested with its ETag returned `304 Not Modified`, so repeat
 
 ## Model settings
 
-- **Effort:** `low` for parsing and grading, `medium` for the Profiler, Planner and chat.
-- **Structured output** on every call that feeds the UI. A response that stops for any reason other
-  than finishing is discarded and retried once.
-- **Refusal fallback** is turned on, so a declined request is retried on another model.
-- **Data retention:** Opus 5.6 requires 30-day retention of API data by Anthropic. Resumes are
-  personal data, so the onboarding screen must say this.
+- **Thinking level:** `low` for parsing and grading, `medium` for the Profiler, Planner and chat.
+- **Structured output** on every call that feeds the UI. A response that does not match the schema
+  is discarded and retried once.
+- **Backup:** if Gemini is over quota or down, short calls go to Groq. Searching repos for extra
+  evidence is skipped, and the response says so.
+- **Privacy:** Google may use free-tier content to improve its products. We remove email addresses,
+  phone numbers and links from a resume before sending it, and the onboarding screen must say that
+  resume text goes to Google or Groq.
 
-**Estimated cost: about $1 per full demo journey** (onboarding, two quizzes, three chat questions).
-This is calculated from expected token counts at $4 in and $20 out per million tokens. It has not
-been measured yet.
+**Cost:** free on both free tiers, within their request limits. Google shows each project's own
+limits in AI Studio, so check them before the demo. One full journey needs roughly 10 to 25 model
+calls. That is an estimate, not a measurement.
 
 ## Settings the backend needs
 
 | Variable | Purpose |
 |---|---|
-| `ANTHROPIC_API_KEY` | Claude |
+| `GEMINI_API_KEY` | Main model |
+| `GROQ_API_KEY` | Backup model, optional |
 | `GITHUB_TOKEN` | Fine-grained token with public read access only |
 | `DATABASE_URL` | Supabase pooler connection string |
 | `ALLOWED_ORIGINS` | Frontend addresses allowed to call the API |

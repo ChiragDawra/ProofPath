@@ -1,6 +1,6 @@
 # ProofPath project plan
 
-Read in this order. Nothing gets built until the decisions in document 6 are settled.
+Read in this order.
 
 | # | Document | Answers |
 |---|---|---|

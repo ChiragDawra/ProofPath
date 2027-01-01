@@ -234,13 +234,13 @@ Quiz results change the plan, not the score. The score only measures evidence in
 ## 4. Planner
 
 1. Code orders gaps by weight, moving prerequisites first (Docker before Kubernetes).
-2. Claude writes the goal and build task for each, choosing from the user's real repos.
-3. Resources come from the catalog. Web search is used only for skills not in the catalog, and
-   each link must load before we show it.
+2. The model writes the goal and build task for each, choosing from the user's real repos.
+3. Resources come only from the catalog, where every link has been checked. A skill that is not in
+   the catalog gets no links, and the UI says so. Web search is not on Gemini's free tier.
 4. Code fits objectives into weeks without exceeding the user's hours. Large ones are split.
 5. Anything that does not fit before the deadline goes in `unscheduled`.
 
-If Claude is unavailable, step 2 uses the catalog's template text, so a plan is always produced.
+If no model is available, step 2 uses the catalog's template text, so a plan is always produced.
 
 **After a quiz:** code adds a 1-hour review objective and the easier resource to the next week,
 then moves the lowest-priority work later if the week is over its hours. No model call is needed.
@@ -261,8 +261,8 @@ read GitHub changes nothing.
 
 ## 6. Chat
 
-Claude gets read-only tools over this user's journey. Each claim must cite an evidence, gap or
-objective ID. Code removes IDs that do not exist. An answer left with no valid citation is replaced
+Code builds a snapshot of this user's journey and sends it with the question. Each claim must cite
+an evidence, skill or objective ID. Code removes IDs that do not exist. An answer left with no valid citation is replaced
 with "I don't have data on that in your journey."
 
 ## 7. Database
@@ -289,7 +289,7 @@ nothing. Deleting a journey deletes everything linked to it.
 | Risk | What we do |
 |---|---|
 | Resume, job post or repo text contains instructions to the model | Treated as data. The model cannot set a status or score, so the worst case is a rejected suggestion. |
-| Someone runs up the Claude bill | Daily limit per session and overall, plus input size limits |
+| Someone uses up the model quota | Daily limit per session and overall, plus input size limits |
 | Session token stolen from the database | Only a SHA-256 hash is stored |
 | Private code exposed | The token has public access only, and we only list public repos |
 | Resume data kept too long | The PDF is never stored. Text is deleted with the journey, or after 30 days. |
@@ -300,9 +300,9 @@ nothing. Deleting a journey deletes everything linked to it.
 | Failure | Behaviour |
 |---|---|
 | GitHub rate limit or outage | Keep the last skill map, show its time, offer retry |
-| Claude unavailable during scan | Use rules only and say that deep search was skipped |
-| Claude unavailable during planning | Use template text |
-| Claude unavailable for quiz or chat | Clear error with a retry button |
+| Gemini unavailable during scan | Use rules only and say that deep search was skipped |
+| No model available during planning | Use template text |
+| No model available for quiz or chat | Clear error with a retry button |
 | Scanned PDF with no text | Ask for a text PDF or pasted resume text |
 | User has no public repos | Everything stays Claimed or Missing, and the plan still works |
 | Two clicks at once | The second request gets "already running" |

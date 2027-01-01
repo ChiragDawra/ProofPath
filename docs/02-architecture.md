@@ -2,10 +2,10 @@
 
 ## The main idea
 
-**The model proposes, code checks.** Claude reads messy text and suggests things. Ordinary code
+**The model proposes, code checks.** The model reads messy text and suggests things. Ordinary code
 decides statuses, scores and schedules, so those are repeatable and can be explained.
 
-| Claude does | Code does |
+| The model does | Code does |
 |---|---|
 | Pull skills out of a resume or job description | Match them to known skill names |
 | Look through repos for evidence the rules missed | Accept or reject each piece of evidence |
@@ -29,14 +29,14 @@ flowchart LR
     PL --> SH[Scheduler]
   end
   PR --> GH[GitHub REST API]
-  PR --> CL[Claude API]
+  PR --> CL[Gemini API, Groq as backup]
   GA --> CL
   PL --> CL
   CO --> CL
   API --> DB[(Supabase Postgres)]
 ```
 
-The browser never talks to Supabase, GitHub or Claude directly. All keys stay on the backend.
+The browser never talks to Supabase, GitHub or the model directly. All keys stay on the backend.
 
 ## Agents
 
@@ -45,9 +45,9 @@ The browser never talks to Supabase, GitHub or Claude directly. All keys stay on
 | Profiler | `parse_resume`, `list_repos`, `read_repo_files` | `skills[]` | Evidence checker |
 | Gap analyzer | `parse_jd` | `gaps[]`, `readiness` | Readiness scorer |
 | Planner | `search_resources` | `weeks[]` | Scheduler and link allowlist |
-| Coach | Read-only access to this user's journey | quiz, grade, chat answer | Schema and citation check |
+| Coach | None. Code gives it a snapshot of this user's journey. | quiz, grade, chat answer | Schema and citation check |
 
-The **orchestrator** is plain code: a fixed order with saved results. The Profiler and Coach are
+The **orchestrator** is plain code: a fixed order with saved results. The Profiler is
 where the model chooses its own tool calls, within a fixed limit.
 
 ### One change from the original spec

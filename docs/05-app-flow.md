@@ -38,7 +38,7 @@ sequenceDiagram
   participant U as User
   participant F as Frontend
   participant B as Backend
-  participant C as Claude
+  participant C as Gemini
   participant G as GitHub
   U->>F: Submit onboarding form
   F->>B: POST /journeys

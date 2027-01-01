@@ -1,11 +1,13 @@
 # 6. Build plan
 
-## Decide before building
+## Decisions
 
-| # | Decision | Recommendation | Blocks |
+Agreed on 1 January 2027.
+
+| # | Question | Decision | Affects |
 |---|---|---|---|
 | D1 | Do files committed only by someone else or a bot count as proof? | **No.** Show them as rejected evidence with the reason. | Profiler |
-| D2 | Which model? | **Claude Opus 5.6.** About $1 per demo journey, estimated. | All agents |
+| D2 | Which model? | **Gemini, with Groq as backup.** Both have free tiers. | All agents |
 | D3 | Where does the backend run? | **Vercel**, as a second project | Deploy |
 | D4 | Does the readiness score ignore quizzes? | **Yes.** It only measures code evidence. | Scorer |
 
@@ -15,7 +17,7 @@
 |---|---|---|---|
 | N1 | Submission deadline, judging criteria, and whether a live link is required | Chirag | Now. It sets the schedule. |
 | N2 | Hackathon rules on existing code and AI tools | Chirag | Now |
-| N3 | Claude API key with credit | Chirag | Day 1 |
+| N3 | Gemini API key, and a Groq key if possible | Chirag | Day 1 |
 | N4 | Approval to create a Supabase project | Chirag | Day 1 |
 | N5 | Teammate added to this repository | Chirag | Day 1 |
 | N6 | Fine-grained GitHub token, public read only | Chirag | Day 1 |
@@ -37,7 +39,7 @@ The days are a guide until N1 is answered.
 
 Deploy an empty backend and frontend at the end of step 1, so deployment problems show up early.
 
-**If time runs short, cut in this order:** web search for resources, model-led evidence search,
+**If time runs short, cut in this order:** model-led evidence search,
 report page polish, the code question in quizzes. Never cut the evidence checks or re-scan.
 
 ## How we test
