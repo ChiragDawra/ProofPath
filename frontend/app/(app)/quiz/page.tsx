@@ -5,6 +5,7 @@ import { useSearchParams } from "next/navigation";
 import { Suspense, useCallback, useEffect, useRef, useState, type FormEvent } from "react";
 import { Icon, Problem, Working } from "@/components/ui";
 import { api, session, toApiError, type ApiError } from "@/lib/api";
+import { savedAnswers } from "@/lib/example";
 import { goals } from "@/lib/format";
 import { useJourney } from "@/lib/journey";
 import type { GradedAnswer, GradeResponse, Question, Quiz, SubmittedAnswer } from "@/lib/types";
@@ -26,8 +27,8 @@ const saved = {
   },
 };
 
-async function firstAnswers(quiz: Quiz): Promise<Answers> {
-  if (session.isExample()) return (await import("@/lib/example")).savedAnswers();
+function firstAnswers(quiz: Quiz): Answers {
+  if (session.isExample()) return savedAnswers();
   return Object.fromEntries(
     quiz.questions.flatMap((q) => (q.type === "code" ? [[q.id, { code: q.starter }]] : [])),
   );
@@ -55,7 +56,7 @@ function QuizScreen() {
     try {
       const next = saved.get(id) ?? (await api.quiz(id));
       saved.set(id, next);
-      setAnswers(await firstAnswers(next));
+      setAnswers(firstAnswers(next));
       setQuiz(next);
     } catch (e) {
       setError(toApiError(e));

@@ -110,6 +110,7 @@ a.file:hover { text-decoration: underline; }
 
 /* Messages */
 .problem { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 16px; border: 1px solid var(--amber-line); border-radius: 5px; background: var(--amber-tint); color: #5c2d00; font-weight: 500; }
+.stalled { position: fixed; z-index: 1; inset: auto 16px 20px; width: fit-content; max-width: 640px; margin-inline: auto; gap: 12px 24px; box-shadow: 0 8px 28px rgb(18 32 31 / 0.18); }
 .notice { padding: 12px 16px; border: 1px solid var(--line); border-radius: 5px; background: var(--soft); }
 .change { padding: 18px 20px; border-radius: 6px; background: var(--tint); }
 .working { display: flex; align-items: center; gap: 12px; color: var(--muted); }
@@ -369,7 +370,7 @@ dialog::backdrop { background: rgb(18 32 31 / 0.4); }
 
 @media print {
   body { font-size: 12px; }
-  .top, .foot, .example, .news, .notice, .no-print { display: none !important; }
+  .top, .foot, .example, .news, .notice, .stalled, .no-print { display: none !important; }
   .body { padding: 0; gap: 20px; }
   * { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
   .list > li { break-inside: avoid; }

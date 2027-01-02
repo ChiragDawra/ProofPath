@@ -1,3 +1,4 @@
+import { answerExample } from "./example";
 import type {
   ChatAnswer,
   GapResult,
@@ -43,10 +44,7 @@ export const session = {
 };
 
 async function call<T>(method: string, path: string, body?: FormData | object): Promise<T> {
-  if (session.isExample() && path !== "/journeys") {
-    const { answerExample } = await import("./example");
-    return answerExample<T>(method, path, body);
-  }
+  if (session.isExample() && path !== "/journeys") return answerExample<T>(method, path, body);
   const headers: Record<string, string> = {};
   const token = session.get();
   if (token) headers.Authorization = `Bearer ${token}`;
@@ -59,6 +57,8 @@ async function call<T>(method: string, path: string, body?: FormData | object): 
       method,
       headers,
       body: form ? body : body ? JSON.stringify(body) : undefined,
+      // Reading is quick and safe to repeat. The other steps can take a minute, so they may wait.
+      signal: method === "GET" ? AbortSignal.timeout(20_000) : undefined,
     });
   } catch {
     throw new ApiError("network", "The connection to ProofPath was lost.", true);

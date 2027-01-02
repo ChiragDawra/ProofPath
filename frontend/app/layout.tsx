@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { IBM_Plex_Mono, IBM_Plex_Sans } from "next/font/google";
+import { Stalled } from "@/components/stalled";
 import { JourneyProvider } from "@/lib/journey";
 import "./globals.css";
 
@@ -19,6 +20,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" className={`${sans.variable} ${mono.variable}`}>
       <body>
         <JourneyProvider>{children}</JourneyProvider>
+        <Stalled />
       </body>
     </html>
   );
