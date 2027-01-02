@@ -5,7 +5,7 @@ import { Rescan } from "@/components/news";
 import { Icon } from "@/components/ui";
 import { session } from "@/lib/api";
 import { hasQuiz } from "@/lib/example";
-import { day, goals, plural } from "@/lib/format";
+import { day, goals, plural, shortDay } from "@/lib/format";
 import { useJourney } from "@/lib/journey";
 import type { Objective, Week } from "@/lib/types";
 
@@ -29,8 +29,10 @@ export default function PlanPage() {
         </div>
         <Rescan />
       </div>
-      {goals(plan).length === 0 && (
+      {goals(plan).length === 0 ? (
         <p className="empty">Nothing to plan. Your code proves every skill this job asks for.</p>
+      ) : (
+        <Strip weeks={plan.weeks} last={last} />
       )}
       <div className="weeks">
         {busy.map((w) => (
@@ -47,9 +49,9 @@ export default function PlanPage() {
       {plan.unscheduled.length > 0 && (
         <section className="stack">
           <h2>Does not fit before {day(journey.deadline)}</h2>
-          <ul className="list">
+          <ul className="list rows">
             {plan.unscheduled.map((u) => (
-              <li key={u.skill_id} className="line">
+              <li key={u.skill_id}>
                 <h3>{u.skill}</h3>
                 <span>{plural(u.hours, "hour")}</span>
               </li>
@@ -61,25 +63,46 @@ export default function PlanPage() {
   );
 }
 
+/** All weeks up to the deadline at a glance. Each block is one goal, as tall as its hours. */
+function Strip({ weeks, last }: { weeks: Week[]; last: number }) {
+  return (
+    <nav className="strip" aria-label="Weeks">
+      {weeks.map((w, i) => {
+        const room = Math.max(w.capacity, w.objectives.reduce((sum, o) => sum + o.hours, 0));
+        const load = w.hours ? `${w.hours} h` : w.objectives.length ? "Done" : "Free";
+        const column = (
+          <>
+            <span className="tower" aria-hidden="true">
+              {w.objectives.map((o) => (
+                <span key={o.id} className={o.status} style={{ height: `${(o.hours / room) * 100}%` }} />
+              ))}
+            </span>
+            <span className="hidden">Week {w.number},</span>
+            <strong>{load}</strong>
+            <span>{shortDay(w.starts_on)}</span>
+          </>
+        );
+        return i <= last ? (
+          <a key={w.number} href={`#week-${w.number}`}>
+            {column}
+          </a>
+        ) : (
+          <div key={w.number}>{column}</div>
+        );
+      })}
+    </nav>
+  );
+}
+
 function WeekRow({ week }: { week: Week }) {
-  const full = week.capacity ? Math.min(100, (week.hours / week.capacity) * 100) : 0;
   // The API counts open work only, so a finished week would read "0 of 10 h"
   const finished = week.objectives.length > 0 && week.objectives.every((o) => o.status === "done");
   return (
-    <section className="week">
+    <section className="week" id={`week-${week.number}`}>
       <div className="when">
         <h2>Week {week.number}</h2>
         <p>From {day(week.starts_on)}</p>
-        {finished ? (
-          <p className="load">All done</p>
-        ) : (
-          <p className="load">
-            <span className="meter" aria-hidden="true">
-              <span style={{ width: `${full}%` }} />
-            </span>
-            {week.hours} of {week.capacity} h
-          </p>
-        )}
+        <p>{finished ? "All done" : `${week.hours} of ${week.capacity} h`}</p>
       </div>
       <div className="goals">
         {week.objectives.length ? (
@@ -99,12 +122,7 @@ function Goal({ goal }: { goal: Objective }) {
     <article className={`goal ${goal.status}`} id={goal.id}>
       <span className="dot">{done && <Icon name="check" size={12} />}</span>
       <div>
-        <div className="line">
-          <h3>{goal.goal}</h3>
-          <span>
-            {goal.skill}, {goal.hours} h
-          </span>
-        </div>
+        <h3>{goal.goal}</h3>
         {done ? (
           <p>
             {goal.done_by === "push" ? "Done. Your push proved it." : "Done. You got every quiz answer right."}
@@ -130,18 +148,24 @@ function Goal({ goal }: { goal: Objective }) {
                 ))}
               </ul>
             )}
-            <div className="finish">
-              <p>
+            <p className="finish">
+              <Icon name={goal.done_by === "push" ? "push" : "pen"} size={15} />
+              <span>
                 {goal.status === "in_progress" && "Started. "}
                 <How goal={goal} />
-              </p>
-              {(!session.isExample() || hasQuiz(goal.skill_id)) && (
-                <Link className="button ghost" href={`/quiz?goal=${encodeURIComponent(goal.id)}`}>
-                  Take the quiz
-                </Link>
-              )}
-            </div>
+              </span>
+            </p>
           </>
+        )}
+      </div>
+      <div className="meta">
+        <span>
+          {goal.skill}, {goal.hours} h
+        </span>
+        {!done && (!session.isExample() || hasQuiz(goal.skill_id)) && (
+          <Link className="button ghost small" href={`/quiz?goal=${encodeURIComponent(goal.id)}`}>
+            Take the quiz
+          </Link>
         )}
       </div>
     </article>

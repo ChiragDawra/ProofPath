@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import { ScoreBar } from "@/components/score";
+import { Key, ScoreBar } from "@/components/score";
 import { Chip, FileLink, Problem, Working } from "@/components/ui";
 import { api, toApiError, type ApiError } from "@/lib/api";
 import { plural, proofs } from "@/lib/format";
@@ -50,6 +50,7 @@ export default function ReportPage() {
       </div>
       <section className="stack tight">
         <ScoreBar gaps={journey.gaps} />
+        <Key gaps={journey.gaps} />
         <p>
           {change > 0 && `Up from ${first}% at the first check.`}
           {change < 0 && `Down from ${first}% at the first check.`}
@@ -86,7 +87,7 @@ export default function ReportPage() {
             <h2>Do next</h2>
             <ol className="next">
               {report.next_steps.map((step) => (
-                <li key={step}>{step}</li>
+                <li key={step}>{step.replace(" h)", "\u00a0h)")}</li>
               ))}
             </ol>
           </section>

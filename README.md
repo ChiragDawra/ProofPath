@@ -10,8 +10,8 @@ and the skill turns **Proven**.
 
 ![Skill map: 59% ready, with each proven skill linked to the line of code behind it](docs/media/skill-map.png)
 
-[Watch the demo](docs/media/demo.mp4) (silent, with captions). It uses the built-in example profile, an invented
-developer, so no real person's data is shown.
+[Watch the demo](docs/media/demo.mp4) (25 seconds, with music). It uses the built-in example profile, an invented
+developer, so no real person's data is shown. Music: Sascha Ende, [ende.app](https://ende.app) (CC BY 4.0).
 
 ## How it works
 

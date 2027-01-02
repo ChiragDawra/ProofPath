@@ -11,6 +11,8 @@ const PATHS = {
   arrow: "M3 8h10M9 4l4 4-4 4",
   out: "M6 3H3v10h10v-3M9 3h4v4M13 3 7.5 8.5",
   again: "M13.5 8a5.5 5.5 0 1 1-1.6-3.9M13.5 2v3h-3",
+  push: "M8 13V3.5M4 7l4-4 4 4",
+  pen: "M3 13l.6-2.8L10.8 3 13 5.2 5.8 12.4z",
   close: "M3.5 3.5l9 9M12.5 3.5l-9 9",
 };
 
@@ -23,7 +25,7 @@ export function Icon({ name, size = 16 }: { name: keyof typeof PATHS; size?: num
       viewBox="0 0 16 16"
       fill="none"
       stroke="currentColor"
-      strokeWidth={name === "check" ? 2.4 : 2}
+      strokeWidth={name === "check" ? 2.3 : 1.8}
       strokeLinecap="round"
       strokeLinejoin="round"
     >
@@ -35,12 +37,11 @@ export function Icon({ name, size = 16 }: { name: keyof typeof PATHS; size?: num
 export function Logo() {
   return (
     <span className="logo">
-      <svg aria-hidden="true" width="28" height="28" viewBox="0 0 28 28">
-        <rect width="28" height="28" rx="7" fill="var(--blue)" />
+      <svg aria-hidden="true" width="26" height="26" viewBox="0 0 28 28">
+        <rect width="28" height="28" rx="5" />
         <path
           d="M6 19.5h5l3-5 2.5 3L22 8.5"
           fill="none"
-          stroke="#fff"
           strokeWidth="2.6"
           strokeLinecap="round"
           strokeLinejoin="round"
@@ -73,6 +74,20 @@ export function CodeLine({ number, text, dark }: { number: string; text: string;
       {number && <span className="n">{number}</span>}
       <span className="text">{text}</span>
     </div>
+  );
+}
+
+/** The deep colour field on the left of the start and progress pages. */
+export function Field({ title, lead, children }: { title: string; lead: string; children?: React.ReactNode }) {
+  return (
+    <section className="field">
+      <Logo />
+      <div>
+        <h1 className="huge">{title}</h1>
+        <p className="lead">{lead}</p>
+      </div>
+      {children}
+    </section>
   );
 }
 

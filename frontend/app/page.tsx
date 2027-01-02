@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState, useSyncExternalStore, type FormEvent } from "react";
-import { Chip, CodeLine, Logo, Problem } from "@/components/ui";
+import { Chip, CodeLine, Field, Problem } from "@/components/ui";
 import { api, EXAMPLE, toApiError, type ApiError } from "@/lib/api";
 import { useJourney } from "@/lib/journey";
 
@@ -59,45 +59,40 @@ export default function Start() {
   }
 
   return (
-    <div className="page start">
-      <header className="start-top">
-        <Logo />
+    <main className="split">
+      <Field
+        title="Your resume says Kubernetes. Does your code?"
+        lead="ProofPath reads your public GitHub, finds the skills your code can prove, and plans only what is missing for the job you want."
+      >
+        <ul className="sample" aria-label="Example result">
+          <li>
+            <h2>Docker</h2>
+            <div>
+              <CodeLine number="1" text="FROM python:3.13-slim" />
+              <span className="file">shop-api/Dockerfile</span>
+            </div>
+            <Chip status="proven" />
+          </li>
+          <li>
+            <h2>Kubernetes</h2>
+            <p>On the resume. No public file shows it yet.</p>
+            <Chip status="claimed" />
+          </li>
+          <li>
+            <h2>Helm</h2>
+            <p>In the job post. Not on the resume, not in code.</p>
+            <Chip status="missing" />
+          </li>
+        </ul>
+      </Field>
+
+      <section className="aside">
         {state === "ready" && journey && (
           <Link className="button ghost" href={journey.stage === "planned" ? "/map" : "/building"}>
             Continue as {journey.github_username}
           </Link>
         )}
-      </header>
-      <main className="split">
-        <section className="pitch">
-          <h1 className="huge">Your resume says Kubernetes. Does your code?</h1>
-          <p className="lead">
-            ProofPath reads your public GitHub, finds the skills your code can prove, and plans only
-            what is missing for the job you want.
-          </p>
-          <ul className="three">
-            <li>
-              <h2>Docker</h2>
-              <Chip status="proven" />
-              <div className="wide">
-                <CodeLine number="1" text="FROM python:3.13-slim" dark />
-                <span className="file">shop-api/Dockerfile</span>
-              </div>
-            </li>
-            <li>
-              <h2>Kubernetes</h2>
-              <Chip status="claimed" />
-              <p className="wide">On the resume. No file in any public repo shows it yet.</p>
-            </li>
-            <li>
-              <h2>Helm</h2>
-              <Chip status="missing" />
-              <p className="wide">The job asks for it. Not on the resume, not in code.</p>
-            </li>
-          </ul>
-        </section>
-
-        <form className="card form" onSubmit={submit}>
+        <form className="form" onSubmit={submit}>
           <h2>Check my skills</h2>
 
           <div>
@@ -153,7 +148,7 @@ export default function Start() {
               <textarea
                 name="job_description"
                 aria-label="Job post"
-                rows={5}
+                rows={4}
                 required
                 maxLength={20_000}
                 placeholder="Paste the whole post, including the requirements"
@@ -196,12 +191,6 @@ export default function Start() {
             </div>
           </div>
 
-          <p className="hint">
-            Our own code reads your resume, and it is never sent to an AI model. The job post, your
-            public code, quiz answers and questions go to Google Gemini or Groq. Everything is
-            deleted after 30 days, or when you press delete.
-          </p>
-
           {typeof problem === "string" ? (
             <p className="problem" role="alert">
               {problem}
@@ -217,8 +206,13 @@ export default function Start() {
               Look around with an example profile
             </button>
           </p>
+          <p className="hint terms">
+            Our own code reads your resume, and it is never sent to an AI model. The job post, your
+            public code, quiz answers and questions go to Google Gemini or Groq. Everything is
+            deleted after 30 days, or when you press delete.
+          </p>
         </form>
-      </main>
-    </div>
+      </section>
+    </main>
   );
 }

@@ -1,10 +1,10 @@
 import type { Metadata, Viewport } from "next";
-import { Hanken_Grotesk, JetBrains_Mono } from "next/font/google";
+import { IBM_Plex_Mono, IBM_Plex_Sans } from "next/font/google";
 import { JourneyProvider } from "@/lib/journey";
 import "./globals.css";
 
-const sans = Hanken_Grotesk({ variable: "--sans", subsets: ["latin"] });
-const mono = JetBrains_Mono({ variable: "--mono", subsets: ["latin"] });
+const sans = IBM_Plex_Sans({ variable: "--sans", subsets: ["latin"] });
+const mono = IBM_Plex_Mono({ variable: "--mono", subsets: ["latin"], weight: ["400", "500"] });
 
 export const metadata: Metadata = {
   title: { default: "ProofPath", template: "%s | ProofPath" },
@@ -12,7 +12,7 @@ export const metadata: Metadata = {
     "Checks which skills your public GitHub code can prove, and plans only what is missing for the job you want.",
 };
 
-export const viewport: Viewport = { themeColor: "#F4F6F9" };
+export const viewport: Viewport = { themeColor: "#FFFFFF" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

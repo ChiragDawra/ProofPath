@@ -2,7 +2,7 @@
 
 import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useCallback, useEffect, useRef, useState } from "react";
-import { Icon, Logo, Problem } from "@/components/ui";
+import { Field, Icon, Problem } from "@/components/ui";
 import { api, toApiError, type ApiError } from "@/lib/api";
 import { plural } from "@/lib/format";
 import { useJourney } from "@/lib/journey";
@@ -59,9 +59,10 @@ function Building() {
         failures = 0;
       } catch (e) {
         const problem = toApiError(e);
-        // This means the step is still running on the server, for example after a lost connection.
-        if (problem.code === "already_running" && failures++ < 12) {
-          await wait(5000);
+        // The step may still be running on the server, for example after a lost connection.
+        const tries = { already_running: 12, network: 3 }[problem.code] ?? 0;
+        if (failures++ < tries) {
+          await wait(problem.code === "network" ? 2000 : 5000);
           continue;
         }
         setError(problem);
@@ -81,33 +82,33 @@ function Building() {
 
   const problem = error ?? loadError;
   return (
-    <main className="page narrow building">
-      <Logo />
-      <h1>Checking what {journey?.github_username ?? "your account"} can prove</h1>
-      <ol className="steps">
-        {STEPS.map(({ name, note }, i) => {
-          const look = i < step ? "done" : i === step && !problem ? "now" : "next";
-          const found = i === 1 && repos !== null ? `${plural(repos, "public repo")} checked` : "";
-          return (
-            <li key={name} className={look} aria-current={look === "now" ? "step" : undefined}>
-              <span className="dot">{look === "done" && <Icon name="check" />}</span>
-              <div>
-                <strong>{name}</strong>
-                {look === "now" && note && <p>{note}</p>}
-                {look === "done" && found && <p>{found}</p>}
-              </div>
-            </li>
-          );
-        })}
-      </ol>
-      <p className="hidden" role="status">
-        {STEPS[Math.min(step, 3)].name}
-      </p>
-      {problem ? (
-        <Problem error={problem} retry={run} />
-      ) : (
-        <p className="hint">Everything found so far is saved, even if you close this page.</p>
-      )}
+    <main className="split">
+      <Field
+        title={`Checking what ${journey?.github_username ?? "your account"} can prove`}
+        lead="Everything found so far is saved, even if you close this page."
+      />
+      <section className="aside">
+        <ol className="steps">
+          {STEPS.map(({ name, note }, i) => {
+            const look = i < step ? "done" : i === step && !problem ? "now" : "next";
+            const found = i === 1 && repos !== null ? `${plural(repos, "public repo")} checked` : "";
+            return (
+              <li key={name} className={look} aria-current={look === "now" ? "step" : undefined}>
+                <span className="dot">{look === "done" && <Icon name="check" />}</span>
+                <div>
+                  <strong>{name}</strong>
+                  {look === "now" && note && <p>{note}</p>}
+                  {look === "done" && found && <p>{found}</p>}
+                </div>
+              </li>
+            );
+          })}
+        </ol>
+        <p className="hidden" role="status">
+          {STEPS[Math.min(step, 3)].name}
+        </p>
+        {problem && <Problem error={problem} retry={run} />}
+      </section>
     </main>
   );
 }
