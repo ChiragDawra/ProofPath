@@ -82,7 +82,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
           <span className="who">
             {journey.github_username}, aiming for {journey.role_title}
           </span>
-          <button type="button" className="button ghost" onClick={() => setAsking(true)}>
+          <button type="button" className="button ghost small" onClick={() => setAsking(true)}>
             Ask ProofPath
           </button>
         </div>

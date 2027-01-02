@@ -1,12 +1,9 @@
 import type { Evidence, Objective, Plan, Skill } from "./types";
 
 /** "2027-03-15" as "15 March". Plain dates have no time zone, so read them as UTC. */
-export const day = (date: string) =>
-  new Date(`${date}T00:00:00Z`).toLocaleDateString("en-GB", {
-    day: "numeric",
-    month: "long",
-    timeZone: "UTC",
-  });
+export const day = (date: string, month: "long" | "short" = "long") =>
+  new Date(`${date}T00:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month, timeZone: "UTC" });
+export const shortDay = (date: string) => day(date, "short");
 
 export const moment = (time: string) =>
   new Date(time).toLocaleString("en-GB", {

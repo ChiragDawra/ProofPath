@@ -3,9 +3,9 @@
 import Link from "next/link";
 import { Rescan } from "@/components/news";
 import { Score } from "@/components/score";
-import { Chip, Proof } from "@/components/ui";
+import { Chip, CodeLine, FileLink, Proof } from "@/components/ui";
 import { session } from "@/lib/api";
-import { moment, proofs, refused } from "@/lib/format";
+import { lineNumber, moment, proofs, refused } from "@/lib/format";
 import { useJourney } from "@/lib/journey";
 import type { Skill } from "@/lib/types";
 
@@ -33,73 +33,72 @@ export default function SkillMap() {
         <Score gaps={gaps} />
       </section>
 
-      <div className="columns">
-        <section className="stack">
-          <h2>Proven by your code</h2>
-          {proven.length ? (
-            <div className="grid">
-              {proven.map((s) => (
-                <ProvenSkill key={s.id} skill={s} />
-              ))}
-            </div>
-          ) : (
-            <p className="empty">
-              Nothing this job asks for is proven yet. <Link href="/plan">Your plan</Link> starts
-              with what to build first.
-            </p>
-          )}
-        </section>
+      <section className="stack">
+        <h2>Proven by your code</h2>
+        {proven.length ? (
+          <ul className="ledger">
+            {proven.map((s) => (
+              <ProvenSkill key={s.id} skill={s} />
+            ))}
+          </ul>
+        ) : (
+          <p className="empty">
+            Nothing this job asks for is proven yet. <Link href="/plan">Your plan</Link> starts with
+            what to build first.
+          </p>
+        )}
+      </section>
 
-        <section className="stack side">
-          <h2>Still to prove</h2>
-          {gaps.gaps.length ? (
-            <ul className="list">
-              {gaps.gaps.map((g) => {
-                const skill = skills.find((s) => s.id === g.skill_id);
-                return (
-                  <li key={g.skill_id} id={`skill-${g.skill_id}`}>
-                    <div className="line">
-                      <h3>{g.skill}</h3>
-                      <span>+{g.points_available} points</span>
-                      {skill && <Chip status={skill.status} />}
-                    </div>
+      <section className="stack">
+        <h2>Still to prove</h2>
+        {gaps.gaps.length ? (
+          <ul className="ledger">
+            {gaps.gaps.map((g) => {
+              const skill = skills.find((s) => s.id === g.skill_id);
+              return (
+                <li key={g.skill_id} id={`skill-${g.skill_id}`}>
+                  <h3>{g.skill}</h3>
+                  <div>
                     <p>{g.reason}</p>
                     {skill && <Struggles skill={skill} />}
                     {skill && <Refused skill={skill} />}
-                  </li>
-                );
-              })}
-            </ul>
-          ) : (
-            <p className="empty">Your code proves every skill this job asks for.</p>
-          )}
-          <p className="hint">
-            Work in private or employer repos is invisible to us, so those skills stay Claimed.
-          </p>
-        </section>
-      </div>
+                  </div>
+                  <div className="worth">
+                    <span>+{g.points_available} points</span>
+                    {skill && <Chip status={skill.status} />}
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+        ) : (
+          <p className="empty">Your code proves every skill this job asks for.</p>
+        )}
+        <p className="hint">
+          Work in private or employer repos is invisible to us, so those skills stay Claimed.
+        </p>
+      </section>
 
       {(extra.length > 0 || claimed.length > 0) && (
         <details className="more">
           <summary>Skills this job does not ask for ({extra.length + claimed.length})</summary>
-          <div className="grid">
+          <ul className="ledger">
             {extra.map((s) => (
               <ProvenSkill key={s.id} skill={s} />
             ))}
-          </div>
-          {claimed.length > 0 && (
-            <ul className="list">
-              {claimed.map((s) => (
-                <li key={s.id}>
-                  <div className="line">
-                    <h3>{s.name}</h3>
-                    <Chip status={s.status} />
-                  </div>
+            {claimed.map((s) => (
+              <li key={s.id} id={`skill-${s.id}`}>
+                <h3>{s.name}</h3>
+                <div>
+                  <p>On your resume.</p>
                   <Refused skill={s} />
-                </li>
-              ))}
-            </ul>
-          )}
+                </div>
+                <div className="worth">
+                  <Chip status={s.status} />
+                </div>
+              </li>
+            ))}
+          </ul>
         </details>
       )}
 
@@ -117,22 +116,22 @@ function ProvenSkill({ skill }: { skill: Skill }) {
   const [first, ...rest] = proofs(skill);
   if (!first) return null; // never show Proven without its proof
   return (
-    <article className="card skill" id={`skill-${skill.id}`}>
-      <div className="line">
-        <h3>{skill.name}</h3>
-        <Chip status="proven" />
+    <li className="skill" id={`skill-${skill.id}`}>
+      <h3>{skill.name}</h3>
+      <div>
+        <CodeLine number={lineNumber(first)} text={first.quote} />
+        <Struggles skill={skill} />
+        {rest.length > 0 && (
+          <details>
+            <summary>{rest.length} more</summary>
+            {rest.map((e) => (
+              <Proof key={e.id} evidence={e} />
+            ))}
+          </details>
+        )}
       </div>
-      <Proof evidence={first} />
-      <Struggles skill={skill} />
-      {rest.length > 0 && (
-        <details>
-          <summary>{rest.length} more</summary>
-          {rest.map((e) => (
-            <Proof key={e.id} evidence={e} />
-          ))}
-        </details>
-      )}
-    </article>
+      <FileLink evidence={first} />
+    </li>
   );
 }
 

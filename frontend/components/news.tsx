@@ -67,12 +67,14 @@ function Proven({ news }: { news: RescanResult }) {
   return (
     <div className="proven-news">
       <div>
-        <h2>
-          {title} {names.length === 1 ? "is" : "are"} now proven
-        </h2>
-        <div className="flip">
-          <Chip status={first.from} />
-          <Chip status="proven" />
+        <div className="headline">
+          <h2>
+            {title} {names.length === 1 ? "is" : "are"} now proven
+          </h2>
+          <div className="flip">
+            <Chip status={first.from} />
+            <Chip status="proven" />
+          </div>
         </div>
         {proof && <Proof evidence={proof} dark />}
       </div>

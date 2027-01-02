@@ -227,7 +227,7 @@ function Result({
           ? `${new Intl.ListFormat("en-GB").format(topics)} ${topics.length === 1 ? "needs" : "need"} another look.`
           : "No mistakes."}
       </h1>
-      <section className="card stack tight">
+      <section className="change stack tight">
         <h2>{plan_changes.length ? "Your plan changed" : "Your plan stays the same"}</h2>
         {plan_changes.map((change) => (
           <p key={change}>{change}</p>
