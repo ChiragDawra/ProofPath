@@ -68,7 +68,7 @@
           ],
           "build_task": {
             "repo": "shop-api",
-            "task": "Add a Deployment and a Service for the API server",
+            "task": "Put an Ingress in front of the API server",
             "proves_when": "A YAML file with apiVersion and a kind such as Deployment is on the default branch"
           }
         },
@@ -96,7 +96,7 @@
           ],
           "build_task": {
             "repo": "shop-api",
-            "task": "Add a Deployment and a Service for the API server",
+            "task": "Change the image tag, roll it out, then undo the rollout",
             "proves_when": "A YAML file with apiVersion and a kind such as Deployment is on the default branch"
           }
         }
@@ -160,7 +160,7 @@
           ],
           "build_task": {
             "repo": "home-server",
-            "task": "Add a systemd unit that restarts the backup job when it fails",
+            "task": "Move the dashboard into its own systemd service that restarts itself",
             "proves_when": "A systemd unit, or a shell script that manages a Linux system, is on the default branch"
           }
         }

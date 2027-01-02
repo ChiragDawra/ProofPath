@@ -1,6 +1,6 @@
 {
   "result": {
-    "quiz_id": "qz_69a6d26f1213db9a",
+    "quiz_id": "qz_fd97406e41729d8c",
     "score": 3,
     "total": 5,
     "answers": [
@@ -10,7 +10,7 @@
         "correct": false,
         "correct_option": 1,
         "explanation": "A Service has a stable address and sends traffic to whichever Pods match its selector.",
-        "evidence_id": "ev_a8989843e367"
+        "evidence_id": "ev_adbc30e6ef0b"
       },
       {
         "question_id": "q2",
@@ -18,15 +18,15 @@
         "correct": false,
         "correct_option": 3,
         "explanation": "No endpoints means no ready Pod matches the selector. Labels are the usual cause.",
-        "evidence_id": "ev_2e43d6e89aeb"
+        "evidence_id": "ev_7bcc4a8647fd"
       },
       {
         "question_id": "q3",
         "concept": "Deployments",
         "correct": true,
-        "correct_option": 1,
+        "correct_option": 2,
         "explanation": "A rolling update waits for new Pods to be ready, so old Pods stay. Going back still needs 'kubectl rollout undo'.",
-        "evidence_id": "ev_b72b796adbf7"
+        "evidence_id": "ev_cf7b119c0830"
       },
       {
         "question_id": "q4",
@@ -34,7 +34,7 @@
         "correct": true,
         "correct_option": 0,
         "explanation": "Containers in a Pod share a network and a life cycle, and always scale together.",
-        "evidence_id": "ev_6853456773d6"
+        "evidence_id": "ev_8ab24ea3edb7"
       },
       {
         "question_id": "q5",
@@ -42,7 +42,7 @@
         "correct": true,
         "correct_option": null,
         "explanation": "The path, type, name and port are right.",
-        "evidence_id": "ev_24c2adf17781"
+        "evidence_id": "ev_cf55317dafb7"
       }
     ],
     "struggling_added": [
@@ -141,7 +141,7 @@
             ],
             "build_task": {
               "repo": "shop-api",
-              "task": "Add a Deployment and a Service for the API server",
+              "task": "Put an Ingress in front of the API server",
               "proves_when": "A YAML file with apiVersion and a kind such as Deployment is on the default branch"
             }
           },
@@ -169,7 +169,7 @@
             ],
             "build_task": {
               "repo": "shop-api",
-              "task": "Add a Deployment and a Service for the API server",
+              "task": "Change the image tag, roll it out, then undo the rollout",
               "proves_when": "A YAML file with apiVersion and a kind such as Deployment is on the default branch"
             }
           }
@@ -233,7 +233,7 @@
             ],
             "build_task": {
               "repo": "home-server",
-              "task": "Add a systemd unit that restarts the backup job when it fails",
+              "task": "Move the dashboard into its own systemd service that restarts itself",
               "proves_when": "A systemd unit, or a shell script that manages a Linux system, is on the default branch"
             }
           }
