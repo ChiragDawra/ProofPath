@@ -1,0 +1,1076 @@
+{
+  "github_username": "octo-dev",
+  "role": "cloud_devops",
+  "role_title": "Cloud/DevOps Engineer",
+  "hours_per_week": 10,
+  "deadline": "2027-03-15",
+  "stage": "planned",
+  "created_at": "2027-01-02T00:10:43.940693+05:30",
+  "last_scanned_at": "2027-01-02T00:10:44.002379+05:30",
+  "skills": [
+    {
+      "id": "aws",
+      "name": "AWS",
+      "status": "proven",
+      "confidence": 0.7,
+      "in_target_role": true,
+      "struggling_concepts": [],
+      "evidence": [
+        {
+          "id": "ev_d4d0297b48b5",
+          "kind": "repo_file",
+          "label": "shop-api: infra/main.tf",
+          "url": "https://github.com/octo-dev/shop-api/blob/4f8b58b9db5569f988e6096fa06491aa06f8841c/infra/main.tf#L1",
+          "quote": "resource \"aws_s3_bucket\" \"files\" {",
+          "accepted": true,
+          "rejected_reason": null
+        },
+        {
+          "id": "ev_65ac77612c12",
+          "kind": "resume_line",
+          "label": "Resume",
+          "url": null,
+          "quote": "Skills: Docker, Kubernetes, Terraform, AWS, Python",
+          "accepted": true,
+          "rejected_reason": null
+        },
+        {
+          "id": "ev_7ffd17530b26",
+          "kind": "jd_line",
+          "label": "Job description",
+          "url": null,
+          "quote": "- Hands-on experience with AWS",
+          "accepted": true,
+          "rejected_reason": null
+        }
+      ]
+    },
+    {
+      "id": "ci-cd",
+      "name": "CI/CD",
+      "status": "proven",
+      "confidence": 0.8,
+      "in_target_role": true,
+      "struggling_concepts": [],
+      "evidence": [
+        {
+          "id": "ev_d1e187291f80",
+          "kind": "repo_file",
+          "label": "shop-api: .github/workflows/ci.yml",
+          "url": "https://github.com/octo-dev/shop-api/blob/4f8b58b9db5569f988e6096fa06491aa06f8841c/.github/workflows/ci.yml#L3",
+          "quote": "jobs:",
+          "accepted": true,
+          "rejected_reason": null
+        },
+        {
+          "id": "ev_142b71bc9b84",
+          "kind": "jd_line",
+          "label": "Job description",
+          "url": null,
+          "quote": "- Build CI/CD pipelines, for example with GitHub Actions",
+          "accepted": true,
+          "rejected_reason": null
+        }
+      ]
+    },
+    {
+      "id": "docker",
+      "name": "Docker",
+      "status": "proven",
+      "confidence": 0.8,
+      "in_target_role": true,
+      "struggling_concepts": [],
+      "evidence": [
+        {
+          "id": "ev_c5f2963133f3",
+          "kind": "repo_file",
+          "label": "home-server: Dockerfile",
+          "url": "https://github.com/octo-dev/home-server/blob/a0883d484b6e4f439b0fef3d13900e5aec6baeb7/Dockerfile#L1",
+          "quote": "FROM alpine:3.21",
+          "accepted": true,
+          "rejected_reason": null
+        },
+        {
+          "id": "ev_976cf3adbeeb",
+          "kind": "repo_file",
+          "label": "shop-api: Dockerfile",
+          "url": "https://github.com/octo-dev/shop-api/blob/4f8b58b9db5569f988e6096fa06491aa06f8841c/Dockerfile#L1",
+          "quote": "FROM python:3.13-slim",
+          "accepted": true,
+          "rejected_reason": null
+        },
+        {
+          "id": "ev_ae81ba5b4351",
+          "kind": "resume_line",
+          "label": "Resume",
+          "url": null,
+          "quote": "Skills: Docker, Kubernetes, Terraform, AWS, Python",
+          "accepted": true,
+          "rejected_reason": null
+        },
+        {
+          "id": "ev_b5c065bcae01",
+          "kind": "jd_line",
+          "label": "Job description",
+          "url": null,
+          "quote": "- Build and run containers with Docker in production",
+          "accepted": true,
+          "rejected_reason": null
+        }
+      ]
+    },
+    {
+      "id": "github-actions",
+      "name": "GitHub Actions",
+      "status": "proven",
+      "confidence": 0.8,
+      "in_target_role": true,
+      "struggling_concepts": [],
+      "evidence": [
+        {
+          "id": "ev_7f2b727600c9",
+          "kind": "repo_file",
+          "label": "shop-api: .github/workflows/ci.yml",
+          "url": "https://github.com/octo-dev/shop-api/blob/4f8b58b9db5569f988e6096fa06491aa06f8841c/.github/workflows/ci.yml#L3",
+          "quote": "jobs:",
+          "accepted": true,
+          "rejected_reason": null
+        },
+        {
+          "id": "ev_73fd453f6d55",
+          "kind": "jd_line",
+          "label": "Job description",
+          "url": null,
+          "quote": "- Build CI/CD pipelines, for example with GitHub Actions",
+          "accepted": true,
+          "rejected_reason": null
+        }
+      ]
+    },
+    {
+      "id": "kubernetes",
+      "name": "Kubernetes",
+      "status": "proven",
+      "confidence": 0.7,
+      "in_target_role": true,
+      "struggling_concepts": [
+        "Services"
+      ],
+      "evidence": [
+        {
+          "id": "ev_59d59545dff9",
+          "kind": "repo_file",
+          "label": "shop-api: k8s/deployment.yaml",
+          "url": "https://github.com/octo-dev/shop-api/blob/4f8b58b9db5569f988e6096fa06491aa06f8841c/k8s/deployment.yaml#L2",
+          "quote": "kind: Deployment",
+          "accepted": true,
+          "rejected_reason": null
+        },
+        {
+          "id": "ev_1a8869ef53bf",
+          "kind": "resume_line",
+          "label": "Resume",
+          "url": null,
+          "quote": "Skills: Docker, Kubernetes, Terraform, AWS, Python",
+          "accepted": true,
+          "rejected_reason": null
+        },
+        {
+          "id": "ev_8f385cafa937",
+          "kind": "jd_line",
+          "label": "Job description",
+          "url": null,
+          "quote": "- Deploy and operate services on Kubernetes",
+          "accepted": true,
+          "rejected_reason": null
+        },
+        {
+          "id": "ev_cf7b119c0830",
+          "kind": "quiz_answer",
+          "label": "Quiz: Deployments",
+          "url": null,
+          "quote": "A new version crashes on start. What does a Deployment do by default?",
+          "accepted": true,
+          "rejected_reason": null
+        },
+        {
+          "id": "ev_cf55317dafb7",
+          "kind": "quiz_answer",
+          "label": "Quiz: Ingress",
+          "url": null,
+          "quote": "Complete the rule so that requests to shop.example.com/api reach the Service shop-api on port 80.",
+          "accepted": true,
+          "rejected_reason": null
+        },
+        {
+          "id": "ev_8ab24ea3edb7",
+          "kind": "quiz_answer",
+          "label": "Quiz: Pods",
+          "url": null,
+          "quote": "When does it make sense to put two containers in the same Pod?",
+          "accepted": true,
+          "rejected_reason": null
+        },
+        {
+          "id": "ev_7bcc4a8647fd",
+          "kind": "quiz_answer",
+          "label": "Quiz: Services",
+          "url": null,
+          "quote": "A Service exists but requests to it time out, and it has no endpoints. What do you check first?",
+          "accepted": false,
+          "rejected_reason": "Answered incorrectly."
+        },
+        {
+          "id": "ev_adbc30e6ef0b",
+          "kind": "quiz_answer",
+          "label": "Quiz: Services",
+          "url": null,
+          "quote": "Pods in a Deployment are replaced during a rollout, so their IPs change. How should another app in the cluster reach them?",
+          "accepted": false,
+          "rejected_reason": "Answered incorrectly."
+        }
+      ]
+    },
+    {
+      "id": "python",
+      "name": "Python",
+      "status": "proven",
+      "confidence": 0.7,
+      "in_target_role": true,
+      "struggling_concepts": [],
+      "evidence": [
+        {
+          "id": "ev_5c7c1702c856",
+          "kind": "repo_file",
+          "label": "shop-api: src/storage.py",
+          "url": "https://github.com/octo-dev/shop-api/blob/4f8b58b9db5569f988e6096fa06491aa06f8841c/src/storage.py#L4",
+          "quote": "def upload(path: str) -> None:",
+          "accepted": true,
+          "rejected_reason": null
+        },
+        {
+          "id": "ev_2ab6459d8f59",
+          "kind": "resume_line",
+          "label": "Resume",
+          "url": null,
+          "quote": "Skills: Docker, Kubernetes, Terraform, AWS, Python",
+          "accepted": true,
+          "rejected_reason": null
+        },
+        {
+          "id": "ev_c845097a4358",
+          "kind": "jd_line",
+          "label": "Job description",
+          "url": null,
+          "quote": "- Script automation in Python",
+          "accepted": true,
+          "rejected_reason": null
+        }
+      ]
+    },
+    {
+      "id": "bash",
+      "name": "Shell scripting",
+      "status": "proven",
+      "confidence": 0.7,
+      "in_target_role": true,
+      "struggling_concepts": [],
+      "evidence": [
+        {
+          "id": "ev_d53996e79e6d",
+          "kind": "repo_file",
+          "label": "home-server: backup.sh",
+          "url": "https://github.com/octo-dev/home-server/blob/a0883d484b6e4f439b0fef3d13900e5aec6baeb7/backup.sh#L1",
+          "quote": "#!/usr/bin/env bash",
+          "accepted": true,
+          "rejected_reason": null
+        },
+        {
+          "id": "ev_7b4c67fe3104",
+          "kind": "jd_line",
+          "label": "Job description",
+          "url": null,
+          "quote": "- Comfortable with Linux and shell scripting",
+          "accepted": true,
+          "rejected_reason": null
+        }
+      ]
+    },
+    {
+      "id": "terraform",
+      "name": "Terraform",
+      "status": "proven",
+      "confidence": 0.7,
+      "in_target_role": true,
+      "struggling_concepts": [],
+      "evidence": [
+        {
+          "id": "ev_2a95680cf36c",
+          "kind": "repo_file",
+          "label": "shop-api: infra/main.tf",
+          "url": "https://github.com/octo-dev/shop-api/blob/4f8b58b9db5569f988e6096fa06491aa06f8841c/infra/main.tf#L1",
+          "quote": "resource \"aws_s3_bucket\" \"files\" {",
+          "accepted": true,
+          "rejected_reason": null
+        },
+        {
+          "id": "ev_593949c9770e",
+          "kind": "resume_line",
+          "label": "Resume",
+          "url": null,
+          "quote": "Skills: Docker, Kubernetes, Terraform, AWS, Python",
+          "accepted": true,
+          "rejected_reason": null
+        },
+        {
+          "id": "ev_c40f7c7a44c1",
+          "kind": "jd_line",
+          "label": "Job description",
+          "url": null,
+          "quote": "- Manage infrastructure as code with Terraform",
+          "accepted": true,
+          "rejected_reason": null
+        }
+      ]
+    },
+    {
+      "id": "nginx",
+      "name": "Nginx",
+      "status": "claimed",
+      "confidence": 0.0,
+      "in_target_role": true,
+      "struggling_concepts": [],
+      "evidence": [
+        {
+          "id": "ev_7cc044ef8848",
+          "kind": "repo_file",
+          "label": "team-project: deploy/nginx.conf",
+          "url": "https://github.com/octo-dev/team-project/blob/948916850475830f6eac86dfdd5cce707c8ffaac/deploy/nginx.conf#L1",
+          "quote": "server {",
+          "accepted": false,
+          "rejected_reason": "No commit to this file is linked to the GitHub account octo-dev."
+        },
+        {
+          "id": "ev_037b6b4187ce",
+          "kind": "resume_line",
+          "label": "Resume",
+          "url": null,
+          "quote": "Set up Nginx for a team project",
+          "accepted": true,
+          "rejected_reason": null
+        },
+        {
+          "id": "ev_eaba698af22d",
+          "kind": "jd_line",
+          "label": "Job description",
+          "url": null,
+          "quote": "- Nginx",
+          "accepted": true,
+          "rejected_reason": null
+        }
+      ]
+    },
+    {
+      "id": "ansible",
+      "name": "Ansible",
+      "status": "missing",
+      "confidence": 0.0,
+      "in_target_role": true,
+      "struggling_concepts": [],
+      "evidence": [
+        {
+          "id": "ev_cee8c9b36d43",
+          "kind": "jd_line",
+          "label": "Job description",
+          "url": null,
+          "quote": "- Ansible",
+          "accepted": true,
+          "rejected_reason": null
+        }
+      ]
+    },
+    {
+      "id": "grafana",
+      "name": "Grafana",
+      "status": "missing",
+      "confidence": 0.0,
+      "in_target_role": true,
+      "struggling_concepts": [],
+      "evidence": [
+        {
+          "id": "ev_1d474f5b7767",
+          "kind": "jd_line",
+          "label": "Job description",
+          "url": null,
+          "quote": "- Monitoring with Prometheus and Grafana",
+          "accepted": true,
+          "rejected_reason": null
+        }
+      ]
+    },
+    {
+      "id": "helm",
+      "name": "Helm",
+      "status": "missing",
+      "confidence": 0.0,
+      "in_target_role": true,
+      "struggling_concepts": [],
+      "evidence": [
+        {
+          "id": "ev_4163684d051a",
+          "kind": "jd_line",
+          "label": "Job description",
+          "url": null,
+          "quote": "- Helm charts",
+          "accepted": true,
+          "rejected_reason": null
+        }
+      ]
+    },
+    {
+      "id": "linux",
+      "name": "Linux",
+      "status": "missing",
+      "confidence": 0.0,
+      "in_target_role": true,
+      "struggling_concepts": [],
+      "evidence": [
+        {
+          "id": "ev_5663135b0b28",
+          "kind": "jd_line",
+          "label": "Job description",
+          "url": null,
+          "quote": "- Comfortable with Linux and shell scripting",
+          "accepted": true,
+          "rejected_reason": null
+        }
+      ]
+    },
+    {
+      "id": "prometheus",
+      "name": "Prometheus",
+      "status": "missing",
+      "confidence": 0.0,
+      "in_target_role": true,
+      "struggling_concepts": [],
+      "evidence": [
+        {
+          "id": "ev_b513ddbf0489",
+          "kind": "jd_line",
+          "label": "Job description",
+          "url": null,
+          "quote": "- Monitoring with Prometheus and Grafana",
+          "accepted": true,
+          "rejected_reason": null
+        }
+      ]
+    }
+  ],
+  "gaps": {
+    "readiness": 65,
+    "gaps": [
+      {
+        "skill_id": "linux",
+        "skill": "Linux",
+        "weight": 3.0,
+        "points_available": 8,
+        "reason": "Required, mentioned once. It is not on your resume, and we found no evidence in your public code.",
+        "evidence_ids": [
+          "ev_5663135b0b28"
+        ]
+      },
+      {
+        "skill_id": "ansible",
+        "skill": "Ansible",
+        "weight": 1.5,
+        "points_available": 4,
+        "reason": "Preferred, mentioned once. It is not on your resume, and we found no evidence in your public code.",
+        "evidence_ids": [
+          "ev_cee8c9b36d43"
+        ]
+      },
+      {
+        "skill_id": "grafana",
+        "skill": "Grafana",
+        "weight": 1.5,
+        "points_available": 4,
+        "reason": "Preferred, mentioned once. It is not on your resume, and we found no evidence in your public code.",
+        "evidence_ids": [
+          "ev_1d474f5b7767"
+        ]
+      },
+      {
+        "skill_id": "helm",
+        "skill": "Helm",
+        "weight": 1.5,
+        "points_available": 4,
+        "reason": "Preferred, mentioned once. It is not on your resume, and we found no evidence in your public code.",
+        "evidence_ids": [
+          "ev_4163684d051a"
+        ]
+      },
+      {
+        "skill_id": "prometheus",
+        "skill": "Prometheus",
+        "weight": 1.5,
+        "points_available": 4,
+        "reason": "Preferred, mentioned once. It is not on your resume, and we found no evidence in your public code.",
+        "evidence_ids": [
+          "ev_b513ddbf0489"
+        ]
+      },
+      {
+        "skill_id": "nginx",
+        "skill": "Nginx",
+        "weight": 1.5,
+        "points_available": 3,
+        "reason": "Preferred, mentioned once. We found team-project: deploy/nginx.conf, but it does not count: No commit to this file is linked to the GitHub account octo-dev.",
+        "evidence_ids": [
+          "ev_7cc044ef8848",
+          "ev_037b6b4187ce",
+          "ev_eaba698af22d"
+        ]
+      }
+    ],
+    "breakdown": [
+      {
+        "skill_id": "docker",
+        "skill": "Docker",
+        "level": "required",
+        "mentions": 3,
+        "status": "proven",
+        "confidence": 0.8,
+        "weight": 4.0,
+        "credit": 0.92,
+        "points": 3.68
+      },
+      {
+        "skill_id": "kubernetes",
+        "skill": "Kubernetes",
+        "level": "required",
+        "mentions": 2,
+        "status": "proven",
+        "confidence": 0.7,
+        "weight": 3.5,
+        "credit": 0.88,
+        "points": 3.08
+      },
+      {
+        "skill_id": "terraform",
+        "skill": "Terraform",
+        "level": "required",
+        "mentions": 2,
+        "status": "proven",
+        "confidence": 0.7,
+        "weight": 3.5,
+        "credit": 0.88,
+        "points": 3.08
+      },
+      {
+        "skill_id": "aws",
+        "skill": "AWS",
+        "level": "required",
+        "mentions": 1,
+        "status": "proven",
+        "confidence": 0.7,
+        "weight": 3.0,
+        "credit": 0.88,
+        "points": 2.64
+      },
+      {
+        "skill_id": "ci-cd",
+        "skill": "CI/CD",
+        "level": "required",
+        "mentions": 1,
+        "status": "proven",
+        "confidence": 0.8,
+        "weight": 3.0,
+        "credit": 0.92,
+        "points": 2.76
+      },
+      {
+        "skill_id": "github-actions",
+        "skill": "GitHub Actions",
+        "level": "required",
+        "mentions": 1,
+        "status": "proven",
+        "confidence": 0.8,
+        "weight": 3.0,
+        "credit": 0.92,
+        "points": 2.76
+      },
+      {
+        "skill_id": "linux",
+        "skill": "Linux",
+        "level": "required",
+        "mentions": 1,
+        "status": "missing",
+        "confidence": 0.0,
+        "weight": 3.0,
+        "credit": 0.0,
+        "points": 0.0
+      },
+      {
+        "skill_id": "python",
+        "skill": "Python",
+        "level": "required",
+        "mentions": 1,
+        "status": "proven",
+        "confidence": 0.7,
+        "weight": 3.0,
+        "credit": 0.88,
+        "points": 2.64
+      },
+      {
+        "skill_id": "bash",
+        "skill": "Shell scripting",
+        "level": "required",
+        "mentions": 1,
+        "status": "proven",
+        "confidence": 0.7,
+        "weight": 3.0,
+        "credit": 0.88,
+        "points": 2.64
+      },
+      {
+        "skill_id": "ansible",
+        "skill": "Ansible",
+        "level": "preferred",
+        "mentions": 1,
+        "status": "missing",
+        "confidence": 0.0,
+        "weight": 1.5,
+        "credit": 0.0,
+        "points": 0.0
+      },
+      {
+        "skill_id": "grafana",
+        "skill": "Grafana",
+        "level": "preferred",
+        "mentions": 1,
+        "status": "missing",
+        "confidence": 0.0,
+        "weight": 1.5,
+        "credit": 0.0,
+        "points": 0.0
+      },
+      {
+        "skill_id": "helm",
+        "skill": "Helm",
+        "level": "preferred",
+        "mentions": 1,
+        "status": "missing",
+        "confidence": 0.0,
+        "weight": 1.5,
+        "credit": 0.0,
+        "points": 0.0
+      },
+      {
+        "skill_id": "nginx",
+        "skill": "Nginx",
+        "level": "preferred",
+        "mentions": 1,
+        "status": "claimed",
+        "confidence": 0.0,
+        "weight": 1.5,
+        "credit": 0.25,
+        "points": 0.38
+      },
+      {
+        "skill_id": "prometheus",
+        "skill": "Prometheus",
+        "level": "preferred",
+        "mentions": 1,
+        "status": "missing",
+        "confidence": 0.0,
+        "weight": 1.5,
+        "credit": 0.0,
+        "points": 0.0
+      }
+    ]
+  },
+  "plan": {
+    "version": 3,
+    "hours_per_week": 10,
+    "weeks": [
+      {
+        "number": 1,
+        "starts_on": "2027-01-04",
+        "hours": 0,
+        "capacity": 10,
+        "objectives": [
+          {
+            "id": "obj_kubernetes_1",
+            "skill_id": "kubernetes",
+            "skill": "Kubernetes",
+            "kind": "learn",
+            "goal": "Explain pods, deployments and services, and run one locally",
+            "hours": 6,
+            "status": "done",
+            "done_by": "push",
+            "concepts": [],
+            "resources": [
+              {
+                "title": "Kubernetes Basics",
+                "url": "https://kubernetes.io/docs/tutorials/kubernetes-basics/",
+                "level": "beginner"
+              },
+              {
+                "title": "Connecting applications with Services",
+                "url": "https://kubernetes.io/docs/tutorials/services/connect-applications-service/",
+                "level": "intermediate"
+              }
+            ],
+            "build_task": {
+              "repo": "shop-api",
+              "task": "Add a Deployment and a Service for the API server",
+              "proves_when": "A YAML file with apiVersion and a kind such as Deployment is on the default branch"
+            }
+          }
+        ]
+      },
+      {
+        "number": 2,
+        "starts_on": "2027-01-11",
+        "hours": 9,
+        "capacity": 10,
+        "objectives": [
+          {
+            "id": "obj_kubernetes_review_1",
+            "skill_id": "kubernetes",
+            "skill": "Kubernetes",
+            "kind": "review",
+            "goal": "Go over Services again, then retake the quiz",
+            "hours": 1,
+            "status": "todo",
+            "done_by": "quiz",
+            "concepts": [
+              "Services"
+            ],
+            "resources": [
+              {
+                "title": "Hello Minikube",
+                "url": "https://kubernetes.io/docs/tutorials/hello-minikube/",
+                "level": "beginner"
+              }
+            ],
+            "build_task": null
+          },
+          {
+            "id": "obj_kubernetes_2",
+            "skill_id": "kubernetes",
+            "skill": "Kubernetes",
+            "kind": "learn",
+            "goal": "Deploy a service and reach it through an Ingress",
+            "hours": 6,
+            "status": "todo",
+            "done_by": "quiz",
+            "concepts": [],
+            "resources": [
+              {
+                "title": "Kubernetes Basics",
+                "url": "https://kubernetes.io/docs/tutorials/kubernetes-basics/",
+                "level": "beginner"
+              },
+              {
+                "title": "Connecting applications with Services",
+                "url": "https://kubernetes.io/docs/tutorials/services/connect-applications-service/",
+                "level": "intermediate"
+              }
+            ],
+            "build_task": {
+              "repo": "shop-api",
+              "task": "Put an Ingress in front of the API server",
+              "proves_when": "A YAML file with apiVersion and a kind such as Deployment is on the default branch"
+            }
+          },
+          {
+            "id": "obj_kubernetes_3",
+            "skill_id": "kubernetes",
+            "skill": "Kubernetes",
+            "kind": "learn",
+            "goal": "Roll out an update and roll it back",
+            "hours": 2,
+            "status": "todo",
+            "done_by": "quiz",
+            "concepts": [],
+            "resources": [
+              {
+                "title": "Kubernetes Basics",
+                "url": "https://kubernetes.io/docs/tutorials/kubernetes-basics/",
+                "level": "beginner"
+              },
+              {
+                "title": "Connecting applications with Services",
+                "url": "https://kubernetes.io/docs/tutorials/services/connect-applications-service/",
+                "level": "intermediate"
+              }
+            ],
+            "build_task": {
+              "repo": "shop-api",
+              "task": "Change the image tag, roll it out, then undo the rollout",
+              "proves_when": "A YAML file with apiVersion and a kind such as Deployment is on the default branch"
+            }
+          }
+        ]
+      },
+      {
+        "number": 3,
+        "starts_on": "2027-01-18",
+        "hours": 8,
+        "capacity": 10,
+        "objectives": [
+          {
+            "id": "obj_linux_1",
+            "skill_id": "linux",
+            "skill": "Linux",
+            "kind": "learn",
+            "goal": "Manage files, permissions and processes from the shell",
+            "hours": 6,
+            "status": "todo",
+            "done_by": "push",
+            "concepts": [],
+            "resources": [
+              {
+                "title": "Linux Journey",
+                "url": "https://linuxjourney.com/",
+                "level": "beginner"
+              },
+              {
+                "title": "systemd service units",
+                "url": "https://www.freedesktop.org/software/systemd/man/latest/systemd.service.html",
+                "level": "intermediate"
+              }
+            ],
+            "build_task": {
+              "repo": "home-server",
+              "task": "Add a systemd unit that restarts the backup job when it fails",
+              "proves_when": "A systemd unit, or a shell script that manages a Linux system, is on the default branch"
+            }
+          },
+          {
+            "id": "obj_linux_2",
+            "skill_id": "linux",
+            "skill": "Linux",
+            "kind": "learn",
+            "goal": "Run an app as a service that restarts itself",
+            "hours": 2,
+            "status": "todo",
+            "done_by": "quiz",
+            "concepts": [],
+            "resources": [
+              {
+                "title": "Linux Journey",
+                "url": "https://linuxjourney.com/",
+                "level": "beginner"
+              },
+              {
+                "title": "systemd service units",
+                "url": "https://www.freedesktop.org/software/systemd/man/latest/systemd.service.html",
+                "level": "intermediate"
+              }
+            ],
+            "build_task": {
+              "repo": "home-server",
+              "task": "Move the dashboard into its own systemd service that restarts itself",
+              "proves_when": "A systemd unit, or a shell script that manages a Linux system, is on the default branch"
+            }
+          }
+        ]
+      },
+      {
+        "number": 4,
+        "starts_on": "2027-01-25",
+        "hours": 10,
+        "capacity": 10,
+        "objectives": [
+          {
+            "id": "obj_ansible_1",
+            "skill_id": "ansible",
+            "skill": "Ansible",
+            "kind": "learn",
+            "goal": "Configure a server with a playbook that is safe to run twice",
+            "hours": 6,
+            "status": "todo",
+            "done_by": "push",
+            "concepts": [],
+            "resources": [
+              {
+                "title": "Getting started with Ansible",
+                "url": "https://docs.ansible.com/ansible/latest/getting_started/index.html",
+                "level": "beginner"
+              },
+              {
+                "title": "Ansible playbooks",
+                "url": "https://docs.ansible.com/ansible/latest/playbook_guide/index.html",
+                "level": "intermediate"
+              }
+            ],
+            "build_task": {
+              "repo": "home-server",
+              "task": "Write a playbook that installs and configures Nginx",
+              "proves_when": "A playbook with hosts and tasks is on the default branch"
+            }
+          },
+          {
+            "id": "obj_nginx_1",
+            "skill_id": "nginx",
+            "skill": "Nginx",
+            "kind": "learn",
+            "goal": "Put Nginx in front of an app as a reverse proxy",
+            "hours": 4,
+            "status": "todo",
+            "done_by": "push",
+            "concepts": [],
+            "resources": [
+              {
+                "title": "Nginx beginner's guide",
+                "url": "https://nginx.org/en/docs/beginners_guide.html",
+                "level": "beginner"
+              },
+              {
+                "title": "Nginx reverse proxy",
+                "url": "https://docs.nginx.com/nginx/admin-guide/web-server/reverse-proxy/",
+                "level": "intermediate"
+              }
+            ],
+            "build_task": {
+              "repo": "home-server",
+              "task": "Add a server block that proxies to the dashboard",
+              "proves_when": "An Nginx config with a server block is on the default branch"
+            }
+          }
+        ]
+      },
+      {
+        "number": 5,
+        "starts_on": "2027-02-01",
+        "hours": 10,
+        "capacity": 10,
+        "objectives": [
+          {
+            "id": "obj_prometheus_1",
+            "skill_id": "prometheus",
+            "skill": "Prometheus",
+            "kind": "learn",
+            "goal": "Expose metrics from an app and query them",
+            "hours": 6,
+            "status": "todo",
+            "done_by": "push",
+            "concepts": [],
+            "resources": [
+              {
+                "title": "Prometheus: first steps",
+                "url": "https://prometheus.io/docs/introduction/first_steps/",
+                "level": "beginner"
+              },
+              {
+                "title": "Querying basics",
+                "url": "https://prometheus.io/docs/prometheus/latest/querying/basics/",
+                "level": "intermediate"
+              }
+            ],
+            "build_task": {
+              "repo": "shop-api",
+              "task": "Expose request counts at /metrics and add a scrape config",
+              "proves_when": "A Prometheus config with scrape_configs, or code that imports a Prometheus client, is on the default branch"
+            }
+          },
+          {
+            "id": "obj_grafana_1",
+            "skill_id": "grafana",
+            "skill": "Grafana",
+            "kind": "learn",
+            "goal": "Build a dashboard that shows an app's health",
+            "hours": 4,
+            "status": "todo",
+            "done_by": "push",
+            "concepts": [],
+            "resources": [
+              {
+                "title": "Grafana fundamentals",
+                "url": "https://grafana.com/tutorials/grafana-fundamentals/",
+                "level": "beginner"
+              },
+              {
+                "title": "Build dashboards",
+                "url": "https://grafana.com/docs/grafana/latest/dashboards/",
+                "level": "intermediate"
+              }
+            ],
+            "build_task": {
+              "repo": "shop-api",
+              "task": "Add a dashboard that charts request rate and error rate",
+              "proves_when": "A Grafana dashboard JSON or provisioning file is on the default branch"
+            }
+          }
+        ]
+      },
+      {
+        "number": 6,
+        "starts_on": "2027-02-08",
+        "hours": 5,
+        "capacity": 10,
+        "objectives": [
+          {
+            "id": "obj_helm_1",
+            "skill_id": "helm",
+            "skill": "Helm",
+            "kind": "learn",
+            "goal": "Package an app as a chart with configurable values",
+            "hours": 5,
+            "status": "todo",
+            "done_by": "push",
+            "concepts": [],
+            "resources": [
+              {
+                "title": "Helm quickstart",
+                "url": "https://helm.sh/docs/intro/quickstart/",
+                "level": "beginner"
+              },
+              {
+                "title": "Chart template guide",
+                "url": "https://helm.sh/docs/chart_template_guide/getting_started/",
+                "level": "intermediate"
+              }
+            ],
+            "build_task": {
+              "repo": "shop-api",
+              "task": "Turn the Kubernetes manifests into a chart with an image tag value",
+              "proves_when": "A Chart.yaml with apiVersion and name is on the default branch"
+            }
+          }
+        ]
+      },
+      {
+        "number": 7,
+        "starts_on": "2027-02-15",
+        "hours": 0,
+        "capacity": 10,
+        "objectives": []
+      },
+      {
+        "number": 8,
+        "starts_on": "2027-02-22",
+        "hours": 0,
+        "capacity": 10,
+        "objectives": []
+      },
+      {
+        "number": 9,
+        "starts_on": "2027-03-01",
+        "hours": 0,
+        "capacity": 10,
+        "objectives": []
+      },
+      {
+        "number": 10,
+        "starts_on": "2027-03-08",
+        "hours": 0,
+        "capacity": 10,
+        "objectives": []
+      }
+    ],
+    "unscheduled": []
+  }
+}

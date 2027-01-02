@@ -1,0 +1,27 @@
+{
+  "name": "proofpath-frontend",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "check": "tsc --noEmit && eslint",
+    "contract": "openapi-typescript ../contracts/openapi.json -o lib/api-types.ts && cd ../contracts/mocks && cp profile.json gaps.json plan.json quiz.json grade.json journey.json rescan.json ../../frontend/lib/example/"
+  },
+  "dependencies": {
+    "next": "16.5.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^10",
+    "eslint-config-next": "16.5.3",
+    "openapi-typescript": "^7.13.0",
+    "typescript": "^5"
+  }
+}
