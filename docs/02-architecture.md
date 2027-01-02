@@ -7,7 +7,7 @@ decides statuses, scores and schedules, so those are repeatable and can be expla
 
 | The model does | Code does |
 |---|---|
-| Pull skills out of a resume or job description | Match them to known skill names |
+| Pull skills out of a job post | Read the resume, and match skills to known names |
 | Look through repos for evidence the rules missed | Accept or reject each piece of evidence |
 | Write goals, build tasks and quiz questions | Calculate readiness and fit work into weeks |
 | Grade the code question, explain answers | Grade multiple choice, set Struggling tags |
@@ -77,5 +77,5 @@ flowchart TD
 | `backend/` | FastAPI service, agents, tests | Chirag |
 | `supabase/migrations/` | Database schema | Chirag |
 | `contracts/` | Generated OpenAPI file and mock JSON | Chirag writes, both review |
-| `frontend/` | Next.js app | Teammate |
+| `frontend/` | Next.js app | Both |
 | `docs/` | This plan | Both |

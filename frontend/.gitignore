@@ -1,0 +1,4 @@
+# The rest is in the .gitignore at the top of the repository
+/out/
+*.tsbuildinfo
+next-env.d.ts

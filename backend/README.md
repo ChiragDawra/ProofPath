@@ -42,8 +42,7 @@ Tests use a fake GitHub and a fake model, so they need no keys. To use another d
 
 ## For the frontend
 
-- `contracts/openapi.json` describes every route. Generate types with
-  `npx openapi-typescript ../contracts/openapi.json -o types.ts`.
+- `contracts/openapi.json` describes every route. The frontend's types are generated from it.
 - `contracts/mocks/*.json` holds one real response per screen. The person and repos are made up, so
   the GitHub links in them do not open.
 
@@ -52,6 +51,7 @@ After changing `contracts.py` or a route:
 ```bash
 uv run python scripts/export_contracts.py
 uv run pytest tests/make_mocks.py
+cd ../frontend && npm run contract
 ```
 
 ## Where things are

@@ -4,8 +4,8 @@
 
 ```mermaid
 flowchart TD
-  L[Landing] --> O[Onboarding form]
-  O --> P[Progress screen]
+  L[Start page with the form] --> P[Progress screen]
+  L -->|Example profile| M
   P --> M[Skill map and readiness]
   M --> W[Weekly plan]
   W --> Q[Quiz]
@@ -22,10 +22,9 @@ flowchart TD
 
 | Screen | User sees | User does | API calls |
 |---|---|---|---|
-| Landing | One-line pitch | Starts | None |
-| Onboarding | Resume upload, GitHub username, job post or role, hours, deadline, data notice | Submits | `POST /journeys` |
+| Start page | One-line pitch, the three statuses, and a form: GitHub username, resume, job post or role, hours, deadline, data notice | Submits, or opens the example profile | `POST /journeys`, or none for the example |
 | Progress | Four steps with live state | Waits, or retries a failed step | `profile`, `gaps`, `plan` in order |
-| Skill map | Readiness gauge, chips by status, evidence links, rejected evidence with reasons | Opens evidence | `GET /journeys/current` |
+| Skill map | Readiness bar with one block per skill, chips by status, evidence links, rejected evidence with reasons | Opens evidence | `GET /journeys/current` |
 | Weekly plan | Weeks, objectives, resources, build tasks, what did not fit | Opens a quiz, presses "Check my progress" | `rescan` |
 | Quiz | 5 questions, then explanations and the plan change | Answers, submits | `quiz`, `grade` |
 | Report | Acquired, in progress, remaining, next steps | Reads, shares screen | `report` |
@@ -42,7 +41,8 @@ sequenceDiagram
   participant G as GitHub
   U->>F: Submit onboarding form
   F->>B: POST /journeys
-  B->>C: Parse resume and job description
+  B->>B: Read the resume
+  B->>C: Read the job post
   B-->>F: Session token and journey
   F->>B: POST /agent/profile
   B->>G: List repos, read trees and files
@@ -71,7 +71,7 @@ sequenceDiagram
   B->>G: Read new files and who committed them
   B->>B: Check evidence, update score and plan
   B-->>F: Kubernetes: Claimed to Proven
-  F-->>U: Chip flips, gauge rises, first goal done
+  F-->>U: Chip flips, score rises, first goal done
 ```
 
 ## States every screen must handle
@@ -84,11 +84,11 @@ sequenceDiagram
 | No change after re-scan | "No new evidence yet", plus what would count, taken from `proves_when` |
 | Evidence moved back | Which skill changed and why |
 | Returning user | Restore from the saved session token |
-| Session missing | Return to onboarding. There is no account recovery. |
+| Session missing | Return to the start page. There is no account recovery. |
 
 ## Rules for the UI
 
 - Never show a Proven chip without a link.
 - Use a word or icon as well as colour for each status.
 - Show when GitHub was last checked.
-- The gauge opens the score breakdown.
+- The readiness bar opens the score breakdown.

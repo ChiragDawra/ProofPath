@@ -1,6 +1,7 @@
 """The whole journey through the HTTP API, with a fake GitHub and a fake model."""
 
 import json
+from datetime import UTC, datetime, timedelta
 
 import pytest
 
@@ -310,6 +311,8 @@ def test_report(planned, github):
     github.push("app")
     planned.post("/agent/rescan")
     r = planned.get("/journeys/current/report").json()
+    checked = datetime.strptime(r["based_on"].split("checked ")[1], "%d %b %Y, %H:%M UTC")
+    assert abs(datetime.now(UTC).replace(tzinfo=None) - checked) < timedelta(minutes=5)
     assert {s["id"] for s in r["acquired"]} == {"docker", "kubernetes"}
     assert len(r["history"]) == 2
     assert r["history"][1]["readiness"] == r["readiness"]

@@ -14,10 +14,16 @@ WORKFLOW = "name: ci\non: push\njobs:\n  test:\n    runs-on: ubuntu-latest\n"
 MANIFEST = "apiVersion: apps/v1\nkind: Deployment\nmetadata:\n  name: shop-api\n"
 TASKS = {
     "kubernetes": ("shop-api", "Add a Deployment and a Service for the API server"),
+    "kubernetes_2": ("shop-api", "Put an Ingress in front of the API server"),
+    "kubernetes_3": ("shop-api", "Change the image tag, roll it out, then undo the rollout"),
     "helm": ("shop-api", "Turn the Kubernetes manifests into a chart with an image tag value"),
     "prometheus": ("shop-api", "Expose request counts at /metrics and add a scrape config"),
     "grafana": ("shop-api", "Add a dashboard that charts request rate and error rate"),
     "linux": ("home-server", "Add a systemd unit that restarts the backup job when it fails"),
+    "linux_2": (
+        "home-server",
+        "Move the dashboard into its own systemd service that restarts itself",
+    ),
     "nginx": ("home-server", "Add a server block that proxies to the dashboard"),
     "ansible": ("home-server", "Write a playbook that installs and configures Nginx"),
 }
@@ -118,7 +124,8 @@ def test_write_mocks(api, github, start, model):
         written = []
         for line in prompt.split("- id: ")[1:]:
             oid, _, rest = line.partition(" | ")
-            repo, task = TASKS[oid.removeprefix("obj_").rsplit("_", 1)[0]]
+            name = oid.removeprefix("obj_")
+            repo, task = TASKS.get(name) or TASKS[name.rsplit("_", 1)[0]]
             goal = rest.split("goal: ")[1].split(" | ")[0]
             written.append({"id": oid, "goal": goal, "repo": repo, "task": task})
         return {"objectives": written}

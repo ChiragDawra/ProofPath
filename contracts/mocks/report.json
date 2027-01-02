@@ -1,13 +1,13 @@
 {
-  "based_on": "3 public repos, checked 1 Jan 2027, 23:56 UTC",
+  "based_on": "3 public repos, checked 1 Jan 2027, 18:40 UTC",
   "readiness": 65,
   "history": [
     {
-      "at": "2027-01-01T23:56:02.304359+05:30",
+      "at": "2027-01-02T00:10:43.959488+05:30",
       "readiness": 59
     },
     {
-      "at": "2027-01-01T23:56:02.360769+05:30",
+      "at": "2027-01-02T00:10:44.002379+05:30",
       "readiness": 65
     }
   ],
@@ -24,7 +24,7 @@
           "id": "ev_d4d0297b48b5",
           "kind": "repo_file",
           "label": "shop-api: infra/main.tf",
-          "url": "https://github.com/octo-dev/shop-api/blob/fde4edb4a4f717b36bb850e132cdc3c579590acb/infra/main.tf#L1",
+          "url": "https://github.com/octo-dev/shop-api/blob/4f8b58b9db5569f988e6096fa06491aa06f8841c/infra/main.tf#L1",
           "quote": "resource \"aws_s3_bucket\" \"files\" {",
           "accepted": true,
           "rejected_reason": null
@@ -61,7 +61,7 @@
           "id": "ev_d1e187291f80",
           "kind": "repo_file",
           "label": "shop-api: .github/workflows/ci.yml",
-          "url": "https://github.com/octo-dev/shop-api/blob/fde4edb4a4f717b36bb850e132cdc3c579590acb/.github/workflows/ci.yml#L3",
+          "url": "https://github.com/octo-dev/shop-api/blob/4f8b58b9db5569f988e6096fa06491aa06f8841c/.github/workflows/ci.yml#L3",
           "quote": "jobs:",
           "accepted": true,
           "rejected_reason": null
@@ -98,7 +98,7 @@
           "id": "ev_976cf3adbeeb",
           "kind": "repo_file",
           "label": "shop-api: Dockerfile",
-          "url": "https://github.com/octo-dev/shop-api/blob/fde4edb4a4f717b36bb850e132cdc3c579590acb/Dockerfile#L1",
+          "url": "https://github.com/octo-dev/shop-api/blob/4f8b58b9db5569f988e6096fa06491aa06f8841c/Dockerfile#L1",
           "quote": "FROM python:3.13-slim",
           "accepted": true,
           "rejected_reason": null
@@ -135,7 +135,7 @@
           "id": "ev_7f2b727600c9",
           "kind": "repo_file",
           "label": "shop-api: .github/workflows/ci.yml",
-          "url": "https://github.com/octo-dev/shop-api/blob/fde4edb4a4f717b36bb850e132cdc3c579590acb/.github/workflows/ci.yml#L3",
+          "url": "https://github.com/octo-dev/shop-api/blob/4f8b58b9db5569f988e6096fa06491aa06f8841c/.github/workflows/ci.yml#L3",
           "quote": "jobs:",
           "accepted": true,
           "rejected_reason": null
@@ -165,7 +165,7 @@
           "id": "ev_59d59545dff9",
           "kind": "repo_file",
           "label": "shop-api: k8s/deployment.yaml",
-          "url": "https://github.com/octo-dev/shop-api/blob/fde4edb4a4f717b36bb850e132cdc3c579590acb/k8s/deployment.yaml#L2",
+          "url": "https://github.com/octo-dev/shop-api/blob/4f8b58b9db5569f988e6096fa06491aa06f8841c/k8s/deployment.yaml#L2",
           "quote": "kind: Deployment",
           "accepted": true,
           "rejected_reason": null
@@ -189,7 +189,7 @@
           "rejected_reason": null
         },
         {
-          "id": "ev_b72b796adbf7",
+          "id": "ev_cf7b119c0830",
           "kind": "quiz_answer",
           "label": "Quiz: Deployments",
           "url": null,
@@ -198,7 +198,7 @@
           "rejected_reason": null
         },
         {
-          "id": "ev_24c2adf17781",
+          "id": "ev_cf55317dafb7",
           "kind": "quiz_answer",
           "label": "Quiz: Ingress",
           "url": null,
@@ -207,7 +207,7 @@
           "rejected_reason": null
         },
         {
-          "id": "ev_6853456773d6",
+          "id": "ev_8ab24ea3edb7",
           "kind": "quiz_answer",
           "label": "Quiz: Pods",
           "url": null,
@@ -216,7 +216,7 @@
           "rejected_reason": null
         },
         {
-          "id": "ev_2e43d6e89aeb",
+          "id": "ev_7bcc4a8647fd",
           "kind": "quiz_answer",
           "label": "Quiz: Services",
           "url": null,
@@ -225,7 +225,7 @@
           "rejected_reason": "Answered incorrectly."
         },
         {
-          "id": "ev_a8989843e367",
+          "id": "ev_adbc30e6ef0b",
           "kind": "quiz_answer",
           "label": "Quiz: Services",
           "url": null,
@@ -247,7 +247,7 @@
           "id": "ev_5c7c1702c856",
           "kind": "repo_file",
           "label": "shop-api: src/storage.py",
-          "url": "https://github.com/octo-dev/shop-api/blob/fde4edb4a4f717b36bb850e132cdc3c579590acb/src/storage.py#L4",
+          "url": "https://github.com/octo-dev/shop-api/blob/4f8b58b9db5569f988e6096fa06491aa06f8841c/src/storage.py#L4",
           "quote": "def upload(path: str) -> None:",
           "accepted": true,
           "rejected_reason": null
@@ -312,7 +312,7 @@
           "id": "ev_2a95680cf36c",
           "kind": "repo_file",
           "label": "shop-api: infra/main.tf",
-          "url": "https://github.com/octo-dev/shop-api/blob/fde4edb4a4f717b36bb850e132cdc3c579590acb/infra/main.tf#L1",
+          "url": "https://github.com/octo-dev/shop-api/blob/4f8b58b9db5569f988e6096fa06491aa06f8841c/infra/main.tf#L1",
           "quote": "resource \"aws_s3_bucket\" \"files\" {",
           "accepted": true,
           "rejected_reason": null

@@ -561,7 +561,7 @@ class Service:
             steps = ["Every skill this role asks for is proven in your code."]
         else:
             steps = ["Build a plan for your remaining gaps."]
-        when = last["created_at"].strftime("%-d %b %Y, %H:%M UTC")
+        when = last["created_at"].astimezone(UTC).strftime("%-d %b %Y, %H:%M UTC")
         return c.Report(
             based_on=f"{last['repos_checked']} public repos, checked {when}",
             readiness=gaps.readiness,
