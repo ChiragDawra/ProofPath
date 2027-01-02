@@ -72,6 +72,7 @@ def snapshot(journey: Journey, gaps: GapResult) -> tuple[dict, dict[str, Citatio
                         "goal": o.goal,
                         "hours": o.hours,
                         "status": o.status,
+                        "finished_by": o.done_by,
                         "task": o.build_task.task if o.build_task else None,
                         "repo": o.build_task.repo if o.build_task else None,
                     }

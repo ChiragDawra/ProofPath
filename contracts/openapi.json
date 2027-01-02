@@ -2186,6 +2186,16 @@
             ],
             "title": "Status"
           },
+          "done_by": {
+            "type": "string",
+            "enum": [
+              "push",
+              "quiz"
+            ],
+            "title": "Done By",
+            "description": "What finishes it: a push that proves the skill, or a quiz with no mistakes",
+            "default": "push"
+          },
           "concepts": {
             "items": {
               "type": "string"

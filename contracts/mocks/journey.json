@@ -5,8 +5,8 @@
   "hours_per_week": 10,
   "deadline": "2027-03-15",
   "stage": "planned",
-  "created_at": "2027-01-01T21:07:36.804193+05:30",
-  "last_scanned_at": "2027-01-01T21:07:36.878759+05:30",
+  "created_at": "2027-01-01T23:56:02.279568+05:30",
+  "last_scanned_at": "2027-01-01T23:56:02.360769+05:30",
   "skills": [
     {
       "id": "aws",
@@ -20,7 +20,7 @@
           "id": "ev_d4d0297b48b5",
           "kind": "repo_file",
           "label": "shop-api: infra/main.tf",
-          "url": "https://github.com/octo-dev/shop-api/blob/118397173448212b359fb94b7bde4af4d49cd174/infra/main.tf#L1",
+          "url": "https://github.com/octo-dev/shop-api/blob/fde4edb4a4f717b36bb850e132cdc3c579590acb/infra/main.tf#L1",
           "quote": "resource \"aws_s3_bucket\" \"files\" {",
           "accepted": true,
           "rejected_reason": null
@@ -57,7 +57,7 @@
           "id": "ev_d1e187291f80",
           "kind": "repo_file",
           "label": "shop-api: .github/workflows/ci.yml",
-          "url": "https://github.com/octo-dev/shop-api/blob/118397173448212b359fb94b7bde4af4d49cd174/.github/workflows/ci.yml#L3",
+          "url": "https://github.com/octo-dev/shop-api/blob/fde4edb4a4f717b36bb850e132cdc3c579590acb/.github/workflows/ci.yml#L3",
           "quote": "jobs:",
           "accepted": true,
           "rejected_reason": null
@@ -94,7 +94,7 @@
           "id": "ev_976cf3adbeeb",
           "kind": "repo_file",
           "label": "shop-api: Dockerfile",
-          "url": "https://github.com/octo-dev/shop-api/blob/118397173448212b359fb94b7bde4af4d49cd174/Dockerfile#L1",
+          "url": "https://github.com/octo-dev/shop-api/blob/fde4edb4a4f717b36bb850e132cdc3c579590acb/Dockerfile#L1",
           "quote": "FROM python:3.13-slim",
           "accepted": true,
           "rejected_reason": null
@@ -131,7 +131,7 @@
           "id": "ev_7f2b727600c9",
           "kind": "repo_file",
           "label": "shop-api: .github/workflows/ci.yml",
-          "url": "https://github.com/octo-dev/shop-api/blob/118397173448212b359fb94b7bde4af4d49cd174/.github/workflows/ci.yml#L3",
+          "url": "https://github.com/octo-dev/shop-api/blob/fde4edb4a4f717b36bb850e132cdc3c579590acb/.github/workflows/ci.yml#L3",
           "quote": "jobs:",
           "accepted": true,
           "rejected_reason": null
@@ -161,7 +161,7 @@
           "id": "ev_59d59545dff9",
           "kind": "repo_file",
           "label": "shop-api: k8s/deployment.yaml",
-          "url": "https://github.com/octo-dev/shop-api/blob/118397173448212b359fb94b7bde4af4d49cd174/k8s/deployment.yaml#L2",
+          "url": "https://github.com/octo-dev/shop-api/blob/fde4edb4a4f717b36bb850e132cdc3c579590acb/k8s/deployment.yaml#L2",
           "quote": "kind: Deployment",
           "accepted": true,
           "rejected_reason": null
@@ -185,7 +185,7 @@
           "rejected_reason": null
         },
         {
-          "id": "ev_fc26f0f0925d",
+          "id": "ev_b72b796adbf7",
           "kind": "quiz_answer",
           "label": "Quiz: Deployments",
           "url": null,
@@ -194,7 +194,7 @@
           "rejected_reason": null
         },
         {
-          "id": "ev_c7013fee861f",
+          "id": "ev_24c2adf17781",
           "kind": "quiz_answer",
           "label": "Quiz: Ingress",
           "url": null,
@@ -203,7 +203,7 @@
           "rejected_reason": null
         },
         {
-          "id": "ev_6fc9bed38cbc",
+          "id": "ev_6853456773d6",
           "kind": "quiz_answer",
           "label": "Quiz: Pods",
           "url": null,
@@ -212,20 +212,20 @@
           "rejected_reason": null
         },
         {
-          "id": "ev_0b4b6d2bb552",
-          "kind": "quiz_answer",
-          "label": "Quiz: Services",
-          "url": null,
-          "quote": "Pods in a Deployment are replaced during a rollout, so their IPs change. How should another app in the cluster reach them?",
-          "accepted": false,
-          "rejected_reason": "Answered incorrectly."
-        },
-        {
-          "id": "ev_f2b19c17287a",
+          "id": "ev_2e43d6e89aeb",
           "kind": "quiz_answer",
           "label": "Quiz: Services",
           "url": null,
           "quote": "A Service exists but requests to it time out, and it has no endpoints. What do you check first?",
+          "accepted": false,
+          "rejected_reason": "Answered incorrectly."
+        },
+        {
+          "id": "ev_a8989843e367",
+          "kind": "quiz_answer",
+          "label": "Quiz: Services",
+          "url": null,
+          "quote": "Pods in a Deployment are replaced during a rollout, so their IPs change. How should another app in the cluster reach them?",
           "accepted": false,
           "rejected_reason": "Answered incorrectly."
         }
@@ -243,7 +243,7 @@
           "id": "ev_5c7c1702c856",
           "kind": "repo_file",
           "label": "shop-api: src/storage.py",
-          "url": "https://github.com/octo-dev/shop-api/blob/118397173448212b359fb94b7bde4af4d49cd174/src/storage.py#L4",
+          "url": "https://github.com/octo-dev/shop-api/blob/fde4edb4a4f717b36bb850e132cdc3c579590acb/src/storage.py#L4",
           "quote": "def upload(path: str) -> None:",
           "accepted": true,
           "rejected_reason": null
@@ -308,7 +308,7 @@
           "id": "ev_2a95680cf36c",
           "kind": "repo_file",
           "label": "shop-api: infra/main.tf",
-          "url": "https://github.com/octo-dev/shop-api/blob/118397173448212b359fb94b7bde4af4d49cd174/infra/main.tf#L1",
+          "url": "https://github.com/octo-dev/shop-api/blob/fde4edb4a4f717b36bb850e132cdc3c579590acb/infra/main.tf#L1",
           "quote": "resource \"aws_s3_bucket\" \"files\" {",
           "accepted": true,
           "rejected_reason": null
@@ -707,6 +707,7 @@
             "goal": "Explain pods, deployments and services, and run one locally",
             "hours": 6,
             "status": "done",
+            "done_by": "push",
             "concepts": [],
             "resources": [
               {
@@ -731,7 +732,7 @@
       {
         "number": 2,
         "starts_on": "2027-01-11",
-        "hours": 0,
+        "hours": 9,
         "capacity": 10,
         "objectives": [
           {
@@ -741,7 +742,8 @@
             "kind": "review",
             "goal": "Go over Services again, then retake the quiz",
             "hours": 1,
-            "status": "done",
+            "status": "todo",
+            "done_by": "quiz",
             "concepts": [
               "Services"
             ],
@@ -761,7 +763,8 @@
             "kind": "learn",
             "goal": "Deploy a service and reach it through an Ingress",
             "hours": 6,
-            "status": "done",
+            "status": "todo",
+            "done_by": "quiz",
             "concepts": [],
             "resources": [
               {
@@ -788,7 +791,8 @@
             "kind": "learn",
             "goal": "Roll out an update and roll it back",
             "hours": 2,
-            "status": "done",
+            "status": "todo",
+            "done_by": "quiz",
             "concepts": [],
             "resources": [
               {
@@ -824,6 +828,7 @@
             "goal": "Manage files, permissions and processes from the shell",
             "hours": 6,
             "status": "todo",
+            "done_by": "push",
             "concepts": [],
             "resources": [
               {
@@ -851,6 +856,7 @@
             "goal": "Run an app as a service that restarts itself",
             "hours": 2,
             "status": "todo",
+            "done_by": "quiz",
             "concepts": [],
             "resources": [
               {
@@ -886,6 +892,7 @@
             "goal": "Configure a server with a playbook that is safe to run twice",
             "hours": 6,
             "status": "todo",
+            "done_by": "push",
             "concepts": [],
             "resources": [
               {
@@ -913,6 +920,7 @@
             "goal": "Put Nginx in front of an app as a reverse proxy",
             "hours": 4,
             "status": "todo",
+            "done_by": "push",
             "concepts": [],
             "resources": [
               {
@@ -948,6 +956,7 @@
             "goal": "Expose metrics from an app and query them",
             "hours": 6,
             "status": "todo",
+            "done_by": "push",
             "concepts": [],
             "resources": [
               {
@@ -975,6 +984,7 @@
             "goal": "Build a dashboard that shows an app's health",
             "hours": 4,
             "status": "todo",
+            "done_by": "push",
             "concepts": [],
             "resources": [
               {
@@ -1010,6 +1020,7 @@
             "goal": "Package an app as a chart with configurable values",
             "hours": 5,
             "status": "todo",
+            "done_by": "push",
             "concepts": [],
             "resources": [
               {

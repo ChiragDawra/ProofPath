@@ -16,6 +16,7 @@
           "goal": "Explain pods, deployments and services, and run one locally",
           "hours": 6,
           "status": "todo",
+          "done_by": "push",
           "concepts": [],
           "resources": [
             {
@@ -51,6 +52,7 @@
           "goal": "Deploy a service and reach it through an Ingress",
           "hours": 6,
           "status": "todo",
+          "done_by": "quiz",
           "concepts": [],
           "resources": [
             {
@@ -78,6 +80,7 @@
           "goal": "Roll out an update and roll it back",
           "hours": 2,
           "status": "todo",
+          "done_by": "quiz",
           "concepts": [],
           "resources": [
             {
@@ -113,6 +116,7 @@
           "goal": "Manage files, permissions and processes from the shell",
           "hours": 6,
           "status": "todo",
+          "done_by": "push",
           "concepts": [],
           "resources": [
             {
@@ -140,6 +144,7 @@
           "goal": "Run an app as a service that restarts itself",
           "hours": 2,
           "status": "todo",
+          "done_by": "quiz",
           "concepts": [],
           "resources": [
             {
@@ -175,6 +180,7 @@
           "goal": "Configure a server with a playbook that is safe to run twice",
           "hours": 6,
           "status": "todo",
+          "done_by": "push",
           "concepts": [],
           "resources": [
             {
@@ -202,6 +208,7 @@
           "goal": "Put Nginx in front of an app as a reverse proxy",
           "hours": 4,
           "status": "todo",
+          "done_by": "push",
           "concepts": [],
           "resources": [
             {
@@ -237,6 +244,7 @@
           "goal": "Expose metrics from an app and query them",
           "hours": 6,
           "status": "todo",
+          "done_by": "push",
           "concepts": [],
           "resources": [
             {
@@ -264,6 +272,7 @@
           "goal": "Build a dashboard that shows an app's health",
           "hours": 4,
           "status": "todo",
+          "done_by": "push",
           "concepts": [],
           "resources": [
             {
@@ -299,6 +308,7 @@
           "goal": "Package an app as a chart with configurable values",
           "hours": 5,
           "status": "todo",
+          "done_by": "push",
           "concepts": [],
           "resources": [
             {

@@ -1,6 +1,6 @@
 {
   "result": {
-    "quiz_id": "qz_69cd8b37008d09da",
+    "quiz_id": "qz_69a6d26f1213db9a",
     "score": 3,
     "total": 5,
     "answers": [
@@ -8,17 +8,17 @@
         "question_id": "q1",
         "concept": "Services",
         "correct": false,
-        "correct_option": 0,
+        "correct_option": 1,
         "explanation": "A Service has a stable address and sends traffic to whichever Pods match its selector.",
-        "evidence_id": "ev_0b4b6d2bb552"
+        "evidence_id": "ev_a8989843e367"
       },
       {
         "question_id": "q2",
         "concept": "Services",
         "correct": false,
-        "correct_option": 1,
+        "correct_option": 3,
         "explanation": "No endpoints means no ready Pod matches the selector. Labels are the usual cause.",
-        "evidence_id": "ev_f2b19c17287a"
+        "evidence_id": "ev_2e43d6e89aeb"
       },
       {
         "question_id": "q3",
@@ -26,7 +26,7 @@
         "correct": true,
         "correct_option": 1,
         "explanation": "A rolling update waits for new Pods to be ready, so old Pods stay. Going back still needs 'kubectl rollout undo'.",
-        "evidence_id": "ev_fc26f0f0925d"
+        "evidence_id": "ev_b72b796adbf7"
       },
       {
         "question_id": "q4",
@@ -34,7 +34,7 @@
         "correct": true,
         "correct_option": 0,
         "explanation": "Containers in a Pod share a network and a life cycle, and always scale together.",
-        "evidence_id": "ev_6fc9bed38cbc"
+        "evidence_id": "ev_6853456773d6"
       },
       {
         "question_id": "q5",
@@ -42,7 +42,7 @@
         "correct": true,
         "correct_option": null,
         "explanation": "The path, type, name and port are right.",
-        "evidence_id": "ev_c7013fee861f"
+        "evidence_id": "ev_24c2adf17781"
       }
     ],
     "struggling_added": [
@@ -68,6 +68,7 @@
             "goal": "Explain pods, deployments and services, and run one locally",
             "hours": 6,
             "status": "in_progress",
+            "done_by": "push",
             "concepts": [],
             "resources": [
               {
@@ -103,6 +104,7 @@
             "goal": "Go over Services again, then retake the quiz",
             "hours": 1,
             "status": "todo",
+            "done_by": "quiz",
             "concepts": [
               "Services"
             ],
@@ -123,6 +125,7 @@
             "goal": "Deploy a service and reach it through an Ingress",
             "hours": 6,
             "status": "todo",
+            "done_by": "quiz",
             "concepts": [],
             "resources": [
               {
@@ -150,6 +153,7 @@
             "goal": "Roll out an update and roll it back",
             "hours": 2,
             "status": "todo",
+            "done_by": "quiz",
             "concepts": [],
             "resources": [
               {
@@ -185,6 +189,7 @@
             "goal": "Manage files, permissions and processes from the shell",
             "hours": 6,
             "status": "todo",
+            "done_by": "push",
             "concepts": [],
             "resources": [
               {
@@ -212,6 +217,7 @@
             "goal": "Run an app as a service that restarts itself",
             "hours": 2,
             "status": "todo",
+            "done_by": "quiz",
             "concepts": [],
             "resources": [
               {
@@ -247,6 +253,7 @@
             "goal": "Configure a server with a playbook that is safe to run twice",
             "hours": 6,
             "status": "todo",
+            "done_by": "push",
             "concepts": [],
             "resources": [
               {
@@ -274,6 +281,7 @@
             "goal": "Put Nginx in front of an app as a reverse proxy",
             "hours": 4,
             "status": "todo",
+            "done_by": "push",
             "concepts": [],
             "resources": [
               {
@@ -309,6 +317,7 @@
             "goal": "Expose metrics from an app and query them",
             "hours": 6,
             "status": "todo",
+            "done_by": "push",
             "concepts": [],
             "resources": [
               {
@@ -336,6 +345,7 @@
             "goal": "Build a dashboard that shows an app's health",
             "hours": 4,
             "status": "todo",
+            "done_by": "push",
             "concepts": [],
             "resources": [
               {
@@ -371,6 +381,7 @@
             "goal": "Package an app as a chart with configurable values",
             "hours": 5,
             "status": "todo",
+            "done_by": "push",
             "concepts": [],
             "resources": [
               {

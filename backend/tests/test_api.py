@@ -86,7 +86,6 @@ def test_steps_must_run_in_order(api, start):
 
 
 def test_rescan_proves_a_skill_and_updates_everything(planned, github):
-    target = [o["id"] for o in objectives(planned) if o["skill_id"] == "kubernetes"]
     github.put("app", "k8s/api.yaml", K8S)
     github.push("app")
     r = planned.post("/agent/rescan").json()
@@ -95,11 +94,16 @@ def test_rescan_proves_a_skill_and_updates_everything(planned, github):
         ("kubernetes", "claimed", "proven")
     ]
     assert r["readiness_after"] > r["readiness_before"]
-    assert r["objectives_completed"] == target and target
+    assert r["objectives_completed"] == ["obj_kubernetes_1"]
     proof = skills(planned)["kubernetes"]["evidence"][0]
     assert proof["id"] == r["flips"][0]["evidence_id"]
     assert proof["url"].endswith("/k8s/api.yaml#L2")
-    assert {o["status"] for o in objectives(planned) if o["skill_id"] == "kubernetes"} == {"done"}
+    left = [o for o in objectives(planned) if o["skill_id"] == "kubernetes"]
+    assert [(o["status"], o["done_by"]) for o in left] == [
+        ("done", "push"),
+        ("todo", "quiz"),
+        ("todo", "quiz"),
+    ]
 
 
 def test_rescan_reads_only_changed_repos(planned, github):
@@ -214,6 +218,39 @@ def test_passing_the_review_clears_the_struggle(planned, model):
     review = next(o for o in objectives(planned) if o["kind"] == "review")
     assert review["status"] == "done"
     assert skills(planned)["kubernetes"]["struggling_concepts"] == []
+
+
+def test_a_later_goal_is_finished_by_its_quiz(planned, model, github):
+    github.put("app", "k8s/api.yaml", K8S)
+    github.push("app")
+    planned.post("/agent/rescan")
+    later = first_open(planned)
+    assert later["id"] == "obj_kubernetes_2"
+
+    _, graded = take_quiz(planned, model, later, wrong_concepts=["Services"])
+    status = {o["id"]: o["status"] for o in objectives(planned)}
+    assert status["obj_kubernetes_2"] == "in_progress"
+    assert status["obj_kubernetes_review_1"] == "todo"
+
+    _, graded = take_quiz(planned, model, later)
+    assert any("finished" in change for change in graded.json()["plan_changes"])
+    status = {o["id"]: o["status"] for o in objectives(planned)}
+    assert status["obj_kubernetes_2"] == "done"
+    assert status["obj_kubernetes_3"] == "todo"
+
+    assert planned.post("/agent/plan").status_code == 200
+    status = {o["id"]: o["status"] for o in objectives(planned)}
+    assert (status["obj_kubernetes_1"], status["obj_kubernetes_2"]) == ("done", "done")
+    assert status["obj_kubernetes_3"] == "todo"
+
+
+def test_a_quiz_cannot_finish_the_goal_that_needs_code(planned, model):
+    first = first_open(planned)
+    assert first["done_by"] == "push"
+    _, graded = take_quiz(planned, model, first)
+    assert graded.json()["result"]["score"] == 5
+    assert next(o for o in objectives(planned) if o["id"] == first["id"])["status"] == "in_progress"
+    assert skills(planned)["kubernetes"]["status"] == "claimed"
 
 
 def test_quiz_is_graded_once(planned, model):

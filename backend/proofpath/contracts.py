@@ -105,6 +105,10 @@ class Objective(Contract):
     goal: str
     hours: int
     status: Literal["todo", "in_progress", "done"]
+    done_by: Literal["push", "quiz"] = Field(
+        default="push",
+        description="What finishes it: a push that proves the skill, or a quiz with no mistakes",
+    )
     concepts: list[str] = Field(default=[], description="Review objectives: what to go over")
     resources: list[Resource] = Field(description="Empty if the skill is not in our catalog")
     build_task: BuildTask | None = Field(description="Null for review objectives")

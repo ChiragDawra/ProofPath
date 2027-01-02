@@ -71,7 +71,7 @@ sequenceDiagram
   B->>G: Read new files and who committed them
   B->>B: Check evidence, update score and plan
   B-->>F: Kubernetes: Claimed to Proven
-  F-->>U: Chip flips, gauge rises, objective done
+  F-->>U: Chip flips, gauge rises, first goal done
 ```
 
 ## States every screen must handle
