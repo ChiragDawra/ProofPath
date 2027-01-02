@@ -6,6 +6,8 @@ ProofPath compares a resume with the public code on GitHub, shows which skills t
 and plans only what is still missing for the job you want. When you push new work, it checks again
 and the skill turns **Proven**.
 
+**Live app: [proof-path-six.vercel.app](https://proof-path-six.vercel.app)**
+
 ![Skill map: 59% ready, with each proven skill linked to the line of code behind it](docs/media/skill-map.png)
 
 [Watch the demo](docs/media/demo.mp4) (silent, with captions). It uses the built-in example profile, an invented
@@ -36,8 +38,9 @@ mark a skill as Proven, and a database rule backs that up.
 
 ## Try it
 
-The API runs at [proof-path-api.vercel.app](https://proof-path-api.vercel.app/docs). To run the app,
-you need [Node.js](https://nodejs.org) 24:
+Open the [live app](https://proof-path-six.vercel.app), or look through its
+[API](https://proof-path-api.vercel.app/docs). To run the app on your own computer, you need
+[Node.js](https://nodejs.org) 24:
 
 ```bash
 cd frontend
@@ -46,6 +49,8 @@ npm run dev
 ```
 
 Open http://localhost:3000. It uses the live API unless you set another one.
+
+Either way, you can use:
 
 - **Your own skills:** fill in the form. A first check takes about a minute.
 - **Example profile:** press "Look around with an example profile". It makes no API calls, so it
